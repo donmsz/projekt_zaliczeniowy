@@ -20,7 +20,8 @@ Skrypty wymagają tylko **Pythona 3.11+** (biblioteka standardowa) i klienta **p
 
 ## Uruchomienie krok po kroku (ok. 10 minut)
 
-Wszystkie polecenia wykonujemy w katalogu głównym repozytorium.
+Wszystkie polecenia wykonujemy w katalogu głównym repozytorium. Na Windowsie – w **PowerShellu**
+(zamiast `python` może być potrzebne `py`).
 
 ### 1. Konfiguracja połączenia
 
@@ -37,8 +38,8 @@ docker compose up -d
 docker compose ps           # status "healthy"
 ```
 
-Jeżeli na komputerze nie ma programu `psql`, odkomentuj w `.env` linię
-`EDUPRO_PSQL=docker compose exec -T db psql -U edupro -d edupro` – skrypty użyją psql z kontenera.
+Jeżeli na komputerze nie ma programu `psql` (typowe na Windowsie), skrypty same użyją psql z kontenera `db`
+(`docker compose exec`). Można to też wymusić w `.env`: `EDUPRO_PSQL=docker compose exec -T db psql -U edupro -d edupro`.
 
 ### 2b. Albo lokalna instalacja PostgreSQL 16
 
@@ -64,6 +65,9 @@ python src/etl/sales/zaladuj_system_zapisow.py --wejscie data/sample/system_zapi
 python src/etl/sales/zaladuj_system_zapisow.py
 ```
 
+Reguła W09 (zakres historii ≥ 24 mies.) jest informacyjna – ma wynik `INFO` i nie blokuje ładowania,
+bo wymóg dotyczy pełnego zbioru z generatora, a nie każdej paczki danych.
+
 Loader sprawdza nagłówki plików, ładuje każdy plik w osobnej transakcji (`TRUNCATE` + `\copy`), zapisuje liczby wierszy i SHA-256 plików w `meta.ladowanie_plik`, a na końcu uruchamia weryfikację. Kod wyjścia `0` = ładowanie i weryfikacja poprawne. Opcja `--raport PLIK.md` zapisuje raport weryfikacji.
 
 ### 5. Kontrola wyniku
@@ -75,6 +79,14 @@ SELECT * FROM meta.weryfikacja_importu
 ```
 
 Weryfikację można też powtórzyć samodzielnie: `python src/etl/sales/weryfikuj_import.py`.
+
+## Odstępstwa od dokumentów projektowych
+
+| Dokument | Zapis | Implementacja S01-08 | Uzasadnienie |
+|---|---|---|---|
+| ADR-002 | połączenie z bazą przez `psycopg` / `SQLAlchemy`, zależności w `requirements.txt` | klient `psql` wywoływany z Pythona (`src/etl/common/psql.py`), ładowanie `\copy` | brak zależności do instalowania (NFR-05), ten sam mechanizm `COPY` co w ADR-002; `requirements.txt` powstanie, gdy pojawią się pierwsze pakiety (generator, testy) |
+| ERD (S01-04) | `Dim_Data`: dzień, miesiąc, kwartał, rok | dodatkowo `nazwa_miesiaca`, `dzien_tygodnia`, `czy_weekend` | potrzebne w raportach (osie miesięcy, analiza dni tygodnia – INT-06) |
+| ERD (S01-04) | `Fact_Szkolenia.id_prowadzacego` NOT NULL | kolumna dopuszcza NULL | zostanie zastąpiona tabelą pomostową z S01-05 |
 
 ## Zakres i dalsze kroki
 
