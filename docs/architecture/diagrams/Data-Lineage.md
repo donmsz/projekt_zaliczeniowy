@@ -91,11 +91,11 @@ Nazwy zgodne z modelem S01-04 ([ERD.md](ERD.md)); w PostgreSQL zapisywane małym
 | `v_plan_yoy` | plan vs wykonanie, dynamika rok do roku | `Fact_Zapisy`, `Fact_Plan_Sprzedazy`, `Dim_Data` | Dashboard zarządczy |
 | `v_jakosc_kursow` *(Should)* | średnie oceny, NPS kursów i trenerów | `Fact_Ankiety`, `Fact_Szkolenia`, `Bridge_Edycja_Prowadzacy` | Raport jakości kursów i trenerów |
 
-| Raport (Power BI, PBIP) | Zadanie | Odbiorcy | Widoki źródłowe |
+| Raport (Power BI, PBIP) | Zadanie | Odbiorcy ([mapa interesariuszy](../../analysis/stakeholders.md)) | Widoki źródłowe |
 |---|---|---|---|
-| Dashboard zarządczy EduPro | S01-21 | zarząd, dyrektor sprzedaży | `v_sprzedaz_zapisy`, `v_marza_edycji`, `v_plan_yoy`, `v_edycje_odwolane` |
-| Raport operacyjny kursów | S01-23 | koordynatorzy szkoleń | `v_wypelnienie_ukonczenia`, `v_edycje_odwolane`, `v_sprzedaz_zapisy` |
-| Raport jakości kursów i trenerów *(Should)* | S01-31 | kierownik ds. jakości | `v_jakosc_kursow` |
+| Dashboard zarządczy EduPro | S01-21 | INT-01 Prezes Zarządu, INT-05 Kontroler Finansowy, INT-02 Dyrektor Sprzedaży B2B | `v_sprzedaz_zapisy`, `v_marza_edycji`, `v_plan_yoy`, `v_edycje_odwolane` |
+| Raport operacyjny kursów | S01-23 | INT-03 Kierownik Produktu (RLS: własny obszar tematyczny), INT-06 Koordynator Ośrodka, INT-04 Kierownik E-learningu | `v_wypelnienie_ukonczenia`, `v_edycje_odwolane`, `v_sprzedaz_zapisy` |
+| Raport jakości kursów i trenerów *(Should)* | S01-31 | INT-03 Kierownik Produktu, INT-06 Koordynator Ośrodka | `v_jakosc_kursow` |
 
 Model semantyczny Power BI (format PBIP/TMDL, ADR-003) importuje widoki `mart` z PostgreSQL i definiuje miary DAX; raporty nie odwołują się bezpośrednio do `staging` ani `core`.
 
@@ -103,8 +103,9 @@ Model semantyczny Power BI (format PBIP/TMDL, ADR-003) importuje widoki `mart` z
 
 - **C4 Container (S01-02):** te same 6 źródeł oraz kontenery ETL (Python), hurtownia (PostgreSQL), model semantyczny i raporty (Power BI).
 - **ERD (S01-04):** wszystkie tabele `core` z modelu; tabele planowane odpowiadają rozszerzeniom opisanym w ERD.md, pkt 8.
+- **Mapa interesariuszy:** odbiorcy raportów odpowiadają rolom INT-01…INT-06; zakresy dostępu (RLS dla kierowników produktu i trenerów) realizuje S01-34. Analizy INT-07 (marketing, lejek B2C) to zadania Should/Could (S01-49, S01-52) – poza tym diagramem.
 - **ADR-004:** podział `staging` → `core` → `mart`, pseudonimizacja na wejściu do `core`.
-- **S01-08:** tabele `staging.sz_*`, dziennik `meta.*` i weryfikacja importu są już zaimplementowane.
+- **S01-08 (PR #6):** tabele `staging.sz_*`, dziennik `meta.*` i weryfikacja importu są zaimplementowane – nazwy tabel staging źródła S1 na diagramie są z nimi zgodne.
 
 ## 6. Kryteria akceptacji
 
