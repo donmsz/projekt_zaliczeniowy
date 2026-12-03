@@ -34,7 +34,8 @@ CREATE TABLE IF NOT EXISTS meta.weryfikacja_importu (
     opis           text         NOT NULL,
     oczekiwano     text,
     otrzymano      text,
-    wynik          varchar(4)   NOT NULL CHECK (wynik IN ('OK', 'BLAD')),
+    wynik          varchar(4)   NOT NULL CONSTRAINT weryfikacja_importu_wynik_check
+                   CHECK (wynik IN ('OK', 'BLAD', 'INFO')),  -- INFO = reguła informacyjna, nie blokuje ładowania
     sprawdzono     timestamptz  NOT NULL DEFAULT now(),
     PRIMARY KEY (id_ladowania, kod_reguly)
 );

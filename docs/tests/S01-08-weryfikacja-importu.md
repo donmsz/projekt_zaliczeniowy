@@ -1,9 +1,9 @@
 # Weryfikacja importu – źródło `system_zapisow` (ładowanie #1)
 
-- **Data weryfikacji:** 2026-12-03 20:56
+- **Data weryfikacji:** 2026-12-03 21:41
 - **Silnik:** PostgreSQL 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1)
 - **Katalog wejściowy:** `data/sample/system_zapisow`
-- **Wynik:** 39/39 reguł spełnionych
+- **Wynik:** 38/38 reguł kontrolnych spełnionych (+ 1 informacyjna)
 
 ## Załadowane pliki
 
@@ -57,11 +57,11 @@
 | W07-online-lokal | Edycje online/e-learning z lokalizacją inną niż ONLINE | 0 | 0 | ✅ OK |
 | W08-netto | kwota_netto = kwota_brutto - kwota_rabatu (niezgodne wiersze) | 0 | 0 | ✅ OK |
 | W08-zwrot | kwota_zwrotu <= kwota_netto (niezgodne wiersze) | 0 | 0 | ✅ OK |
-| W09-zakres-dat | Zakres dat zapisów 2024-10-03 – 2026-11-28 (liczba miesięcy) | >= 24 | 26 | ✅ OK |
+| W09-zakres-dat | Zakres dat zapisów 2024-10-03 – 2026-11-28, liczba miesięcy (informacyjnie) | >= 24 (pełny zbiór) | 26 | ℹ️ INFO |
 
 ## Test negatywny (czy weryfikacja wykrywa błędy)
 
-Na kopii próbki wprowadzono celowo 3 błędy w `zapisy.csv` oraz błąd nagłówka w `kursy.csv`:
+Na kopii próbki wprowadzono celowo 3 błędy w `zapisy.csv` i błąd nagłówka w `kursy.csv`, a osobno ograniczono historię zapisów do 6 miesięcy:
 
 | Wprowadzony błąd | Oczekiwana reakcja | Wynik |
 |---|---|:---:|
@@ -69,5 +69,6 @@ Na kopii próbki wprowadzono celowo 3 błędy w `zapisy.csv` oraz błąd nagłó
 | data `2024-13-45` | W06-zapisy = BŁĄD | ✅ wykryto |
 | zapis do nieistniejącej edycji | W05-zapis-edycja = BŁĄD | ✅ wykryto |
 | zmieniona nazwa kolumny w nagłówku `kursy.csv` | loader odmawia ładowania (kod 2), dane w hurtowni bez zmian | ✅ |
+| paczka z 6 miesiącami zapisów (2026-06 – 2026-11) | W09 = INFO (6 mies.), ładowanie kończy się sukcesem | ✅ |
 
 Ładowanie z błędami zostało zapisane w `meta.ladowanie` ze statusem `blad`; ponowne ładowanie poprawnej próbki przywróciło stan „sukces” (ładowanie pełne, idempotentne).

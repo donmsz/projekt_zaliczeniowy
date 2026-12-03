@@ -9,7 +9,8 @@ Reguły (wynik zapisywany w meta.weryfikacja_importu):
   W06  poprawność typów: daty (RRRR-MM-DD) i liczby dają się zrzutować
   W07  wartości słownikowe (format, status edycji, typ klienta, statusy zapisu/płatności)
   W08  spójność kwot: kwota_netto = kwota_brutto - kwota_rabatu; zwrot <= netto
-  W09  zakres dat zapisów (informacyjnie: liczba miesięcy historii)
+  W09  zakres dat zapisów – reguła INFORMACYJNA (wynik INFO, nie blokuje ładowania);
+       wymóg >= 24 mies. historii dotyczy pełnego zbioru z generatora (S01-07)
 
 Uruchomienie samodzielne (dla ostatniego ładowania):
     python src/etl/sales/weryfikuj_import.py [--wejscie KATALOG] [--raport PLIK.md]
@@ -30,7 +31,7 @@ from sales.kontrakt import (  # noqa: E402
     FORMATY, KWOTY, PLIKI, STATUSY_EDYCJI, STATUSY_PLATNOSCI, STATUSY_ZAPISU, TYPY_KLIENTA, ZRODLO,
 )
 
-Regula = tuple[str, str, str, str, bool]  # kod, opis, oczekiwano, otrzymano, ok
+Regula = tuple[str, str, str, str, "bool | None"]  # kod, opis, oczekiwano, otrzymano, ok (None = INFO)
 
 
 def _suma_w_pliku(sciezka: Path, kolumna: str) -> Decimal:
@@ -155,13 +156,18 @@ def sprawdz(katalog: Path) -> list[Regula]:
                      "FROM staging.sz_zapisy WHERE pg_input_is_valid(data_zapisu, 'date')")
     od, do, mies = (zakres.split("|") + ["", "", "0"])[:3] if zakres else ("", "", "0")
     mies = mies or "0"
-    r.append(("W09-zakres-dat", f"Zakres dat zapisów {od} – {do} (liczba miesięcy)", ">= 24", mies, int(mies) >= 24))
+    r.append(("W09-zakres-dat", f"Zakres dat zapisów {od} – {do}, liczba miesięcy (informacyjnie)",
+              ">= 24 (pełny zbiór)", mies, None))
     return r
+
+
+def _wynik(ok: "bool | None") -> str:
+    return "INFO" if ok is None else ("OK" if ok else "BLAD")
 
 
 def zapisz(id_ladowania: int, reguly: list[Regula]) -> None:
     wartosci = ",\n".join(
-        f"({id_ladowania}, {literal(k)}, {literal(o)}, {literal(e)}, {literal(g)}, '{'OK' if ok else 'BLAD'}')"
+        f"({id_ladowania}, {literal(k)}, {literal(o)}, {literal(e)}, {literal(g)}, '{_wynik(ok)}')"
         for k, o, e, g, ok in reguly
     )
     psql(f"DELETE FROM meta.weryfikacja_importu WHERE id_ladowania = {id_ladowania}",
@@ -183,7 +189,8 @@ def raport_md(id_ladowania: int, katalog: Path, reguly: list[Regula]) -> str:
         f"- **Data weryfikacji:** {datetime.now():%Y-%m-%d %H:%M}",
         f"- **Silnik:** {wersja}",
         f"- **Katalog wejściowy:** `{katalog_txt}`",
-        f"- **Wynik:** {sum(ok for *_, ok in reguly)}/{len(reguly)} reguł spełnionych",
+        f"- **Wynik:** {sum(ok is True for *_, ok in reguly)}/{sum(ok is not None for *_, ok in reguly)} "
+        f"reguł kontrolnych spełnionych (+ {sum(ok is None for *_, ok in reguly)} informacyjna)",
         "",
         "## Załadowane pliki",
         "",
@@ -196,7 +203,7 @@ def raport_md(id_ladowania: int, katalog: Path, reguly: list[Regula]) -> str:
     linie += ["", "## Reguły weryfikacji", "",
               "| Kod | Opis | Oczekiwano | Otrzymano | Wynik |", "|---|---|---:|---:|:---:|"]
     for k, o, e, g, ok in reguly:
-        linie.append(f"| {k} | {o} | {e} | {g} | {'✅ OK' if ok else '❌ BŁĄD'} |")
+        linie.append(f"| {k} | {o} | {e} | {g} | {'ℹ️ INFO' if ok is None else ('✅ OK' if ok else '❌ BŁĄD')} |")
     return "\n".join(linie) + "\n"
 
 
@@ -205,12 +212,12 @@ def weryfikuj(id_ladowania: int, katalog: Path, raport: Path | None = None) -> i
     zapisz(id_ladowania, reguly)
     print("\nWeryfikacja importu:")
     for k, o, e, g, ok in reguly:
-        print(f"  [{'OK  ' if ok else 'BŁĄD'}] {k:<20} {o} (oczekiwano {e}, otrzymano {g})")
+        print(f"  [{ {'INFO': 'INFO', 'OK': 'OK  ', 'BLAD': 'BŁĄD'}[_wynik(ok)] }] {k:<20} {o} (oczekiwano {e}, otrzymano {g})")
     if raport:
         raport.parent.mkdir(parents=True, exist_ok=True)
         raport.write_text(raport_md(id_ladowania, katalog, reguly), encoding="utf-8")
         print(f"\nRaport zapisano: {raport}")
-    return sum(not ok for *_, ok in reguly)
+    return sum(ok is False for *_, ok in reguly)
 
 
 def main() -> int:
