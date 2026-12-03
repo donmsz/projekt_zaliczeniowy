@@ -4,13 +4,21 @@ Skrypty sprintu 1 komunikują się z PostgreSQL przez klienta ``psql`` (instalow
 razem z PostgreSQL 16 lub dostępnego w kontenerze Dockera). Dzięki temu pierwsze
 ładowanie nie wymaga instalowania żadnych pakietów Pythona – wystarcza biblioteka
 standardowa (NFR-05). Masowe ładowanie odbywa się poleceniem ``\\copy`` (COPY),
-zgodnie z ADR-002.
+zgodnie z ADR-002. Odstępstwo od ADR-002 (psql zamiast psycopg) opisano
+w src/warehouse/README.md.
 
-Konfiguracja połączenia (w tej kolejności):
-  1. zmienne środowiskowe PGHOST, PGPORT, PGDATABASE, PGUSER, PGPASSWORD,
-  2. plik ``.env`` w katalogu głównym repozytorium (wzór: ``.env.example``),
-  3. opcjonalnie EDUPRO_PSQL – pełne polecenie psql, np.
-     ``docker compose exec -T db psql -U edupro -d edupro``.
+Wybór klienta psql (w tej kolejności):
+  1. EDUPRO_PSQL – pełne polecenie psql z .env, np.
+     ``docker compose exec -T db psql -U edupro -d edupro``,
+  2. program ``psql`` z PATH (lokalna instalacja PostgreSQL 16),
+  3. psql z kontenera ``db`` z docker-compose.yml (gdy psql nie ma w PATH, a jest Docker).
+
+Parametry połączenia: zmienne PGHOST, PGPORT, PGDATABASE, PGUSER, PGPASSWORD
+ze środowiska lub z pliku ``.env`` w katalogu głównym repozytorium.
+
+Kodowanie: treść SQL (zawierającą polskie znaki) przekazujemy do psql przez
+standardowe wejście w UTF-8, a nie w argumentach wiersza poleceń – na Windowsie
+argumenty są przekodowywane na stronę kodową konsoli, co psuje polskie znaki.
 """
 from __future__ import annotations
 
@@ -32,7 +40,7 @@ def wczytaj_env(sciezka: Path = REPO_ROOT / ".env") -> None:
     """Wczytuje proste pary KLUCZ=WARTOŚĆ z pliku .env (nie nadpisuje istniejących zmiennych)."""
     if not sciezka.exists():
         return
-    for linia in sciezka.read_text(encoding="utf-8").splitlines():
+    for linia in sciezka.read_text(encoding="utf-8-sig").splitlines():
         linia = linia.strip()
         if not linia or linia.startswith("#") or "=" not in linia:
             continue
@@ -44,14 +52,18 @@ def polecenie_psql() -> list[str]:
     """Zwraca bazowe polecenie psql (lokalne lub z kontenera)."""
     wczytaj_env()
     if os.environ.get("EDUPRO_PSQL"):
-        return shlex.split(os.environ["EDUPRO_PSQL"])
-    if shutil.which("psql") is None:
-        sys.exit(
-            "Nie znaleziono programu psql. Zainstaluj PostgreSQL 16 (klient psql) "
-            "albo ustaw w .env zmienną EDUPRO_PSQL, np.:\n"
-            "  EDUPRO_PSQL=docker compose exec -T db psql -U edupro -d edupro"
-        )
-    return ["psql"]
+        return shlex.split(os.environ["EDUPRO_PSQL"], posix=(os.name != "nt"))
+    if shutil.which("psql"):
+        return ["psql"]
+    if shutil.which("docker"):
+        return ["docker", "compose", "-f", str(REPO_ROOT / "docker-compose.yml"),
+                "exec", "-T", "-e", "PGCLIENTENCODING=UTF8", "db", "psql",
+                "-U", os.environ.get("PGUSER", "edupro"), "-d", os.environ.get("PGDATABASE", "edupro")]
+    sys.exit(
+        "Nie znaleziono programu psql ani Dockera. Zainstaluj PostgreSQL 16 (klient psql) "
+        "albo Docker Desktop, albo ustaw w .env zmienną EDUPRO_PSQL, np.:\n"
+        "  EDUPRO_PSQL=docker compose exec -T db psql -U edupro -d edupro"
+    )
 
 
 def psql(
@@ -59,28 +71,34 @@ def psql(
     plik_sql: Path | None = None,
     stdin: bytes | None = None,
     jedna_transakcja: bool = False,
-    zmienne: dict[str, str] | None = None,
 ) -> str:
     """Uruchamia psql i zwraca wynik (tryb bez nagłówków, separator '|').
 
-    ``polecenia`` – kolejne polecenia SQL / metapolecenia (przekazywane jako -c),
-    ``plik_sql``  – skrypt SQL do wykonania (przekazywany przez stdin, więc działa
-                    także dla psql uruchomionego w kontenerze),
-    ``stdin``     – dane dla ``\\copy ... FROM pstdin``.
+    Tryb zwykły: ``polecenia`` (instrukcje SQL) albo ``plik_sql`` są wysyłane do psql
+    przez standardowe wejście w UTF-8.
+    Tryb ładowania (``stdin`` = dane CSV): ``polecenia`` trafiają do argumentów -c
+    (muszą być w ASCII), a dane – na standardowe wejście dla ``\\copy ... FROM pstdin``.
     """
     cmd = polecenie_psql() + ["-X", "-q", "-A", "-t", "-F", "|", "-v", "ON_ERROR_STOP=1"]
     if jedna_transakcja:
         cmd.append("-1")
-    for nazwa, wartosc in (zmienne or {}).items():
-        cmd += ["-v", f"{nazwa}={wartosc}"]
-    for p in polecenia:
-        cmd += ["-c", p]
-    if plik_sql is not None:
-        if stdin is not None:
+    if stdin is not None:
+        if plik_sql is not None:
             raise ValueError("Nie można jednocześnie przekazać plik_sql i stdin")
+        for p in polecenia:
+            if not p.isascii():
+                raise ValueError(f"Polecenie -c musi być w ASCII: {p!r}")
+            cmd += ["-c", p]
+        wejscie = stdin
+    else:
+        skrypt = plik_sql.read_bytes() if plik_sql is not None else b""
+        if polecenia:
+            skrypt += ("\n" + ";\n".join(polecenia) + ";\n").encode("utf-8")
         cmd += ["-f", "-"]
-        stdin = plik_sql.read_bytes()
-    wynik = subprocess.run(cmd, input=stdin, capture_output=True, env=os.environ.copy())
+        wejscie = skrypt
+    env = os.environ.copy()
+    env["PGCLIENTENCODING"] = "UTF8"
+    wynik = subprocess.run(cmd, input=wejscie, capture_output=True, env=env, cwd=REPO_ROOT)
     if wynik.returncode != 0:
         raise PsqlError(wynik.stderr.decode("utf-8", errors="replace").strip())
     return wynik.stdout.decode("utf-8", errors="replace").strip()
