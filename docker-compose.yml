@@ -1,0 +1,25 @@
+# EduPro Analytics – lokalna hurtownia danych (S01-08, ADR-001)
+# Uruchomienie:  docker compose up -d
+# Dane logowania pochodzą z pliku .env (wzór: .env.example); bez .env używane są wartości domyślne.
+services:
+  db:
+    image: postgres:16
+    container_name: edupro-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${PGDATABASE:-edupro}
+      POSTGRES_USER: ${PGUSER:-edupro}
+      POSTGRES_PASSWORD: ${PGPASSWORD:-edupro_local}
+      TZ: Europe/Warsaw
+    ports:
+      - "${PGPORT:-5432}:5432"
+    volumes:
+      - edupro_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${PGUSER:-edupro} -d ${PGDATABASE:-edupro}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  edupro_pgdata:
