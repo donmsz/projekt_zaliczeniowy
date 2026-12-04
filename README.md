@@ -50,13 +50,21 @@ Szczegółowe uzasadnienie decyzji znajduje się w `docs/architecture/adr/` (zad
 
 ## Uruchomienie
 
-_Instrukcja odtworzenia środowiska od zera w czasie < 2 h (NFR-05) zostanie uzupełniona w Sprincie 1 po zakończeniu zadań `S01-07` i `S01-08`._
+_Pełna instrukcja odtworzenia środowiska (NFR-05) powstanie w zadaniu `S01-28`. Poniżej stan po `S01-08`._
 
-1. Wymagania wstępne: Python 3.11+, PostgreSQL 16 (lub Docker), Power BI Desktop.
-2. Wygenerowanie danych syntetycznych: `src/generator/` _(w przygotowaniu)_.
-3. Utworzenie struktur i załadowanie hurtowni: `src/warehouse/` + `src/etl/` _(w przygotowaniu)_.
-4. Uruchomienie testów jakości danych: `tests/data_quality/` _(w przygotowaniu)_.
-5. Otwarcie raportów: projekt Power BI z katalogu `bi/` _(w przygotowaniu)_.
+1. Wymagania wstępne: Python 3.11+, Docker (lub PostgreSQL 16 z klientem `psql`), Power BI Desktop.
+2. Konfiguracja i baza danych:
+
+        cp .env.example .env
+        docker compose up -d
+        python src/warehouse/utworz_struktury.py
+
+3. Pierwsze ładowanie systemu zapisów (próbka z repozytorium, docelowo dane z generatora `S01-07a`):
+
+        python src/etl/sales/zaladuj_system_zapisow.py --wejscie data/sample/system_zapisow
+
+4. Szczegóły, wariant bez Dockera i kontrola wyniku: [`src/warehouse/README.md`](src/warehouse/README.md).
+5. Generator danych (`src/generator/`), testy jakości (`tests/data_quality/`) i raporty (`bi/`) – _w przygotowaniu_.
 
 ## Zasady pracy
 

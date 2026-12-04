@@ -1,0 +1,11 @@
+kod_kursu,nazwa_kursu,kategoria,poziom_trudnosci,opis,cena_katalogowa,czas_trwania_godz,data_modyfikacji
+KRS-001,Excel dla analityków,Analiza danych,podstawowy,Kurs excel dla analityków – program autorski EduPro,1490.00,16,2024-01-02
+KRS-002,SQL w praktyce,Analiza danych,średniozaawansowany,Kurs sql w praktyce – program autorski EduPro,1890.00,24,2024-01-02
+KRS-003,Power BI – raportowanie,Business Intelligence,średniozaawansowany,Kurs power bi – raportowanie – program autorski EduPro,2290.00,24,2024-01-02
+KRS-004,Python dla analityków,Programowanie,podstawowy,Kurs python dla analityków – program autorski EduPro,2490.00,32,2024-01-02
+KRS-005,Zarządzanie projektami Agile,Zarządzanie,podstawowy,Kurs zarządzanie projektami agile – program autorski EduPro,1690.00,16,2024-01-02
+KRS-006,Scrum Master – przygotowanie do certyfikacji,Zarządzanie,zaawansowany,Kurs scrum master – przygotowanie do certyfikacji – program autorski EduPro,2790.00,24,2024-01-02
+KRS-007,Komunikacja w zespole,Kompetencje miękkie,podstawowy,Kurs komunikacja w zespole – program autorski EduPro,990.00,8,2024-01-02
+KRS-008,Machine Learning – wprowadzenie,Programowanie,zaawansowany,Kurs machine learning – wprowadzenie – program autorski EduPro,3290.00,40,2024-01-02
+KRS-009,RODO dla pracowników,Prawo i compliance,podstawowy,Kurs rodo dla pracowników – program autorski EduPro,690.00,6,2024-01-02
+KRS-010,Negocjacje w sprzedaży,Kompetencje miękkie,średniozaawansowany,Kurs negocjacje w sprzedaży – program autorski EduPro,1290.00,12,2024-01-02
