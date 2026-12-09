@@ -1,17 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1960" height="1330" viewBox="0 0 1960 1330" role="img" aria-labelledby="title desc">
 <title id="title">EduPro — Data Lineage</title><desc id="desc">Przepływ danych EduPro: 6 systemów źródłowych, proces ETL/ELT w Pythonie, warstwy staging, core i mart w PostgreSQL oraz raporty Power BI.</desc>
 <defs>
-<marker id="a7f93a8" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#7f93a8"/></marker>
-<marker id="a9fb3c8" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#9fb3c8"/></marker>
-<marker id="a345b80" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#345b80"/></marker>
-<marker id="a2a6ea8" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#2a6ea8"/></marker>
-<marker id="a7a5ba6" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#7a5ba6"/></marker>
-<marker id="ac9a46a" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#c9a46a"/></marker>
-<marker id="a1f8a70" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#1f8a70"/></marker>
-<marker id="ab5476b" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#b5476b"/></marker>
-<marker id="a4f6d7a" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#4f6d7a"/></marker>
-<marker id="ad9b98a" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#d9b98a"/></marker>
 <marker id="ac07a12" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#c07a12"/></marker>
+<marker id="ac9a46a" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#c9a46a"/></marker>
+<marker id="ab5476b" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#b5476b"/></marker>
+<marker id="ad9b98a" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#d9b98a"/></marker>
+<marker id="a9fb3c8" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#9fb3c8"/></marker>
+<marker id="a4f6d7a" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#4f6d7a"/></marker>
+<marker id="a7f93a8" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#7f93a8"/></marker>
+<marker id="a7a5ba6" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#7a5ba6"/></marker>
+<marker id="a2a6ea8" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#2a6ea8"/></marker>
+<marker id="a345b80" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#345b80"/></marker>
+<marker id="a1f8a70" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#1f8a70"/></marker>
 <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#001220" flood-opacity="0.10"/></filter></defs>
 <rect x="0" y="0" width="1960" height="1330" fill="#f3f6fa"/><rect x="0" y="0" width="1960" height="116" fill="#142b45"/>
 <text x="40" y="39" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#a9c4df" text-anchor="start" >EDUPRO  /  ARCHITEKTURA ROZWIĄZANIA</text>
@@ -35,16 +35,15 @@
 <rect x="58" y="200" width="26" height="20" rx="5" fill="#2a6ea8"/>
 <text x="71.0" y="214.5" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle" >S1</text>
 <text x="92" y="215" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#263b50" text-anchor="start" >System zapisów i sprzedaży</text>
-<text x="58" y="244" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#526579" text-anchor="start" >CSV · kursy, edycje, klienci, zapisy</text>
-<text x="58" y="268" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#2a6ea8" text-anchor="start" >zadanie: S01-08 ✓ / S01-09</text>
+<text x="58" y="244" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#526579" text-anchor="start" >CSV · zamówienia, zapisy, zwroty</text>
+<text x="58" y="268" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#2a6ea8" text-anchor="start" >zadanie: S01-08 ✓ / S01-09 ✓</text>
 <rect x="58" y="282" width="160" height="20" rx="5" fill="#e3f3ea"/>
-<text x="66" y="296.5" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#1d7a4a" text-anchor="start" >pierwsze ładowanie OK</text>
-<rect x="360" y="187.0" width="270" height="126" rx="10" fill="#ffffff" stroke="#2a6ea8" stroke-width="1.5" filter="url(#shadow)"/>
-<text x="374" y="211.0" font-family="Consolas, monospace" font-size="13" font-weight="400" fill="#263b50" text-anchor="start" >staging.sz_kursy</text>
-<text x="374" y="231.0" font-family="Consolas, monospace" font-size="13" font-weight="400" fill="#263b50" text-anchor="start" >staging.sz_edycje</text>
-<text x="374" y="251.0" font-family="Consolas, monospace" font-size="13" font-weight="400" fill="#263b50" text-anchor="start" >staging.sz_klienci</text>
-<text x="374" y="271.0" font-family="Consolas, monospace" font-size="13" font-weight="400" fill="#263b50" text-anchor="start" >staging.sz_uczestnicy</text>
-<text x="374" y="291.0" font-family="Consolas, monospace" font-size="13" font-weight="400" fill="#263b50" text-anchor="start" >staging.sz_zapisy</text>
+<text x="66" y="296.5" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#1d7a4a" text-anchor="start" >staging + core OK</text>
+<rect x="360" y="197.0" width="270" height="106" rx="10" fill="#ffffff" stroke="#2a6ea8" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="374" y="221.0" font-family="Consolas, monospace" font-size="12.5" font-weight="400" fill="#263b50" text-anchor="start" >sz_kursy · sz_edycje</text>
+<text x="374" y="241.0" font-family="Consolas, monospace" font-size="12.5" font-weight="400" fill="#263b50" text-anchor="start" >sz_klienci · sz_uczestnicy</text>
+<text x="374" y="261.0" font-family="Consolas, monospace" font-size="12.5" font-weight="400" fill="#263b50" text-anchor="start" >sz_rabaty · sz_zamowienia</text>
+<text x="374" y="281.0" font-family="Consolas, monospace" font-size="12.5" font-weight="400" fill="#263b50" text-anchor="start" >sz_zapisy · sz_zwroty</text>
 <path d="M310 250.0 L356 250.0" fill="none" stroke="#2a6ea8" stroke-width="2" marker-end="url(#a2a6ea8)"/>
 <rect x="40" y="358" width="270" height="128" rx="12" fill="#ffffff" stroke="#cbd4df" stroke-width="1" filter="url(#shadow)"/>
 <rect x="40" y="358" width="5" height="128" rx="2" fill="#7a5ba6"/>

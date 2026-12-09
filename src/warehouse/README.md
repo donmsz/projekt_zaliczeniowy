@@ -1,6 +1,6 @@
-# Hurtownia danych EduPro – konfiguracja i pierwsze ładowanie (S01-08)
+# Hurtownia danych EduPro – konfiguracja i procesy ładowania
 
-**Karta Trello:** S01-08 (#28) | **Powiązanie:** R-01, ADR-001, ADR-002, ADR-004 | **Silnik:** PostgreSQL 16
+**Karty Trello:** S01-08 (#28) konfiguracja i pierwsze ładowanie, S01-09 (#29) ETL danych sprzedażowych | **Powiązanie:** R-01, ADR-001, ADR-002, ADR-004 | **Silnik:** PostgreSQL 16
 
 ## Co zawiera ten katalog
 
@@ -9,13 +9,23 @@
 | `00_utworz_baze.sql` | rola `edupro` i baza `edupro` – tylko dla instalacji lokalnej bez Dockera |
 | `01_schematy.sql` | schematy `staging`, `core`, `mart`, `meta` |
 | `meta/01_dziennik_ladowan.sql` | dziennik ładowań ETL i wyniki weryfikacji importu |
-| `staging/01_system_zapisow.sql` | 5 tabel surowych źródła nr 1 (`staging.sz_*`) |
+| `meta/02_etapy_ladowania.sql` | etapy każdego ładowania (staging → weryfikacja → core) – S01-09 |
+| `staging/01_system_zapisow.sql` | 8 tabel surowych źródła nr 1 (`staging.sz_*`), kontrakt v2; odtwarzane przy każdym uruchomieniu |
 | `core/01_wymiary.sql` | 8 wymiarów z modelu S01-04 (`core.dim_*`), pola SCD2 |
 | `core/02_fakty.sql` | `core.fact_zapisy`, `core.fact_szkolenia` z kluczami obcymi i indeksami |
 | `core/03_dane_referencyjne.sql` | kalendarz 2023–2027, 3 formaty szkoleń, lokalizacja techniczna `ONLINE` |
-| `utworz_struktury.py` | uruchamia powyższe skrypty w odpowiedniej kolejności |
+| `core/04_rozszerzenie_sprzedazy.sql` | `dim_zamowienie`, `dim_rabat`, nowe kolumny `fact_zapisy` i `dim_klient` – S01-09 |
+| `core/10_zasil_z_systemu_zapisow.sql` | transformacja staging → core (UPSERT) – uruchamiana przez ETL, nie przez `utworz_struktury.py` |
+| `utworz_struktury.py` | tworzy struktury (skrypty 01–04) w odpowiedniej kolejności |
 
-Loader i weryfikacja: `src/etl/sales/zaladuj_system_zapisow.py`, `src/etl/sales/weryfikuj_import.py`.
+Procesy (katalog `src/etl/sales/`):
+
+| Skrypt | Zakres |
+|---|---|
+| `etl_sprzedaz.py` | **S01-09** – pełny proces: pliki → staging → weryfikacja importu → core |
+| `zaladuj_system_zapisow.py` | S01-08 – tylko pliki → staging + weryfikacja |
+| `weryfikuj_import.py` | reguły W01–W10 (wywoływane automatycznie, można też ręcznie) |
+| `kontrakt.py` | nazwy plików i kolumn (kontrakt v2) |
 Skrypty wymagają tylko **Pythona 3.11+** (biblioteka standardowa) i klienta **psql** – bez instalowania pakietów.
 
 ## Uruchomienie krok po kroku (ok. 10 minut)
@@ -53,17 +63,25 @@ psql -U postgres -f src/warehouse/00_utworz_baze.sql
 python src/warehouse/utworz_struktury.py
 ```
 
-Oczekiwany wynik: `[OK]` dla 6 skryptów oraz `core 10`, `meta 4`, `staging 5` obiektów. Skrypty są idempotentne.
+Oczekiwany wynik: `[OK]` dla 8 skryptów oraz `core 12`, `meta 6`, `staging 8` obiektów. Skrypty są idempotentne.
 
-### 4. Pierwsze ładowanie – system zapisów
+> **Masz bazę z S01-08?** Uruchom ten krok ponownie po pobraniu zmian. Tabele `staging` zostaną odtworzone w wersji 2 kontraktu, a `core` dostanie nowe tabele i kolumny (`ADD COLUMN IF NOT EXISTS`) – bez utraty danych.
+
+### 4. Proces ETL danych sprzedażowych (S01-09)
 
 ```bash
 # próbka z repozytorium (do czasu ukończenia generatora S01-07a)
-python src/etl/sales/zaladuj_system_zapisow.py --wejscie data/sample/system_zapisow
+python src/etl/sales/etl_sprzedaz.py --wejscie data/sample/system_zapisow
 
 # docelowo – pełne dane z generatora (domyślny katalog data/generated/system_zapisow)
-python src/etl/sales/zaladuj_system_zapisow.py
+python src/etl/sales/etl_sprzedaz.py
 ```
+
+Proces zapisuje każdy etap w `meta.ladowanie_etap`. Gdy weryfikacja importu wykryje błąd, etap `core` jest pomijany i **hurtownia (core) pozostaje bez zmian**. Na końcu wypisuje liczności tabel core i rozbicie sprzedaży B2B/B2C na zapisy opłacone, anulowane i oczekujące na płatność.
+
+**Ponowne uruchomienie** jest bezpieczne: staging ładuje się od nowa, a core aktualizuje się po kluczach biznesowych (`INSERT … ON CONFLICT DO UPDATE`). Na tych samych danych wynik jest identyczny (te same klucze, kwoty i statusy), a zmiana w źródle (np. anulowanie zapisu i zwrot) aktualizuje istniejący wiersz zamiast tworzyć nowy. Rekordy usunięte ze źródła nie są usuwane z core – obsługę usunięć i ładowanie przyrostowe obejmuje S01-29.
+
+Samo ładowanie do staging (bez core) – jak w S01-08: `python src/etl/sales/zaladuj_system_zapisow.py --wejscie …`.
 
 Reguła W09 (zakres historii ≥ 24 mies.) jest informacyjna – ma wynik `INFO` i nie blokuje ładowania,
 bo wymóg dotyczy pełnego zbioru z generatora, a nie każdej paczki danych.
@@ -74,6 +92,7 @@ Loader sprawdza nagłówki plików, ładuje każdy plik w osobnej transakcji (`T
 
 ```sql
 SELECT * FROM meta.v_ostatnie_ladowania;                  -- status i liczba błędów weryfikacji
+SELECT * FROM meta.v_przebieg_ostatniego_ladowania;       -- etapy, czasy, liczności warstw
 SELECT * FROM meta.weryfikacja_importu
  WHERE id_ladowania = (SELECT max(id_ladowania) FROM meta.ladowanie);
 ```
@@ -87,10 +106,16 @@ Weryfikację można też powtórzyć samodzielnie: `python src/etl/sales/weryfik
 | ADR-002 | połączenie z bazą przez `psycopg` / `SQLAlchemy`, zależności w `requirements.txt` | klient `psql` wywoływany z Pythona (`src/etl/common/psql.py`), ładowanie `\copy` | brak zależności do instalowania (NFR-05), ten sam mechanizm `COPY` co w ADR-002; `requirements.txt` powstanie, gdy pojawią się pierwsze pakiety (generator, testy) |
 | ERD (S01-04) | `Dim_Data`: dzień, miesiąc, kwartał, rok | dodatkowo `nazwa_miesiaca`, `dzien_tygodnia`, `czy_weekend` | potrzebne w raportach (osie miesięcy, analiza dni tygodnia – INT-06) |
 | ERD (S01-04) | `Fact_Szkolenia.id_prowadzacego` NOT NULL | kolumna dopuszcza NULL | zostanie zastąpiona tabelą pomostową z S01-05 |
+| ERD (S01-04) | brak zamówień i rabatów w modelu | **S01-09:** `Dim_Zamowienie` (typ B2B/B2C, kanał, liczba miejsc, status) i `Dim_Rabat` (+ rekord `BRAK`) | wymaganie S01-09: zamówienia B2B/B2C, rabaty; kanał sprzedaży potrzebny w KPI S01-16 |
+| ERD (S01-04) | `Fact_Zapisy`: kwoty, status zapisu, ukończenie | **S01-09:** dodatkowo `id_zamowienia`, `id_rabatu`, `id_daty_platnosci`, `id_daty_zwrotu`, `status_platnosci`, `czy_oplacony`, `czy_anulowany`, `liczba_zwrotow`, kolumny audytu | rozróżnienie zapisów opłaconych i anulowanych, zwroty częściowe i wielokrotne |
+| ERD (S01-04) | `Dim_Klient` bez nazwy | **S01-09:** `nazwa_firmy` (tylko B2B), `miasto` | analiza klientów korporacyjnych (S01-30); nazwa firmy nie jest daną osobową, dla B2C pole pozostaje puste |
+| S01-26 | pseudonimizacja uczestników | **S01-09 (tymczasowo):** `kod_uczestnika` = SHA-256 identyfikatora źródłowego | do core nie trafiają imię, nazwisko, e-mail ani telefon; docelowy schemat (sól, wspólny ID między źródłami) – S01-26, S01-12 |
+| S01-15 | SCD2 dla kursu, klienta, lokalizacji | **S01-09:** aktualizacja wersji aktualnej (jak SCD1) | wersjonowanie historii zmian – S01-15 |
 
 ## Zakres i dalsze kroki
 
-- S01-08 ładuje źródło nr 1 do `staging` i tworzy puste struktury `core` (z danymi referencyjnymi).
-- Transformacja `staging → core` (czyszczenie, pseudonimizacja, SCD2) to zadania S01-09, S01-12, S01-13, S01-14, S01-15, S01-26.
+- S01-08 ładuje źródło nr 1 do `staging` i tworzy struktury `core` (z danymi referencyjnymi).
+- S01-09 zasila `core` danymi sprzedażowymi: kursy, edycje, klienci, uczestnicy (pseudonim), rabaty, zamówienia, zapisy ze zwrotami, szkolenia.
+- Dalsze transformacje: czyszczenie i rejestr odrzuceń (S01-13), wspólny ID uczestnika (S01-12), SCD2 (S01-15), pseudonimizacja docelowa (S01-26), ładowanie przyrostowe (S01-29).
 - Widoki `mart` pod Power BI – S01-14, S01-16 i kolejne.
 - Tabela pomostowa edycja–prowadzący zostanie dodana po zatwierdzeniu S01-05 (do tego czasu `fact_szkolenia.id_prowadzacego` dopuszcza NULL).
