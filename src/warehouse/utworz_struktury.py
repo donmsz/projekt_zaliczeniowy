@@ -19,11 +19,15 @@ from common.psql import PsqlError, psql  # noqa: E402
 SKRYPTY = [
     "01_schematy.sql",
     "meta/01_dziennik_ladowan.sql",
+    "meta/02_etapy_ladowania.sql",
     "staging/01_system_zapisow.sql",
     "core/01_wymiary.sql",
     "core/02_fakty.sql",
     "core/03_dane_referencyjne.sql",
+    "core/04_rozszerzenie_sprzedazy.sql",
 ]
+# Skrypty zasilające (core/10_*.sql, mart/20_*.sql) NIE są tu uruchamiane –
+# wywołują je procesy ETL (src/etl/...).
 
 
 def main() -> int:
