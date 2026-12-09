@@ -31,20 +31,22 @@ Szczegółowe uzasadnienie decyzji znajduje się w `docs/architecture/adr/` (zad
     docs/
       analysis/        mapa interesariuszy, katalog wymagań, MoSCoW, traceability
         interviews/    notatki z wywiadów i warsztatów
-      architecture/    słownik danych i KPI
+      architecture/    opis warstw hurtowni, kontrakt danych źródłowych, słownik danych i KPI
         adr/           rekordy decyzji architektonicznych (min. 4 ADR)
         diagrams/      diagramy C4 (Context, Container), ERD, Data Lineage
       scrum/           Team Agreement, DoR/DoD, konfiguracja Trello, metryki
         sprints/       notatki z Planning, Daily, Review, Retro (folder na sprint)
-      tests/           raport z testów jakości, uzgodnienie ze źródłem, test użyteczności
+      tests/           raporty weryfikacji importu i przepływu, testy jakości, uzgodnienie ze źródłem, test użyteczności
     data/
       raw/             dane źródłowe (pliki wygenerowane lokalnie, wyłączone z Git)
       generated/       wynik generatora danych syntetycznych (wyłączony z Git)
+      sample/          mała fikcyjna próbka danych w repo – do testów ETL bez generatora
     src/
       generator/       generator danych syntetycznych (min. 24 mies., 500 tys. zdarzeń LMS)
-      etl/             ekstrakcja i ładowanie: sales, lms, finance, surveys
-      warehouse/       DDL i transformacje: staging → core → mart
+      etl/             ekstrakcja i ładowanie: sales, lms, finance, surveys; uruchom_przeplyw.py – cały przepływ
+      warehouse/       DDL i transformacje: staging → core → mart (+ meta: dziennik ładowań)
     tests/
+      etl/             testy automatyczne procesów ETL i przepływu przez warstwy
       data_quality/    reguły i testy jakości danych (min. 10)
     bi/                model i raporty Power BI w formacie tekstowym (PBIP/TMDL)
 
