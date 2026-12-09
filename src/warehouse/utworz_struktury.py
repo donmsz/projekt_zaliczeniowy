@@ -25,6 +25,8 @@ SKRYPTY = [
     "core/02_fakty.sql",
     "core/03_dane_referencyjne.sql",
     "core/04_rozszerzenie_sprzedazy.sql",
+    "meta/03_weryfikacja_przeplywu.sql",
+    "mart/01_struktury.sql",
 ]
 # Skrypty zasilające (core/10_*.sql, mart/20_*.sql) NIE są tu uruchamiane –
 # wywołują je procesy ETL (src/etl/...).
