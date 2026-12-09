@@ -86,6 +86,8 @@ Nazwy zgodne z modelem S01-04 ([ERD.md](ERD.md)); w PostgreSQL zapisywane małym
 
 ## 4. Warstwa mart i powiązanie z raportami
 
+**Stan po S01-14:** warstwa `mart` zawiera tabele schematu gwiazdy – `fact_zapisy`, `fact_szkolenia` i 9 wymiarów `dim_*` – odświeżane z core przy każdym przepływie ([warstwy-hurtowni.md](../warstwy-hurtowni.md)). Widoki KPI z tabeli poniżej powstaną na tych tabelach w zadaniach S01-16…S01-22.
+
 | Widok `mart` (planowany) | KPI | Tabele `core` | Raporty Power BI |
 |---|---|---|---|
 | `v_sprzedaz_zapisy` | przychód netto po zwrotach, liczba zapisów, rabaty, zwroty | `Fact_Zapisy` + wymiary | Dashboard zarządczy, Raport operacyjny |
