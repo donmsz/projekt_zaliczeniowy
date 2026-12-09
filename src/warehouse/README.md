@@ -1,6 +1,6 @@
 # Hurtownia danych EduPro – konfiguracja i procesy ładowania
 
-**Karty Trello:** S01-08 (#28) konfiguracja i pierwsze ładowanie, S01-09 (#29) ETL danych sprzedażowych | **Powiązanie:** R-01, ADR-001, ADR-002, ADR-004 | **Silnik:** PostgreSQL 16
+**Karty Trello:** S01-08 (#28) konfiguracja i pierwsze ładowanie, S01-09 (#29) ETL danych sprzedażowych, S01-14 (#34) warstwy staging/core/mart | **Powiązanie:** R-01, ADR-001, ADR-002, ADR-004 | **Silnik:** PostgreSQL 16
 
 ## Co zawiera ten katalog
 
@@ -16,13 +16,20 @@
 | `core/03_dane_referencyjne.sql` | kalendarz 2023–2027, 3 formaty szkoleń, lokalizacja techniczna `ONLINE` |
 | `core/04_rozszerzenie_sprzedazy.sql` | `dim_zamowienie`, `dim_rabat`, nowe kolumny `fact_zapisy` i `dim_klient` – S01-09 |
 | `core/10_zasil_z_systemu_zapisow.sql` | transformacja staging → core (UPSERT) – uruchamiana przez ETL, nie przez `utworz_struktury.py` |
-| `utworz_struktury.py` | tworzy struktury (skrypty 01–04) w odpowiedniej kolejności |
+| `meta/03_weryfikacja_przeplywu.sql` | wyniki weryfikacji przepływu staging → core → mart – S01-14 |
+| `mart/01_struktury.sql` | 9 tabel wymiarów i 2 tabele faktów dla Power BI (schemat gwiazdy) – S01-14 |
+| `mart/20_odswiez_mart.sql` | pełne odświeżenie mart z core w jednej transakcji – uruchamiane przez przepływ |
+| `utworz_struktury.py` | tworzy struktury wszystkich warstw w odpowiedniej kolejności |
+
+Opis warstw, ich zasad i weryfikacji: [docs/architecture/warstwy-hurtowni.md](../../docs/architecture/warstwy-hurtowni.md).
 
 Procesy (katalog `src/etl/sales/`):
 
 | Skrypt | Zakres |
 |---|---|
-| `etl_sprzedaz.py` | **S01-09** – pełny proces: pliki → staging → weryfikacja importu → core |
+| `../uruchom_przeplyw.py` | **S01-14** – pełny przepływ: pliki → staging → core → mart + weryfikacja przepływu (**zalecane**) |
+| `../weryfikuj_przeplyw.py` | reguły P01–P09 – zgodność trzech warstw (wywoływane automatycznie) |
+| `etl_sprzedaz.py` | S01-09 – pliki → staging → weryfikacja importu → core (bez mart) |
 | `zaladuj_system_zapisow.py` | S01-08 – tylko pliki → staging + weryfikacja |
 | `weryfikuj_import.py` | reguły W01–W10 (wywoływane automatycznie, można też ręcznie) |
 | `kontrakt.py` | nazwy plików i kolumn (kontrakt v2) |
@@ -63,11 +70,19 @@ psql -U postgres -f src/warehouse/00_utworz_baze.sql
 python src/warehouse/utworz_struktury.py
 ```
 
-Oczekiwany wynik: `[OK]` dla 8 skryptów oraz `core 12`, `meta 6`, `staging 8` obiektów. Skrypty są idempotentne.
+Oczekiwany wynik: `[OK]` dla 10 skryptów oraz `core 12`, `mart 11`, `meta 7`, `staging 8` obiektów. Skrypty są idempotentne.
 
 > **Masz bazę z S01-08?** Uruchom ten krok ponownie po pobraniu zmian. Tabele `staging` zostaną odtworzone w wersji 2 kontraktu, a `core` dostanie nowe tabele i kolumny (`ADD COLUMN IF NOT EXISTS`) – bez utraty danych.
 
-### 4. Proces ETL danych sprzedażowych (S01-09)
+### 4. Przepływ staging → core → mart (S01-14)
+
+```bash
+python src/etl/uruchom_przeplyw.py --wejscie data/sample/system_zapisow
+```
+
+Uruchamia 5 etapów: staging → weryfikacja importu → core → mart → weryfikacja przepływu (P01–P09). Każdy zapisuje status, czas i liczności w `meta.ladowanie_etap`. Opcje `--raport-importu PLIK.md` i `--raport-przeplywu PLIK.md` zapisują raporty. Szczegóły: [warstwy-hurtowni.md](../../docs/architecture/warstwy-hurtowni.md).
+
+#### Sam proces ETL sprzedaży do core (S01-09)
 
 ```bash
 # próbka z repozytorium (do czasu ukończenia generatora S01-07a)
@@ -93,11 +108,21 @@ Loader sprawdza nagłówki plików, ładuje każdy plik w osobnej transakcji (`T
 ```sql
 SELECT * FROM meta.v_ostatnie_ladowania;                  -- status i liczba błędów weryfikacji
 SELECT * FROM meta.v_przebieg_ostatniego_ladowania;       -- etapy, czasy, liczności warstw
+SELECT * FROM meta.weryfikacja_przeplywu                   -- staging | core | mart obok siebie
+ WHERE id_ladowania = (SELECT max(id_ladowania) FROM meta.ladowanie);
 SELECT * FROM meta.weryfikacja_importu
  WHERE id_ladowania = (SELECT max(id_ladowania) FROM meta.ladowanie);
 ```
 
 Weryfikację można też powtórzyć samodzielnie: `python src/etl/sales/weryfikuj_import.py`.
+
+### 6. Testy automatyczne
+
+```bash
+python -m unittest discover -s tests/etl -t . -v       # 15 testów: ETL sprzedaży (T1–T8) i przepływ warstw (F1–F7)
+```
+
+Testy ładują próbkę do bazy z `.env` – nie uruchamiać na bazie z danymi, których nie chcemy nadpisać.
 
 ## Odstępstwa od dokumentów projektowych
 
@@ -117,5 +142,5 @@ Weryfikację można też powtórzyć samodzielnie: `python src/etl/sales/weryfik
 - S01-08 ładuje źródło nr 1 do `staging` i tworzy struktury `core` (z danymi referencyjnymi).
 - S01-09 zasila `core` danymi sprzedażowymi: kursy, edycje, klienci, uczestnicy (pseudonim), rabaty, zamówienia, zapisy ze zwrotami, szkolenia.
 - Dalsze transformacje: czyszczenie i rejestr odrzuceń (S01-13), wspólny ID uczestnika (S01-12), SCD2 (S01-15), pseudonimizacja docelowa (S01-26), ładowanie przyrostowe (S01-29).
-- Widoki `mart` pod Power BI – S01-14, S01-16 i kolejne.
+- S01-14 dodaje warstwę `mart` (tabele faktów i wymiarów) i weryfikację przepływu; widoki KPI na tabelach mart – S01-16 i kolejne.
 - Tabela pomostowa edycja–prowadzący zostanie dodana po zatwierdzeniu S01-05 (do tego czasu `fact_szkolenia.id_prowadzacego` dopuszcza NULL).
