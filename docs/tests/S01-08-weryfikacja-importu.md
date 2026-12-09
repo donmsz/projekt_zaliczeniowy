@@ -1,5 +1,7 @@
 # Weryfikacja importu – źródło `system_zapisow` (ładowanie #1)
 
+> **Uwaga:** raport historyczny dla kontraktu w wersji 1 (S01-08). Od S01-09 obowiązuje kontrakt v2 i nowa próbka – aktualny raport: [S01-09-weryfikacja-importu.md](S01-09-weryfikacja-importu.md).
+
 - **Data weryfikacji:** 2026-12-03 21:41
 - **Silnik:** PostgreSQL 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1)
 - **Katalog wejściowy:** `data/sample/system_zapisow`
