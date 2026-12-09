@@ -1,10 +1,10 @@
 kod_klienta,typ_klienta,nazwa_firmy,nip,id_klienta_b2b,segment_klienta,miasto,data_rejestracji
-KL-B0001,B2B,Alfa Logistyka sp. z o.o.,5296820486,CRM-1001,Korporacja,Lublin,2024-09-19
-KL-B0002,B2B,Beta Software S.A.,5237183296,CRM-1002,Korporacja,Poznań,2024-06-03
-KL-B0003,B2B,Gamma Finanse sp. z o.o.,5214443850,CRM-1003,MŚP,Katowice,2024-10-12
-KL-B0004,B2B,Delta Energia S.A.,5275701930,CRM-1004,Korporacja,Gdańsk,2024-08-06
-KL-B0005,B2B,Omega Retail sp. z o.o.,5275171986,CRM-1005,Korporacja,Katowice,2024-09-20
-KL-B0006,B2B,Sigma Medical sp. z o.o.,5284871749,CRM-1006,MŚP,Poznań,2024-08-21
+KL-B0001,B2B,Alfa Logistyka sp. z o.o.,5263948553,CRM-1001,Korporacja,Gdańsk,2024-08-15
+KL-B0002,B2B,Beta Software S.A.,5246109392,CRM-1002,MŚP,Warszawa,2024-07-09
+KL-B0003,B2B,Gamma Finanse sp. z o.o.,5297998874,CRM-1003,Korporacja,Katowice,2024-09-01
+KL-B0004,B2B,Delta Energia S.A.,5236821744,CRM-1004,Korporacja,Katowice,2024-09-28
+KL-B0005,B2B,Omega Retail sp. z o.o.,5278621065,CRM-1005,Korporacja,Lublin,2024-10-21
+KL-B0006,B2B,Sigma Medical sp. z o.o.,5299106819,CRM-1006,MŚP,Poznań,2024-08-21
 KL-B0007,B2B,Kappa Bud S.A.,5271425491,CRM-1007,MŚP,Katowice,2024-11-24
 KL-B0008,B2B,Lambda Media sp. z o.o.,5279145394,CRM-1008,Korporacja,Katowice,2024-07-17
 KL-C0001,B2C,,,,Klient indywidualny,Lublin,2025-10-04
