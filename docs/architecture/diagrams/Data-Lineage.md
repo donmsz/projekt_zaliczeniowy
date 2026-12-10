@@ -20,7 +20,7 @@ Diagram pokazuje drogę danych od 6 systemów źródłowych przez proces ETL/ELT
 
 | Kod | Źródło | Format | Tabele `staging` | Zadanie ETL |
 |---|---|---|---|---|
-| S1 | System zapisów i sprzedaży | CSV | `sz_kursy`, `sz_edycje`, `sz_klienci`, `sz_uczestnicy`, `sz_zapisy` | S01-08 (pierwsze ładowanie), S01-09 |
+| S1 | System zapisów i sprzedaży | CSV | `sz_kursy`, `sz_edycje`, `sz_klienci`, `sz_uczestnicy`, `sz_rabaty`, `sz_zamowienia`, `sz_zapisy`, `sz_zwroty` | S01-08 (pierwsze ładowanie), S01-09 (kontrakt v2, zasilenie core) |
 | S2 | CRM | CSV | `crm_klienci_b2b` | S01-09, S01-12 |
 | S3 | Platforma LMS | JSON (≥ 500 tys. zdarzeń) | `lms_zdarzenia` (kolumna `JSONB`) | S01-10 |
 | S4 | System harmonogramowania | CSV | `hr_prowadzacy`, `hr_sale`, `hr_przydzialy` | S01-09 |
@@ -64,7 +64,7 @@ Nazwy zgodne z modelem S01-04 ([ERD.md](ERD.md)); w PostgreSQL zapisywane małym
 | `Dim_Lokalizacja` (SCD2) | sala / miasto | S1, S4 | ← `sz_edycje.kod_lokalizacji`, `hr_sale`; rekord techniczny `ONLINE` |
 | `Bridge_Edycja_Prowadzacy` | edycja ↔ trener (M:N) | S4 | ← `hr_przydzialy` (projekt S01-05) |
 
-### Lineage kolumn – źródło S1 (już załadowane do staging)
+### Lineage kolumn – źródło S1 (zaimplementowane: S01-08 staging, S01-09 core)
 
 | Plik źródłowy → `staging` | Transformacja | Cel w `core` |
 |---|---|---|
@@ -73,10 +73,14 @@ Nazwy zgodne z modelem S01-04 ([ERD.md](ERD.md)); w PostgreSQL zapisywane małym
 | `sz_zapisy.kod_edycji` | lookup edycji; przez edycję: kurs, format, lokalizacja | `fact_zapisy.id_edycji`, `id_kursu`, `id_formatu`, `id_lokalizacji` |
 | `sz_zapisy.id_uczestnika_zrodlo` + `sz_uczestnicy.email` | ujednolicenie ID → skrót (pseudonimizacja) | `dim_uczestnik.kod_uczestnika` → `fact_zapisy.id_uczestnika` |
 | `sz_zapisy.kod_klienta` | lookup wersji aktualnej na datę zapisu (SCD2) | `fact_zapisy.id_klienta` |
-| `sz_zapisy.kwota_brutto`, `kwota_rabatu`, `kwota_netto`, `kwota_zwrotu` | tekst → `numeric(12,2)`, puste → 0 | kolumny kwot w `fact_zapisy` |
-| `sz_zapisy.status_zapisu`, `czy_ukonczono` | słownik / `true/false` → `boolean` | `fact_zapisy.status_zapisu`, `czy_ukonczono` |
+| `sz_zapisy.kwota_brutto`, `kwota_rabatu`, `kwota_netto` | tekst → `numeric(12,2)`, puste → 0 | kolumny kwot w `fact_zapisy` |
+| `sz_zwroty.kwota_zwrotu`, `data_zwrotu` | suma i liczba zwrotów na zapis, ostatnia data → lookup | `fact_zapisy.kwota_zwrotu`, `liczba_zwrotow`, `id_daty_zwrotu` |
+| `sz_zapisy.kod_zamowienia` + `sz_zamowienia.*` | lookup zamówienia (typ B2B/B2C, kanał, status) | `dim_zamowienie` → `fact_zapisy.id_zamowienia` |
+| `sz_zapisy.kod_rabatu` + `sz_rabaty.*` | lookup rabatu, pusty kod → `BRAK` | `dim_rabat` → `fact_zapisy.id_rabatu` |
+| `sz_zapisy.status_platnosci`, `data_platnosci` | data wpłaty → `czy_oplacony`, lookup daty | `fact_zapisy.status_platnosci`, `czy_oplacony`, `id_daty_platnosci` |
+| `sz_zapisy.status_zapisu`, `czy_ukonczono` | słownik / `true/false` → `boolean`; `anulowany` → `czy_anulowany` | `fact_zapisy.status_zapisu`, `czy_anulowany`, `czy_ukonczono` |
 | `sz_edycje.*` | tekst → typy, słownik statusów | `dim_edycja`, `fact_szkolenia` |
-| `sz_kursy.*` | SCD2 wg `data_modyfikacji` | `dim_kurs` |
+| `sz_kursy.*` | SCD2 wg `data_modyfikacji` (S01-15; w S01-09 aktualizacja wersji bieżącej) | `dim_kurs` |
 | `sz_klienci.*` | SCD2, typ B2B/B2C | `dim_klient` |
 | `sz_uczestnicy.imie`, `nazwisko`, `email`, `telefon` | **nie są przenoszone** (RODO) | — |
 
@@ -105,7 +109,7 @@ Model semantyczny Power BI (format PBIP/TMDL, ADR-003) importuje widoki `mart` z
 - **ERD (S01-04):** wszystkie tabele `core` z modelu; tabele planowane odpowiadają rozszerzeniom opisanym w ERD.md, pkt 8.
 - **Mapa interesariuszy:** odbiorcy raportów odpowiadają rolom INT-01…INT-06; zakresy dostępu (RLS dla kierowników produktu i trenerów) realizuje S01-34. Analizy INT-07 (marketing, lejek B2C) to zadania Should/Could (S01-49, S01-52) – poza tym diagramem.
 - **ADR-004:** podział `staging` → `core` → `mart`, pseudonimizacja na wejściu do `core`.
-- **S01-08 (PR #6):** tabele `staging.sz_*`, dziennik `meta.*` i weryfikacja importu są zaimplementowane – nazwy tabel staging źródła S1 na diagramie są z nimi zgodne.
+- **S01-08 (PR #6), S01-09:** tabele `staging.sz_*` (8 tabel, kontrakt v2), dziennik `meta.*`, weryfikacja importu i zasilenie core są zaimplementowane – nazwy tabel staging źródła S1 na diagramie są z nimi zgodne.
 
 ## 6. Kryteria akceptacji
 
