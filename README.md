@@ -50,7 +50,7 @@ Szczegółowe uzasadnienie decyzji znajduje się w `docs/architecture/adr/` (zad
 
 ## Uruchomienie
 
-_Pełna instrukcja odtworzenia środowiska (NFR-05) powstanie w zadaniu `S01-28`. Poniżej stan po `S01-08`._
+_Pełna instrukcja odtworzenia środowiska (NFR-05) powstanie w zadaniu `S01-28`. Poniżej stan po `S01-09`._
 
 1. Wymagania wstępne: Python 3.11+, Docker (lub PostgreSQL 16 z klientem `psql`), Power BI Desktop.
 2. Konfiguracja i baza danych:
@@ -59,9 +59,9 @@ _Pełna instrukcja odtworzenia środowiska (NFR-05) powstanie w zadaniu `S01-28`
         docker compose up -d
         python src/warehouse/utworz_struktury.py
 
-3. Pierwsze ładowanie systemu zapisów (próbka z repozytorium, docelowo dane z generatora `S01-07a`):
+3. Proces ETL danych sprzedażowych: pliki → staging → core (próbka z repozytorium, docelowo dane z generatora `S01-07a`):
 
-        python src/etl/sales/zaladuj_system_zapisow.py --wejscie data/sample/system_zapisow
+        python src/etl/sales/etl_sprzedaz.py --wejscie data/sample/system_zapisow
 
 4. Szczegóły, wariant bez Dockera i kontrola wyniku: [`src/warehouse/README.md`](src/warehouse/README.md).
 5. Generator danych (`src/generator/`), testy jakości (`tests/data_quality/`) i raporty (`bi/`) – _w przygotowaniu_.

@@ -1,0 +1,5 @@
+kod_rabatu,nazwa_rabatu,typ_rabatu,wartosc_rabatu,typ_klienta,data_od,data_do
+B2B-10,Rabat umowny dla firm,procentowy,10.00,B2B,2024-01-01,
+GRUPA-15,Rabat grupowy od 5 osób,procentowy,15.00,B2B,2024-01-01,
+PROMO-15,Promocja sezonowa,procentowy,15.00,B2C,2024-09-01,2026-12-31
+POWROT-200,Rabat dla powracającego uczestnika,kwotowy,200.00,B2C,2025-01-01,

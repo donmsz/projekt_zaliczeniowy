@@ -1,14 +1,17 @@
-"""S01-08 | Weryfikacja poprawności importu systemu zapisów (plik źródłowy <-> staging).
+"""S01-08, S01-09 | Weryfikacja poprawności importu systemu zapisów (plik źródłowy <-> staging).
 
 Reguły (wynik zapisywany w meta.weryfikacja_importu):
   W01  liczba wierszy w pliku = liczba wierszy w tabeli staging (dla każdego pliku)
   W02  sumy kwot w pliku = sumy kwot w staging (uzgodnienie finansowe)
   W03  unikalność kluczy biznesowych
   W04  brak pustych kluczy biznesowych
-  W05  integralność powiązań: kursy -> edycje -> zapisy -> uczestnicy/klienci
+  W05  integralność powiązań: kursy -> edycje -> zapisy -> uczestnicy/klienci/zamówienia/rabaty, zwroty -> zapisy
   W06  poprawność typów: daty (RRRR-MM-DD) i liczby dają się zrzutować
-  W07  wartości słownikowe (format, status edycji, typ klienta, statusy zapisu/płatności)
-  W08  spójność kwot: kwota_netto = kwota_brutto - kwota_rabatu; zwrot <= netto
+  W07  wartości słownikowe (format, statusy edycji/zapisu/płatności/zamówienia, typy klienta/zamówienia/rabatu)
+  W08  spójność kwot: kwota_netto = kwota_brutto - kwota_rabatu; suma zwrotów zapisu <= kwota_netto
+  W10  spójność biznesowa zamówień i statusów (S01-09): klient i typ zamówienia, liczba miejsc,
+       status 'zwrocona' <=> istnieje zwrot, anulowany zapis nie jest „opłacony bez zwrotu”,
+       status zamówienia zgodny ze statusami zapisów, rabat zgodny z typem klienta
   W09  zakres dat zapisów – reguła INFORMACYJNA (wynik INFO, nie blokuje ładowania);
        wymóg >= 24 mies. historii dotyczy pełnego zbioru z generatora (S01-07)
 
@@ -28,7 +31,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from common.psql import REPO_ROOT, literal, psql, wartosc  # noqa: E402
 from sales.kontrakt import (  # noqa: E402
-    FORMATY, KWOTY, PLIKI, STATUSY_EDYCJI, STATUSY_PLATNOSCI, STATUSY_ZAPISU, TYPY_KLIENTA, ZRODLO,
+    FORMATY, KWOTY, PLIKI, STATUSY_EDYCJI, STATUSY_PLATNOSCI, STATUSY_ZAMOWIENIA, STATUSY_ZAPISU,
+    TYPY_KLIENTA, TYPY_KLIENTA_RABATU, TYPY_RABATU, ZRODLO,
 )
 
 Regula = tuple[str, str, str, str, "bool | None"]  # kod, opis, oczekiwano, otrzymano, ok (None = INFO)
@@ -92,11 +96,17 @@ def sprawdz(katalog: Path) -> list[Regula]:
         ("W05-zapis-uczestn", "Zapisy bez istniejącego uczestnika", "staging.sz_zapisy", "id_uczestnika_zrodlo", "staging.sz_uczestnicy", "id_uczestnika_zrodlo"),
         ("W05-zapis-klient", "Zapisy bez istniejącego klienta", "staging.sz_zapisy", "kod_klienta", "staging.sz_klienci", "kod_klienta"),
         ("W05-uczestn-klient", "Uczestnicy bez istniejącego klienta", "staging.sz_uczestnicy", "kod_klienta", "staging.sz_klienci", "kod_klienta"),
+        ("W05-zapis-zamowien", "Zapisy bez istniejącego zamówienia", "staging.sz_zapisy", "kod_zamowienia", "staging.sz_zamowienia", "kod_zamowienia"),
+        ("W05-zamow-klient", "Zamówienia bez istniejącego klienta", "staging.sz_zamowienia", "kod_klienta", "staging.sz_klienci", "kod_klienta"),
+        ("W05-zwrot-zapis", "Zwroty do nieistniejącego zapisu", "staging.sz_zwroty", "kod_zapisu", "staging.sz_zapisy", "kod_zapisu"),
     ]
     for kod, opis, t_dz, k_dz, t_rodz, k_rodz in powiazania:
         r.append(regula_zero(kod, opis,
                              f"SELECT count(*) FROM {t_dz} d WHERE NOT EXISTS "
                              f"(SELECT 1 FROM {t_rodz} p WHERE p.{k_rodz} = d.{k_dz})"))
+    r.append(regula_zero("W05-zapis-rabat", "Zapisy z kodem rabatu spoza słownika rabaty.csv",
+                         "SELECT count(*) FROM staging.sz_zapisy d WHERE coalesce(kod_rabatu, '') <> '' AND NOT EXISTS "
+                         "(SELECT 1 FROM staging.sz_rabaty p WHERE p.kod_rabatu = d.kod_rabatu)"))
 
     # W06 – typy danych (pg_input_is_valid – PostgreSQL 16)
     typy = {
@@ -104,8 +114,11 @@ def sprawdz(katalog: Path) -> list[Regula]:
         "staging.sz_edycje": {"date": ["data_rozpoczecia", "data_zakonczenia"], "numeric": ["limit_miejsc", "cena"]},
         "staging.sz_klienci": {"date": ["data_rejestracji"], "numeric": []},
         "staging.sz_uczestnicy": {"date": ["data_rejestracji"], "numeric": []},
-        "staging.sz_zapisy": {"date": ["data_zapisu", "data_platnosci", "data_zwrotu"],
-                              "numeric": ["kwota_brutto", "kwota_rabatu", "kwota_netto", "kwota_zwrotu"]},
+        "staging.sz_rabaty": {"date": ["data_od", "data_do"], "numeric": ["wartosc_rabatu"]},
+        "staging.sz_zamowienia": {"date": ["data_zamowienia"], "numeric": ["liczba_miejsc"]},
+        "staging.sz_zapisy": {"date": ["data_zapisu", "data_platnosci"],
+                              "numeric": ["kwota_brutto", "kwota_rabatu", "kwota_netto"]},
+        "staging.sz_zwroty": {"date": ["data_zwrotu"], "numeric": ["kwota_zwrotu"]},
     }
     for tabela, grupy in typy.items():
         warunki = []
@@ -128,6 +141,10 @@ def sprawdz(katalog: Path) -> list[Regula]:
         ("W07-typ-klienta", "Nieznany typ klienta", "staging.sz_klienci", "typ_klienta", TYPY_KLIENTA),
         ("W07-status-zapisu", "Nieznany status zapisu", "staging.sz_zapisy", "status_zapisu", STATUSY_ZAPISU),
         ("W07-status-platn", "Nieznany status płatności", "staging.sz_zapisy", "status_platnosci", STATUSY_PLATNOSCI),
+        ("W07-typ-zamow", "Nieznany typ zamówienia", "staging.sz_zamowienia", "typ_zamowienia", TYPY_KLIENTA),
+        ("W07-status-zamow", "Nieznany status zamówienia", "staging.sz_zamowienia", "status_zamowienia", STATUSY_ZAMOWIENIA),
+        ("W07-typ-rabatu", "Nieznany typ rabatu", "staging.sz_rabaty", "typ_rabatu", TYPY_RABATU),
+        ("W07-rabat-klient", "Nieznany typ klienta w rabacie", "staging.sz_rabaty", "typ_klienta", TYPY_KLIENTA_RABATU),
     ]
     for kod, opis, tabela, kol, dozwolone in slowniki:
         r.append(regula_zero(kod, opis,
@@ -140,14 +157,48 @@ def sprawdz(katalog: Path) -> list[Regula]:
     # (wiersze z niepoprawnymi liczbami wychwytuje W06 – tu są pomijane, aby rzutowanie nie przerwało kontroli)
     poprawne_kwoty = ("FROM staging.sz_zapisy WHERE " + " AND ".join(
         f"pg_input_is_valid(coalesce({k}, '0'), 'numeric')"
-        for k in ("kwota_brutto", "kwota_rabatu", "kwota_netto", "kwota_zwrotu")))
+        for k in ("kwota_brutto", "kwota_rabatu", "kwota_netto")))
     r.append(regula_zero("W08-netto", "kwota_netto = kwota_brutto - kwota_rabatu (niezgodne wiersze)",
                          f"SELECT count(*) FROM (SELECT * {poprawne_kwoty}) z WHERE "
                          "coalesce(kwota_netto, '0')::numeric <> coalesce(kwota_brutto, '0')::numeric "
                          "- coalesce(kwota_rabatu, '0')::numeric"))
-    r.append(regula_zero("W08-zwrot", "kwota_zwrotu <= kwota_netto (niezgodne wiersze)",
-                         f"SELECT count(*) FROM (SELECT * {poprawne_kwoty}) z WHERE "
-                         "coalesce(kwota_zwrotu, '0')::numeric > coalesce(kwota_netto, '0')::numeric"))
+    r.append(regula_zero("W08-zwrot", "Suma zwrotów zapisu <= kwota_netto (niezgodne zapisy)",
+                         f"SELECT count(*) FROM (SELECT * {poprawne_kwoty}) z "
+                         "JOIN (SELECT kod_zapisu, sum(kwota_zwrotu::numeric) s FROM staging.sz_zwroty "
+                         "      WHERE pg_input_is_valid(kwota_zwrotu, 'numeric') GROUP BY kod_zapisu) w USING (kod_zapisu) "
+                         "WHERE w.s > coalesce(z.kwota_netto, '0')::numeric"))
+
+    # W10 – spójność biznesowa zamówień i statusów (S01-09)
+    spojnosc = [
+        ("W10-klient-zamow", "Zapis i jego zamówienie mają różnych klientów",
+         "SELECT count(*) FROM staging.sz_zapisy z JOIN staging.sz_zamowienia o USING (kod_zamowienia) "
+         "WHERE z.kod_klienta <> o.kod_klienta"),
+        ("W10-typ-zamow", "Typ zamówienia (B2B/B2C) różny od typu klienta",
+         "SELECT count(*) FROM staging.sz_zamowienia o JOIN staging.sz_klienci k USING (kod_klienta) "
+         "WHERE o.typ_zamowienia <> k.typ_klienta"),
+        ("W10-liczba-miejsc", "Liczba miejsc w zamówieniu różna od liczby zapisów",
+         "SELECT count(*) FROM staging.sz_zamowienia o WHERE pg_input_is_valid(o.liczba_miejsc, 'integer') AND "
+         "o.liczba_miejsc::int <> (SELECT count(*) FROM staging.sz_zapisy z WHERE z.kod_zamowienia = o.kod_zamowienia)"),
+        ("W10-zwrot-status", "Status płatności 'zwrocona' bez zwrotu albo zwrot przy innym statusie",
+         "SELECT count(*) FROM staging.sz_zapisy z WHERE (z.status_platnosci = 'zwrocona') <> "
+         "EXISTS (SELECT 1 FROM staging.sz_zwroty w WHERE w.kod_zapisu = z.kod_zapisu)"),
+        ("W10-anul-platnosc", "Zapis anulowany ze statusem 'oplacona' (wpłata bez zwrotu)",
+         "SELECT count(*) FROM staging.sz_zapisy WHERE status_zapisu = 'anulowany' AND status_platnosci = 'oplacona'"),
+        ("W10-platnosc-data", "Niespójna data płatności: opłacony bez daty albo nieopłacony z datą",
+         "SELECT count(*) FROM staging.sz_zapisy WHERE (status_platnosci = 'nieoplacona') = (coalesce(data_platnosci, '') <> '')"),
+        ("W10-status-zamow", "Status zamówienia niezgodny ze statusami jego zapisów",
+         "SELECT count(*) FROM staging.sz_zamowienia o JOIN ("
+         "  SELECT kod_zamowienia, bool_and(status_zapisu = 'anulowany') wsz_anul, bool_or(status_zapisu = 'anulowany') jakis_anul, "
+         "         bool_or(status_platnosci = 'nieoplacona') jakis_nieopl FROM staging.sz_zapisy GROUP BY kod_zamowienia) z USING (kod_zamowienia) "
+         "WHERE o.status_zamowienia <> CASE WHEN wsz_anul THEN 'anulowane' WHEN jakis_anul THEN 'czesciowo_anulowane' "
+         "                                  WHEN jakis_nieopl THEN 'nieoplacone' ELSE 'oplacone' END"),
+        ("W10-rabat-klient", "Rabat przeznaczony dla innego typu klienta",
+         "SELECT count(*) FROM staging.sz_zapisy z JOIN staging.sz_rabaty r USING (kod_rabatu) "
+         "JOIN staging.sz_klienci k ON k.kod_klienta = z.kod_klienta "
+         "WHERE r.typ_klienta <> 'wszyscy' AND r.typ_klienta <> k.typ_klienta"),
+    ]
+    for kod, opis, sql in spojnosc:
+        r.append(regula_zero(kod, opis, sql))
 
     # W09 – zakres historii (informacyjnie; wymóg >= 24 mies. dotyczy pełnego zbioru z generatora)
     zakres = wartosc("SELECT min(data_zapisu::date) || '|' || max(data_zapisu::date) || '|' || "
