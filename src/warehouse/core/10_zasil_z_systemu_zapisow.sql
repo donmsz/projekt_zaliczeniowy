@@ -7,6 +7,7 @@
 -- Zasady:
 --   * idempotencja – każdy krok to UPSERT po kluczu biznesowym (INSERT ... ON CONFLICT DO UPDATE),
 --     więc ponowne uruchomienie na tych samych danych nie tworzy duplikatów i daje ten sam wynik;
+--   * staging = pełny stan źródła: rekordy nieobecne już w staging są usuwane z core (krok 10);
 --   * typowanie i proste czyszczenie: trim, puste -> NULL, tekst -> date / numeric / boolean
 --     (pełne reguły czyszczenia i rejestr odrzuceń – S01-13);
 --   * wymiary SCD2 (kurs, klient, lokalizacja) są tu aktualizowane jak SCD1 na wersji aktualnej –
@@ -170,3 +171,49 @@ ON CONFLICT (id_edycji) DO UPDATE SET
     id_daty = EXCLUDED.id_daty, id_kursu = EXCLUDED.id_kursu, id_formatu = EXCLUDED.id_formatu,
     id_lokalizacji = EXCLUDED.id_lokalizacji, liczba_uczestnikow = EXCLUDED.liczba_uczestnikow,
     czas_trwania_godz = EXCLUDED.czas_trwania_godz;
+
+-- 10. Rekordy usunięte w źródle -----------------------------------------------------------------
+-- Staging zawiera PEŁNY stan systemu zapisów, więc rekord nieobecny w staging został usunięty
+-- w źródle (albo zmienił się zbiór danych, np. próbka -> generator). Bez tego kroku taki rekord
+-- zostawał w core na zawsze, a reguły P01–P07 kończyły się błędem przy każdym kolejnym ładowaniu.
+-- Kolejność: najpierw fakty, potem wymiary (klucze obce). Kroki 1–9 przepięły już fakty na
+-- aktualne wiersze wymiarów, więc usuwane są tylko wiersze, do których nic się nie odwołuje.
+-- Jeśli do usuwanego wymiaru odwołuje się fakt z innego źródła (np. LMS), transakcja zakończy się
+-- błędem klucza obcego – świadomie, zamiast cicho usuwać dane innego procesu.
+-- TODO S01-15: dla wymiarów SCD2 (kurs, klient) zamiast DELETE zamykać wersję (wazny_do, czy_aktualny).
+-- Lokalizacje nie są usuwane: rekord bez zapisów niczego nie zniekształca, a ONLINE to dane referencyjne.
+
+-- Bezpiecznik: pusty plik zapisów przeszedłby weryfikację importu i wyczyściłby całe core.
+DO $$
+BEGIN
+    IF NOT EXISTS (SELECT 1 FROM staging.sz_zapisy) OR NOT EXISTS (SELECT 1 FROM staging.sz_edycje) THEN
+        RAISE EXCEPTION 'staging.sz_zapisy lub staging.sz_edycje jest pusta – przerwano, aby nie usunąć danych z core';
+    END IF;
+END $$;
+
+DELETE FROM core.fact_zapisy f
+WHERE NOT EXISTS (SELECT 1 FROM staging.sz_zapisy z WHERE trim(z.kod_zapisu) = f.kod_zapisu);
+
+DELETE FROM core.fact_szkolenia fs
+USING core.dim_edycja e
+WHERE e.id_edycji = fs.id_edycji
+  AND NOT EXISTS (SELECT 1 FROM staging.sz_edycje se WHERE trim(se.kod_edycji) = e.kod_edycji);
+
+DELETE FROM core.dim_zamowienie d
+WHERE NOT EXISTS (SELECT 1 FROM staging.sz_zamowienia s WHERE trim(s.kod_zamowienia) = d.kod_zamowienia);
+
+DELETE FROM core.dim_edycja d
+WHERE NOT EXISTS (SELECT 1 FROM staging.sz_edycje s WHERE trim(s.kod_edycji) = d.kod_edycji);
+
+DELETE FROM core.dim_uczestnik d
+WHERE NOT EXISTS (SELECT 1 FROM staging.sz_uczestnicy s WHERE encode(sha256(convert_to('edupro:' || trim(s.id_uczestnika_zrodlo), 'UTF8')), 'hex') = d.kod_uczestnika);
+
+DELETE FROM core.dim_klient d
+WHERE NOT EXISTS (SELECT 1 FROM staging.sz_klienci s WHERE trim(s.kod_klienta) = d.kod_klienta);
+
+DELETE FROM core.dim_rabat d
+WHERE d.kod_rabatu <> 'BRAK'
+  AND NOT EXISTS (SELECT 1 FROM staging.sz_rabaty s WHERE trim(s.kod_rabatu) = d.kod_rabatu);
+
+DELETE FROM core.dim_kurs d
+WHERE NOT EXISTS (SELECT 1 FROM staging.sz_kursy s WHERE trim(s.kod_kursu) = d.kod_kursu);
