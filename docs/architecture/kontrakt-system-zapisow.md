@@ -12,7 +12,7 @@ System zapisów jest pierwszym źródłem ładowanym do hurtowni. Eksportuje 8 p
 | 1 | S01-08 | 5 plików: kursy, edycje, klienci, uczestnicy, zapisy (zwrot i kanał sprzedaży w `zapisy.csv`) |
 | 2 | S01-09 | **nowe pliki:** `zamowienia.csv`, `rabaty.csv`, `zwroty.csv`; **nowe kolumny:** `edycje.miasto`, `zapisy.kod_zamowienia`; **przeniesione:** `kanal_sprzedazy` → `zamowienia.csv`, `kwota_zwrotu` i `data_zwrotu` → `zwroty.csv` (zapis może mieć kilka zwrotów, także częściowych) |
 
-> **@Jan (S01-07a):** generator powinien od razu zapisywać pliki w wersji 2. Loader odrzuci plik z nagłówkiem z wersji 1.
+> **Dla generatora (S01-07a, Yurii Patsora):** generator powinien od razu zapisywać pliki w wersji 2. Loader odrzuci plik z nagłówkiem z wersji 1.
 
 ## Format plików
 
