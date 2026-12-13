@@ -1,5 +1,5 @@
 Project EduPro {
-  Note: 'Model hurtowni danych EduPro - S01-04 / R-03'
+  Note: 'Model hurtowni danych EduPro - S01-04 / S01-05 / R-03'
 }
 
 // TABELE WYMIAROW
@@ -13,6 +13,8 @@ Table Dim_Data {
   rok int
 }
 
+// WYMIAR SCD2
+
 Table Dim_Kurs {
   id_kursu int [pk, increment]
   kod_kursu varchar(50) [not null]
@@ -20,9 +22,15 @@ Table Dim_Kurs {
   kategoria varchar(100)
   poziom_trudnosci varchar(50)
   opis varchar(500)
-  wazny_od datetime
+  wazny_od datetime [not null]
   wazny_do datetime
-  czy_aktualny boolean
+  czy_aktualny boolean [not null, default: true]
+
+  indexes {
+    (kod_kursu, wazny_od) [unique]
+  }
+
+  Note: 'SCD2: zmiana monitorowanych atrybutow kursu powoduje utworzenie nowej wersji rekordu z nowym kluczem zastepczym.'
 }
 
 Table Dim_Uczestnik {
@@ -90,6 +98,20 @@ Table Dim_Klient {
   Note: 'Wymiar klienta B2B/B2C'
 }
 
+// TABELA POMOSTOWA - S01-05
+
+Table Bridge_Edycja_Prowadzacy {
+  id_edycji int [not null]
+  id_prowadzacego int [not null]
+  rola_prowadzacego varchar(50)
+
+  indexes {
+    (id_edycji, id_prowadzacego) [pk]
+  }
+
+  Note: 'Ziarno: pojedyncze przypisanie prowadzacego do edycji kursu. Rozwiazanie relacji wiele-do-wielu.'
+}
+
 // TABELE FAKTOW
 
 Table Fact_Zapisy {
@@ -117,7 +139,6 @@ Table Fact_Szkolenia {
   id_edycji int [pk]
   id_daty int [not null]
   id_kursu int [not null]
-  id_prowadzacego int [not null]
   id_formatu int [not null]
   id_lokalizacji int [not null]
   liczba_szkolen int [default: 1]
@@ -141,9 +162,13 @@ Ref: Fact_Zapisy.id_lokalizacji > Dim_Lokalizacja.id_lokalizacji
 
 // RELACJE - FACT_SZKOLENIA
 
-Ref: Fact_Szkolenia.id_edycji - Dim_Edycja.id_edycji
+Ref: Dim_Edycja.id_edycji - Fact_Szkolenia.id_edycji
 Ref: Fact_Szkolenia.id_daty > Dim_Data.id_daty
 Ref: Fact_Szkolenia.id_kursu > Dim_Kurs.id_kursu
-Ref: Fact_Szkolenia.id_prowadzacego > Dim_Prowadzacy.id_prowadzacego
 Ref: Fact_Szkolenia.id_formatu > Dim_Format.id_formatu
 Ref: Fact_Szkolenia.id_lokalizacji > Dim_Lokalizacja.id_lokalizacji
+
+// RELACJE - TABELA POMOSTOWA
+
+Ref: Bridge_Edycja_Prowadzacy.id_edycji > Dim_Edycja.id_edycji
+Ref: Bridge_Edycja_Prowadzacy.id_prowadzacego > Dim_Prowadzacy.id_prowadzacego
