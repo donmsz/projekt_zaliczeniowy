@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   test-scd2:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
 
     env:
@@ -22,21 +22,6 @@ jobs:
       EDUPRO_SCD2_TEST: "1"
       EDUPRO_PSQL: psql
 
-    services:
-      postgres:
-        image: postgres:16
-        env:
-          POSTGRES_DB: edupro_test
-          POSTGRES_USER: edupro
-          POSTGRES_PASSWORD: edupro_test_local
-        ports:
-          - 5432:5432
-        options: >-
-          --health-cmd "pg_isready -U edupro -d edupro_test"
-          --health-interval 5s
-          --health-timeout 5s
-          --health-retries 20
-
     steps:
       - name: Pobranie kodu
         uses: actions/checkout@v4
@@ -46,10 +31,17 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Instalacja klienta PostgreSQL
+      - name: Instalacja PostgreSQL 16
         run: |
           sudo apt-get update
-          sudo apt-get install -y postgresql-client
+          sudo apt-get install -y postgresql-16 postgresql-client-16
+
+      - name: Uruchomienie PostgreSQL
+        run: |
+          sudo systemctl start postgresql
+          sudo pg_lsclusters
+          sudo -u postgres psql -v ON_ERROR_STOP=1 -c "CREATE ROLE edupro LOGIN PASSWORD 'edupro_test_local';"
+          sudo -u postgres createdb -O edupro edupro_test
 
       - name: Sprawdzenie bazy testowej
         run: |
