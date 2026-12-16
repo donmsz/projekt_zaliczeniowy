@@ -7,7 +7,7 @@ Uwaga: testy ładują próbkę data/sample/system_zapisow do bazy wskazanej w .e
 (nadpisują staging i aktualizują core). Nie uruchamiać na bazie z danymi produkcyjnymi.
 
 Scenariusze (kryteria akceptacji S01-09):
-  T1  proces odczytuje dane sprzedażowe – liczności core = liczności plików
+  T1  proces odczytuje dane sprzedażowe – liczności core = liczności plików (kursy: aktualne wersje)
   T2  zamówienia B2B i B2C – oba typy obecne, zapisy przypisane do zamówień, B2B wieloosobowe
   T3  zapisy opłacone i anulowane są rozróżnione zgodnie ze źródłem
   T4  dane trafiają do hurtowni – sumy kwot w core = sumy w plikach
@@ -82,7 +82,9 @@ class TestEtlSprzedaz(unittest.TestCase):
                              ("core.dim_klient", "klienci.csv"), ("core.dim_uczestnik", "uczestnicy.csv"),
                              ("core.dim_kurs", "kursy.csv")]:
             with self.subTest(tabela=tabela):
-                self.assertEqual(int(wartosc(f"SELECT count(*) FROM {tabela}")), len(czytaj(PROBKA, plik)))
+                # S01-15: liczność kursów dotyczy tylko aktualnych wersji SCD2.
+                warunek = " WHERE czy_aktualny" if tabela == "core.dim_kurs" else ""
+                self.assertEqual(int(wartosc(f"SELECT count(*) FROM {tabela}{warunek}")), len(czytaj(PROBKA, plik)))
         # słownik rabatów + rekord techniczny BRAK
         self.assertEqual(int(wartosc("SELECT count(*) FROM core.dim_rabat")), len(czytaj(PROBKA, "rabaty.csv")) + 1)
 
