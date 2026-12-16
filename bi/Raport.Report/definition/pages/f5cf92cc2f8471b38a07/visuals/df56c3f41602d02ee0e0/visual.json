@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "df56c3f41602d02ee0e0",
+  "position": {
+    "x": 560,
+    "y": 48.888888888888886,
+    "z": 2000,
+    "height": 140,
+    "width": 270,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "mart fact_zapisy"
+                    }
+                  },
+                  "Property": "Wartość rabatów"
+                }
+              },
+              "queryRef": "mart fact_zapisy.Wartość rabatów",
+              "nativeQueryRef": "Wartość rabatów"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "1783d400c750355682aa",
+  "position": {
+    "x": 830,
+    "y": 48.888888888888886,
+    "z": 3000,
+    "height": 140,
+    "width": 264.44444444444446,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "mart fact_zapisy"
+                    }
+                  },
+                  "Property": "Wartość zwrotów"
+                }
+              },
+              "queryRef": "mart fact_zapisy.Wartość zwrotów",
+              "nativeQueryRef": "Wartość zwrotów"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

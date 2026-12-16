@@ -1,0 +1,60 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "506355c94a0be0052f52",
+  "position": {
+    "x": 280,
+    "y": 188.88888888888889,
+    "z": 5000,
+    "height": 165.55555555555554,
+    "width": 280,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "slicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "mart dim_kurs"
+                    }
+                  },
+                  "Property": "nazwa_kursu"
+                }
+              },
+              "queryRef": "mart dim_kurs.nazwa_kursu",
+              "nativeQueryRef": "Kurs",
+              "active": true,
+              "displayName": "Kurs"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "data": [
+        {
+          "properties": {
+            "mode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Basic'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {}
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
