@@ -1,0 +1,26 @@
+model Model
+	culture: pl-PL
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: pl-PL
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["mart dim_data","mart dim_format","mart dim_klient","mart dim_kurs","mart dim_zamowienie","mart fact_zapisy"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table 'mart dim_data'
+ref table DateTableTemplate_e8dcfbbf-6481-49c0-9d41-1bddbfeb2162
+ref table LocalDateTable_063727c3-1a13-42f9-9244-4e8491d21237
+ref table 'mart dim_format'
+ref table 'mart dim_klient'
+ref table 'mart dim_kurs'
+ref table 'mart dim_zamowienie'
+ref table 'mart fact_zapisy'
+
+ref cultureInfo pl-PL
+

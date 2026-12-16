@@ -1,0 +1,100 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 50,
+            "y": 82.21253811192463
+          },
+          "nodeIndex": "mart dim_data",
+          "nodeLineageTag": "3ac3d354-6f1f-4203-bb2d-263ede5f8769",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 623.86095032051935,
+            "y": 250.72150394068882
+          },
+          "nodeIndex": "mart dim_format",
+          "nodeLineageTag": "0ca0a8d9-3991-4b57-be2c-37d4134f4baa",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 938.055269370269,
+            "y": 342
+          },
+          "nodeIndex": "mart dim_klient",
+          "nodeLineageTag": "a0e42169-d164-407c-b2fa-38ef81296301",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 480.44734816683933,
+            "y": 605.69630580399962
+          },
+          "nodeIndex": "mart dim_kurs",
+          "nodeLineageTag": "9cc21c62-ba61-4949-a1ee-d2f96ac03786",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50.015967610383029,
+            "y": 499.07212952640725
+          },
+          "nodeIndex": "mart dim_zamowienie",
+          "nodeLineageTag": "e9c8ed99-f831-4407-b23a-9c976b67fe1a",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 337.05392490068334,
+            "y": 252.35980135753294
+          },
+          "nodeIndex": "mart fact_zapisy",
+          "nodeLineageTag": "2ce16081-491d-4942-8af5-048ecccba992",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Wszystkie tabele",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Wszystkie tabele",
+  "defaultDiagram": "Wszystkie tabele"
+}
