@@ -1,0 +1,64 @@
+table 'mart dim_kurs'
+	lineageTag: 9cc21c62-ba61-4949-a1ee-d2f96ac03786
+
+	column id_kursu
+		dataType: int64
+		formatString: 0
+		lineageTag: 5def08eb-0f2d-4d15-a2f1-872bdc397cb9
+		summarizeBy: none
+		sourceColumn: id_kursu
+
+		annotation SummarizationSetBy = Automatic
+
+	column kod_kursu
+		dataType: string
+		lineageTag: 079cd704-56b9-4d9e-ae65-3f64150e0ab8
+		summarizeBy: none
+		sourceColumn: kod_kursu
+
+		annotation SummarizationSetBy = Automatic
+
+	column nazwa_kursu
+		dataType: string
+		lineageTag: 23175590-df16-449b-b9c8-bbf0fb7f132b
+		summarizeBy: none
+		sourceColumn: nazwa_kursu
+
+		annotation SummarizationSetBy = Automatic
+
+	column kategoria
+		dataType: string
+		lineageTag: 8235d3b9-54bb-4603-8fa4-71aa83d47126
+		summarizeBy: none
+		sourceColumn: kategoria
+
+		annotation SummarizationSetBy = Automatic
+
+	column poziom_trudnosci
+		dataType: string
+		lineageTag: 08651380-7efb-4c26-b8af-2917ca3aa07c
+		summarizeBy: none
+		sourceColumn: poziom_trudnosci
+
+		annotation SummarizationSetBy = Automatic
+
+	column czy_aktualny
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 77dfc0b7-1bd2-41b6-811e-f9d5ed2c3d9d
+		summarizeBy: none
+		sourceColumn: czy_aktualny
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'mart dim_kurs' = m
+		mode: import
+		source =
+				let
+				    Źródło = PostgreSQL.Database("localhost:5432", "edupro"),
+				    mart_dim_kurs = Źródło{[Schema="mart",Item="dim_kurs"]}[Data]
+				in
+				    mart_dim_kurs
+
+	annotation PBI_ResultType = Table
+

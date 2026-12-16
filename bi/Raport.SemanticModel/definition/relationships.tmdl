@@ -1,0 +1,25 @@
+relationship 28fcfaca-5765-49e3-b583-eb7452f78e24
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'mart dim_data'.data
+	toColumn: LocalDateTable_063727c3-1a13-42f9-9244-4e8491d21237.Date
+
+relationship AutoDetected_b8a346f8-e19b-4f24-bef7-9c23ee7cea80
+	fromColumn: 'mart fact_zapisy'.id_daty
+	toColumn: 'mart dim_data'.id_daty
+
+relationship AutoDetected_b2839b91-3349-479b-ad1c-2ccf3b6d78e6
+	fromColumn: 'mart fact_zapisy'.id_formatu
+	toColumn: 'mart dim_format'.id_formatu
+
+relationship AutoDetected_ae469dd6-1899-4b76-acaa-87228fe1b43f
+	fromColumn: 'mart fact_zapisy'.id_klienta
+	toColumn: 'mart dim_klient'.id_klienta
+
+relationship AutoDetected_8304100f-411d-4aca-812a-8242b7f911f2
+	fromColumn: 'mart fact_zapisy'.id_kursu
+	toColumn: 'mart dim_kurs'.id_kursu
+
+relationship AutoDetected_b5837717-a650-41ac-a693-14e132bcf0ce
+	fromColumn: 'mart fact_zapisy'.id_zamowienia
+	toColumn: 'mart dim_zamowienie'.id_zamowienia
+

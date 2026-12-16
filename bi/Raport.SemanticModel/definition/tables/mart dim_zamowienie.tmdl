@@ -1,0 +1,72 @@
+table 'mart dim_zamowienie'
+	lineageTag: e9c8ed99-f831-4407-b23a-9c976b67fe1a
+
+	column id_zamowienia
+		dataType: int64
+		formatString: 0
+		lineageTag: 65a36c6d-3bdb-43d3-91aa-3e1d65f5046d
+		summarizeBy: none
+		sourceColumn: id_zamowienia
+
+		annotation SummarizationSetBy = Automatic
+
+	column kod_zamowienia
+		dataType: string
+		lineageTag: 27007d34-373f-414d-8833-6bdcd2565fb6
+		summarizeBy: none
+		sourceColumn: kod_zamowienia
+
+		annotation SummarizationSetBy = Automatic
+
+	column typ_zamowienia
+		dataType: string
+		lineageTag: 9c27f20e-c971-4668-8ee2-f730c804af08
+		summarizeBy: none
+		sourceColumn: typ_zamowienia
+
+		annotation SummarizationSetBy = Automatic
+
+	column kanal_sprzedazy
+		dataType: string
+		lineageTag: 96616e84-f891-4f69-98ce-5288d31d136f
+		summarizeBy: none
+		sourceColumn: kanal_sprzedazy
+
+		annotation SummarizationSetBy = Automatic
+
+	column liczba_miejsc
+		dataType: int64
+		formatString: 0
+		lineageTag: eab0a871-dc76-49a8-9bdb-d54a1e4d7762
+		summarizeBy: none
+		sourceColumn: liczba_miejsc
+
+		annotation SummarizationSetBy = Automatic
+
+	column rodzaj_zamowienia
+		dataType: string
+		lineageTag: 8dc89007-3a1f-4ff6-8ad7-420be67451ff
+		summarizeBy: none
+		sourceColumn: rodzaj_zamowienia
+
+		annotation SummarizationSetBy = Automatic
+
+	column status_zamowienia
+		dataType: string
+		lineageTag: 1c44e620-fe47-4dd8-aedf-851a12d84571
+		summarizeBy: none
+		sourceColumn: status_zamowienia
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'mart dim_zamowienie' = m
+		mode: import
+		source =
+				let
+				    Źródło = PostgreSQL.Database("localhost:5432", "edupro"),
+				    mart_dim_zamowienie = Źródło{[Schema="mart",Item="dim_zamowienie"]}[Data]
+				in
+				    mart_dim_zamowienie
+
+	annotation PBI_ResultType = Table
+

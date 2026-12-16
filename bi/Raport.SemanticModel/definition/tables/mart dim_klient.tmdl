@@ -1,0 +1,72 @@
+table 'mart dim_klient'
+	lineageTag: a0e42169-d164-407c-b2fa-38ef81296301
+
+	column id_klienta
+		dataType: int64
+		formatString: 0
+		lineageTag: 05513873-4039-44e9-8c44-3c24a2393304
+		summarizeBy: none
+		sourceColumn: id_klienta
+
+		annotation SummarizationSetBy = Automatic
+
+	column kod_klienta
+		dataType: string
+		lineageTag: faf0b354-9027-4511-8694-37f7f895699a
+		summarizeBy: none
+		sourceColumn: kod_klienta
+
+		annotation SummarizationSetBy = Automatic
+
+	column typ_klienta
+		dataType: string
+		lineageTag: 8f2d7d22-471e-42f7-8f42-06e411188501
+		summarizeBy: none
+		sourceColumn: typ_klienta
+
+		annotation SummarizationSetBy = Automatic
+
+	column segment_klienta
+		dataType: string
+		lineageTag: 502626e3-52c7-4306-a3b1-a6d4bad3d4eb
+		summarizeBy: none
+		sourceColumn: segment_klienta
+
+		annotation SummarizationSetBy = Automatic
+
+	column nazwa_klienta
+		dataType: string
+		lineageTag: b0180cd9-3252-4f29-86c6-bbcc76cdae5c
+		summarizeBy: none
+		sourceColumn: nazwa_klienta
+
+		annotation SummarizationSetBy = Automatic
+
+	column miasto
+		dataType: string
+		lineageTag: 8c3e508a-28e5-4ab4-829f-3465a194d2f8
+		summarizeBy: none
+		sourceColumn: miasto
+
+		annotation SummarizationSetBy = Automatic
+
+	column czy_aktualny
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: a85c8b08-a686-4ff0-ae39-df37171542eb
+		summarizeBy: none
+		sourceColumn: czy_aktualny
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'mart dim_klient' = m
+		mode: import
+		source =
+				let
+				    Źródło = PostgreSQL.Database("localhost:5432", "edupro"),
+				    mart_dim_klient = Źródło{[Schema="mart",Item="dim_klient"]}[Data]
+				in
+				    mart_dim_klient
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,39 @@
+table 'mart dim_format'
+	lineageTag: 0ca0a8d9-3991-4b57-be2c-37d4134f4baa
+
+	column id_formatu
+		dataType: int64
+		formatString: 0
+		lineageTag: cc2714a8-bea4-43bc-99d5-4374cf3c09de
+		summarizeBy: none
+		sourceColumn: id_formatu
+
+		annotation SummarizationSetBy = Automatic
+
+	column kod_formatu
+		dataType: string
+		lineageTag: e62ade61-adeb-403d-87f8-a21bdfbaa0ec
+		summarizeBy: none
+		sourceColumn: kod_formatu
+
+		annotation SummarizationSetBy = Automatic
+
+	column nazwa_formatu
+		dataType: string
+		lineageTag: c39dc64b-2e0a-4ccd-ac02-a8d92249caf0
+		summarizeBy: none
+		sourceColumn: nazwa_formatu
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'mart dim_format' = m
+		mode: import
+		source =
+				let
+				    Źródło = PostgreSQL.Database("localhost:5432", "edupro"),
+				    mart_dim_format = Źródło{[Schema="mart",Item="dim_format"]}[Data]
+				in
+				    mart_dim_format
+
+	annotation PBI_ResultType = Table
+
