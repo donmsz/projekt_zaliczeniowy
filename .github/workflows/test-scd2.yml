@@ -1,0 +1,69 @@
+name: S01-15 - Testy SCD2
+
+on:
+  push:
+    branches:
+      - feat/35-scd2
+
+permissions:
+  contents: read
+
+jobs:
+  test-scd2:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    env:
+      PGHOST: 127.0.0.1
+      PGPORT: "5432"
+      PGDATABASE: edupro_test
+      PGUSER: edupro
+      PGPASSWORD: edupro_test_local
+      EDUPRO_SCD2_TEST: "1"
+      EDUPRO_PSQL: psql
+
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: edupro_test
+          POSTGRES_USER: edupro
+          POSTGRES_PASSWORD: edupro_test_local
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U edupro -d edupro_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+
+    steps:
+      - name: Pobranie kodu
+        uses: actions/checkout@v4
+
+      - name: Konfiguracja Pythona
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalacja klienta PostgreSQL
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y postgresql-client
+
+      - name: Sprawdzenie bazy testowej
+        run: |
+          test "$(psql -Atc 'SELECT current_database()')" = "edupro_test"
+          psql -c "SELECT version();"
+
+      - name: Utworzenie struktury hurtowni
+        run: python src/warehouse/utworz_struktury.py
+
+      - name: Testy mechanizmu SCD2
+        run: python -m unittest tests.etl.test_scd2 -v
+
+      - name: Testy regresji ETL
+        run: python -m unittest tests.etl.test_etl_sprzedaz -v
+
+      - name: Testy przeplywu warstw
+        run: python -m unittest tests.etl.test_przeplyw_warstw -v
