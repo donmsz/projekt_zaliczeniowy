@@ -48,6 +48,7 @@ from generator.slowniki import (  # noqa: E402
 DOMYSLNE_WYJSCIE = REPO_ROOT / "data" / "generated"
 DATA_ODNIESIENIA = date(2026, 12, 10)
 DATA_MIN_KALENDARZ = date(2023, 1, 1)
+DATA_MIN_ZAPIS = date(2023, 1, 2)
 DATA_MAX_KALENDARZ = date(2027, 12, 31)
 
 # Kontrakty dodatkowych źródeł (S2 CRM, S4 harmonogramowanie – wg Data-Lineage.md i SCD2_Bridge.md)
@@ -205,7 +206,7 @@ def _generuj_klientow_i_uczestnikow(
         segment = "Korporacja" if rng.random() < 0.35 else "MŚP"
         wielkosc = "250+" if segment == "Korporacja" else rng.choice(["10-49", "50-249"])
         miasto = rng.choice(MIASTA)
-        data_rej = date(2023, 3, 1) + timedelta(days=rng.randint(0, 300))
+        data_rej = date(2023, 3, 1) + timedelta(days=rng.randint(0, 240))
         data_rej_str = data_rej.isoformat()
 
         klienci.append({
@@ -238,7 +239,7 @@ def _generuj_klientow_i_uczestnikow(
             ucz_nr += 1
             id_ucz = f"UCZ-{ucz_nr:05d}"
             imie, nazwisko = _losuj_osobe()
-            d_ucz = _clamp_date(data_rej + timedelta(days=rng.randint(0, 60)), DATA_MIN_KALENDARZ, date(2024, 1, 10))
+            d_ucz = _clamp_date(data_rej + timedelta(days=rng.randint(0, 60)), DATA_MIN_KALENDARZ, date(2023, 11, 1))
             uczestnicy.append({
                 "id_uczestnika_zrodlo": id_ucz,
                 "kod_klienta": kod_kl,
@@ -318,14 +319,24 @@ def _generuj_edycje_i_przydzialy(
 
     edycje_surowe: list[tuple[date, dict[str, str], str]] = []
     for (rok, mies), ile in zip(miesiace, liczby_w_mies):
-        for _ in range(ile):
+        # Stratyfikowany przydział formatów w miesiącu: gwarantuje obecność 3 formatów i spójny trend YoY
+        ile_elearn = max(1, round(ile * 0.28))
+        ile_stacj = max(1, round(ile * 0.33))
+        ile_online = max(1, ile - ile_elearn - ile_stacj)
+        formaty_mies = ["ELEARN"] * ile_elearn + ["STACJ"] * ile_stacj + ["ONLINE"] * ile_online
+        while len(formaty_mies) > ile:
+            formaty_mies.pop()
+        while len(formaty_mies) < ile:
+            formaty_mies.append("ONLINE")
+        rng.shuffle(formaty_mies)
+
+        for kod_formatu in formaty_mies:
             kurs = rng.choice(kursy)
             kod_kursu = kurs["kod_kursu"]
             cena_kat = Decimal(kurs["cena_katalogowa"])
             godz = int(kurs["czas_trwania_godz"])
 
-            kod_formatu = rng.choices(["STACJ", "ONLINE", "ELEARN"], weights=[0.35, 0.40, 0.25])[0]
-            dzien = rng.randint(10, 26) if (rok == 2024 and mies == 1) else rng.randint(2, 26)
+            dzien = rng.randint(2, 26)
             d_start = date(rok, mies, dzien)
 
             if kod_formatu == "STACJ":
@@ -338,14 +349,14 @@ def _generuj_edycje_i_przydzialy(
             elif kod_formatu == "ONLINE":
                 kod_lok = "ONLINE"
                 miasto = ""
-                limit_miejsc = rng.choice([28, 32, 36, 40, 45])
+                limit_miejsc = rng.choice([30, 36, 40, 48])
                 dni_trwania = max(1, (godz + 7) // 8)
                 d_koniec = d_start + timedelta(days=dni_trwania - 1)
                 mnoznik_ceny = Decimal(str(rng.choice(["0.90", "0.95", "1.00"])))
             else:
                 kod_lok = "ONLINE"
                 miasto = ""
-                limit_miejsc = rng.choice([120, 150, 180, 220])
+                limit_miejsc = rng.choice([150, 180, 220, 260])
                 d_koniec = d_start + timedelta(days=30)
                 mnoznik_ceny = Decimal(str(rng.choice(["0.70", "0.75", "0.80"])))
 
@@ -424,6 +435,7 @@ def _wybierz_rabat(
     data_zapisu: date,
     kwota_brutto: Decimal,
     rabaty_info: dict[str, dict[str, str]],
+    czy_powracajacy_b2c: bool = False,
 ) -> tuple[str, Decimal]:
     """Dobiera dopuszczalny kod rabatu zgodny z regułami W08 i W10-rabat-klient."""
     kandydaci: list[str] = []
@@ -437,7 +449,9 @@ def _wybierz_rabat(
             kandydaci.append("EARLY-100")
         szansa_rabatu = 0.68
     else:
-        kandydaci.extend(["PROMO-15", "POWROT-200", "EARLY-100"])
+        kandydaci.extend(["PROMO-15", "EARLY-100"])
+        if czy_powracajacy_b2c:
+            kandydaci.append("POWROT-200")
         szansa_rabatu = 0.32
 
     if rng.random() > szansa_rabatu:
@@ -484,7 +498,18 @@ def _generuj_zamowienia_zapisy_zwroty(
     zap_nr = 0
     zwr_nr = 0
 
-    # Wyznaczamy docelową liczbę zapisów na każdą edycję, aby spełnić zapisy_min przy realistycznym fill rate
+    # Śledzenie najwcześniejszej daty zapisu uczestnika B2C (dla rabatu POWROT-200)
+    pierwszy_zapis_ucz: dict[str, date] = {}
+
+    # Sprawdzenie, czy łączna pojemność edycji w ogóle pozwala osiągnąć zapisy_min
+    laczna_pojemnosc = sum(int(ed["limit_miejsc"]) for ed in edycje)
+    if laczna_pojemnosc < zapisy_min:
+        raise ValueError(
+            f"Nie da się wygenerować {zapisy_min} zapisów przy {len(edycje)} edycjach "
+            f"(łączny limit miejsc: {laczna_pojemnosc}). Zwiększ --edycje lub zmniejsz --zapisy-min."
+        )
+
+    # Wyznaczamy docelową liczbę zapisów na każdą edycję przy realistycznym fill rate
     cele_edycji: list[int] = []
     for ed in edycje:
         limit_m = int(ed["limit_miejsc"])
@@ -494,26 +519,29 @@ def _generuj_zamowienia_zapisy_zwroty(
         elif status == "planowana":
             wyp = rng.uniform(0.35, 0.65)
         else:
-            wyp = rng.uniform(0.65, 0.96)
+            wyp = rng.uniform(0.65, 0.94)
         cele_edycji.append(max(4, min(limit_m, int(round(limit_m * wyp)))))
 
-    # Jeśli łączna liczba zapisów z pierwszej estymacji jest niższa niż zapisy_min, dopychamy edycje ELEARN/ONLINE
+    # Jeśli pierwsza estymacja nie osiąga zapisy_min, dopychamy najpierw zrealizowane, potem planowane edycje
     suma_celow = sum(cele_edycji)
     if suma_celow < zapisy_min:
         brak = zapisy_min - suma_celow
-        indeksy_luzne = [
-            i for i, ed in enumerate(edycje)
-            if ed["status_edycji"] == "zrealizowana" and int(ed["limit_miejsc"]) > cele_edycji[i]
-        ]
-        while brak > 0 and indeksy_luzne:
-            for i in list(indeksy_luzne):
-                if brak <= 0:
-                    break
-                if cele_edycji[i] < int(edycje[i]["limit_miejsc"]):
-                    cele_edycji[i] += 1
-                    brak -= 1
-                else:
-                    indeksy_luzne.remove(i)
+        for statusy_dop in (("zrealizowana",), ("planowana", "odwolana")):
+            if brak <= 0:
+                break
+            indeksy_luzne = [
+                i for i, ed in enumerate(edycje)
+                if ed["status_edycji"] in statusy_dop and int(ed["limit_miejsc"]) > cele_edycji[i]
+            ]
+            while brak > 0 and indeksy_luzne:
+                for i in list(indeksy_luzne):
+                    if brak <= 0:
+                        break
+                    if cele_edycji[i] < int(edycje[i]["limit_miejsc"]):
+                        cele_edycji[i] += 1
+                        brak -= 1
+                    else:
+                        indeksy_luzne.remove(i)
 
     for ed, cel_zapisow in zip(edycje, cele_edycji):
         kod_edycji = ed["kod_edycji"]
@@ -530,7 +558,7 @@ def _generuj_zamowienia_zapisy_zwroty(
         p_b2b = 0.42 if kod_formatu == "STACJ" else (0.35 if kod_formatu == "ONLINE" else 0.25)
 
         proby = 0
-        while wygenerowane_dla_ed < cel_zapisow and proby < cel_zapisow * 4:
+        while wygenerowane_dla_ed < cel_zapisow and proby < cel_zapisow * 6:
             proby += 1
             zostalo = cel_zapisow - wygenerowane_dla_ed
             czy_b2b = zostalo >= 2 and rng.random() < p_b2b
@@ -538,7 +566,7 @@ def _generuj_zamowienia_zapisy_zwroty(
             if czy_b2b:
                 klient = rng.choice(klienci_b2b)
                 dostepni = [u for u in uczestnicy_klienta[klient["kod_klienta"]] if u not in uzyci_uczestnicy]
-                if not dostepni:
+                if len(dostepni) < 2:
                     continue
                 ile_miejsc = min(len(dostepni), zostalo, rng.randint(2, 8))
                 wybrani = rng.sample(dostepni, ile_miejsc)
@@ -554,15 +582,23 @@ def _generuj_zamowienia_zapisy_zwroty(
                 typ_zam = "B2C"
                 kanal = rng.choices(["www", "e-mail", "telefon"], weights=[0.72, 0.18, 0.10])[0]
 
-            # Data zamówienia / zapisu: 7–60 dni przed rozpoczęciem edycji, ale <= DATA_ODNIESIENIA
+            # Data zamówienia / zapisu: 5–58 dni przed rozpoczęciem edycji, ale <= DATA_ODNIESIENIA
+            # (bez sztucznego przycinania na 2024-01-02 – przedsprzedaż z XI–XII 2023 trafia naturalnie do 2023)
             dni_przed = rng.randint(5, 58)
             d_zam = d_start - timedelta(days=dni_przed)
             if d_zam > DATA_ODNIESIENIA:
                 d_zam = DATA_ODNIESIENIA - timedelta(days=rng.randint(1, 25))
-            d_zam = _clamp_date(d_zam, date(2024, 1, 2), min(d_start, DATA_ODNIESIENIA))
+            d_zam = _clamp_date(d_zam, DATA_MIN_ZAPIS, min(d_start, DATA_ODNIESIENIA))
+
+            czy_powracajacy_b2c = (
+                typ_zam == "B2C"
+                and wybrani[0] in pierwszy_zapis_ucz
+                and pierwszy_zapis_ucz[wybrani[0]] < d_zam
+            )
 
             kod_rabatu, kwota_rabatu = _wybierz_rabat(
-                rng, typ_zam, klient["segment_klienta"], ile_miejsc, d_zam, cena_brutto, rabaty_info
+                rng, typ_zam, klient["segment_klienta"], ile_miejsc, d_zam, cena_brutto, rabaty_info,
+                czy_powracajacy_b2c=czy_powracajacy_b2c,
             )
             kwota_netto = _pln(cena_brutto - kwota_rabatu)
 
@@ -578,10 +614,18 @@ def _generuj_zamowienia_zapisy_zwroty(
             zapisy_zam: list[dict[str, str]] = []
             for id_ucz in wybrani:
                 uzyci_uczestnicy.add(id_ucz)
+                if id_ucz not in pierwszy_zapis_ucz or d_zam < pierwszy_zapis_ucz[id_ucz]:
+                    pierwszy_zapis_ucz[id_ucz] = d_zam
+
                 zap_nr += 1
                 kod_zap = f"ZAP-{zap_nr:06d}"
 
-                d_platn_date = _clamp_date(d_zam + timedelta(days=rng.randint(0, 10)), d_zam, DATA_ODNIESIENIA)
+                # Data płatności zawsze >= data_zapisu i <= min(data_rozpoczecia, DATA_ODNIESIENIA)
+                d_platn_date = _clamp_date(
+                    d_zam + timedelta(days=rng.randint(0, 10)),
+                    d_zam,
+                    min(d_start, DATA_ODNIESIENIA),
+                )
                 czy_ukonczono = ""
                 zwroty_zap: list[tuple[date, Decimal, str]] = []
 
@@ -593,7 +637,11 @@ def _generuj_zamowienia_zapisy_zwroty(
                     else:
                         status_platnosci = "zwrocona"
                         data_platnosci = d_platn_date.isoformat()
-                        d_zwr = _clamp_date(max(d_platn_date, d_start - timedelta(days=rng.randint(1, 7))), d_platn_date, DATA_MAX_KALENDARZ)
+                        d_zwr = _clamp_date(
+                            max(d_platn_date, d_start - timedelta(days=rng.randint(1, 7))),
+                            d_platn_date,
+                            DATA_ODNIESIENIA,
+                        )
                         zwroty_zap.append((d_zwr, kwota_netto, "odwołanie edycji"))
                 elif status_edycji == "planowana":
                     if zam_nieoplacone:
@@ -601,50 +649,64 @@ def _generuj_zamowienia_zapisy_zwroty(
                         data_platnosci = ""
                         status_zapisu = "anulowany" if rng.random() < 0.10 else "potwierdzony"
                     else:
-                        if rng.random() < 0.04:
+                        d_zwr_kand = d_platn_date + timedelta(days=rng.randint(1, 10))
+                        if rng.random() < 0.04 and d_zwr_kand <= DATA_ODNIESIENIA:
                             status_zapisu = "anulowany"
                             status_platnosci = "zwrocona"
                             data_platnosci = d_platn_date.isoformat()
-                            d_zwr = _clamp_date(d_platn_date + timedelta(days=rng.randint(1, 10)), d_platn_date, DATA_MAX_KALENDARZ)
-                            zwroty_zap.append((d_zwr, kwota_netto, "rezygnacja uczestnika"))
+                            zwroty_zap.append((d_zwr_kand, kwota_netto, "rezygnacja uczestnika"))
                         else:
                             status_zapisu = "potwierdzony"
                             status_platnosci = "oplacona"
                             data_platnosci = d_platn_date.isoformat()
                 else:  # zrealizowana
+                    edycja_zakonczona = d_koniec <= DATA_ODNIESIENIA
                     los = rng.random()
                     if los < 0.055:
                         # Anulacja przed startem kursu + zwrot 80% lub 100%
                         status_zapisu = "anulowany"
                         status_platnosci = "zwrocona"
                         data_platnosci = d_platn_date.isoformat()
-                        d_zwr = _clamp_date(max(d_platn_date, d_start - timedelta(days=rng.randint(0, 6))), d_platn_date, DATA_MAX_KALENDARZ)
+                        d_zwr = _clamp_date(
+                            max(d_platn_date, d_start - timedelta(days=rng.randint(0, 6))),
+                            d_platn_date,
+                            DATA_ODNIESIENIA,
+                        )
                         proc_zwr = Decimal("1.00") if rng.random() < 0.65 else Decimal("0.80")
                         zwroty_zap.append((d_zwr, _pln(kwota_netto * proc_zwr), "rezygnacja uczestnika"))
                     elif los < 0.080:
-                        # Zapis potwierdzony, ale częściowy zwrot po reklamacji jakości (czasem w 2 transzach)
+                        # Zapis potwierdzony; reklamacja jakości tylko jeśli data zwrotu <= DATA_ODNIESIENIA
                         status_zapisu = "potwierdzony"
-                        status_platnosci = "zwrocona"
                         data_platnosci = d_platn_date.isoformat()
-                        p_uk = 0.78 if kod_formatu == "STACJ" else (0.72 if kod_formatu == "ONLINE" else 0.58)
-                        czy_ukonczono = "true" if rng.random() < p_uk else "false"
-                        d_zwr1 = _clamp_date(max(d_platn_date, d_koniec + timedelta(days=rng.randint(2, 14))), d_platn_date, DATA_MAX_KALENDARZ)
-                        if rng.random() < 0.12 and kwota_netto >= Decimal("200.00"):
-                            # Dwa częściowe zwroty (testuje agregację liczba_zwrotow > 1 w core)
-                            cz1 = _pln(kwota_netto * Decimal("0.15"))
-                            cz2 = _pln(kwota_netto * Decimal("0.10"))
-                            d_zwr2 = _clamp_date(d_zwr1 + timedelta(days=rng.randint(2, 7)), d_zwr1, DATA_MAX_KALENDARZ)
-                            zwroty_zap.append((d_zwr1, cz1, "reklamacja jakości"))
-                            zwroty_zap.append((d_zwr2, cz2, "korekta rozliczenia"))
+                        if edycja_zakonczona:
+                            p_uk = 0.78 if kod_formatu == "STACJ" else (0.72 if kod_formatu == "ONLINE" else 0.58)
+                            czy_ukonczono = "true" if rng.random() < p_uk else "false"
+                        d_zwr1 = max(d_platn_date, d_koniec + timedelta(days=rng.randint(2, 14)))
+                        if d_zwr1 <= DATA_ODNIESIENIA:
+                            status_platnosci = "zwrocona"
+                            if rng.random() < 0.12 and kwota_netto >= Decimal("200.00"):
+                                d_zwr2 = d_zwr1 + timedelta(days=rng.randint(2, 7))
+                                if d_zwr2 <= DATA_ODNIESIENIA:
+                                    # Dwa częściowe zwroty (testuje agregację liczba_zwrotow > 1 w core)
+                                    cz1 = _pln(kwota_netto * Decimal("0.15"))
+                                    cz2 = _pln(kwota_netto * Decimal("0.10"))
+                                    zwroty_zap.append((d_zwr1, cz1, "reklamacja jakości"))
+                                    zwroty_zap.append((d_zwr2, cz2, "korekta rozliczenia"))
+                                else:
+                                    proc_rek = Decimal(str(rng.choice(["0.20", "0.25", "0.30"])))
+                                    zwroty_zap.append((d_zwr1, _pln(kwota_netto * proc_rek), "reklamacja jakości"))
+                            else:
+                                proc_rek = Decimal(str(rng.choice(["0.20", "0.25", "0.30"])))
+                                zwroty_zap.append((d_zwr1, _pln(kwota_netto * proc_rek), "reklamacja jakości"))
                         else:
-                            proc_rek = Decimal(str(rng.choice(["0.20", "0.25", "0.30"])))
-                            zwroty_zap.append((d_zwr1, _pln(kwota_netto * proc_rek), "reklamacja jakości"))
+                            status_platnosci = "oplacona"
                     else:
                         status_zapisu = "potwierdzony"
                         status_platnosci = "oplacona"
                         data_platnosci = d_platn_date.isoformat()
-                        p_uk = 0.86 if kod_formatu == "STACJ" else (0.78 if kod_formatu == "ONLINE" else 0.62)
-                        czy_ukonczono = "true" if rng.random() < p_uk else "false"
+                        if edycja_zakonczona:
+                            p_uk = 0.86 if kod_formatu == "STACJ" else (0.78 if kod_formatu == "ONLINE" else 0.62)
+                            czy_ukonczono = "true" if rng.random() < p_uk else "false"
 
                 wiersz_zap = {
                     "kod_zapisu": kod_zap,
@@ -695,6 +757,12 @@ def _generuj_zamowienia_zapisy_zwroty(
                 "status_zamowienia": status_zam,
             })
             wygenerowane_dla_ed += len(zapisy_zam)
+
+    if len(zapisy) < zapisy_min:
+        raise ValueError(
+            f"Wygenerowano tylko {len(zapisy)} zapisów przy wymaganym minimum {zapisy_min} "
+            f"(edycje={len(edycje)}). Zwiększ --edycje lub zmniejsz --zapisy-min."
+        )
 
     return zamowienia, zapisy, zwroty
 

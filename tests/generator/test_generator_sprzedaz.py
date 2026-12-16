@@ -1,7 +1,7 @@
 """S01-07a (#97) | Testy generatora danych syntetycznych (S1 + S2 CRM + S4 harmonogramowanie).
 
 Testy NIE wymagają Dockera ani bazy PostgreSQL – weryfikują wszystkie kryteria akceptacji
-S01-07a oraz pełny zestaw reguł kontraktu v2 (W01–W10) i więzów warstwy core w czystym Pythonie.
+S01-07a oraz pełny zestaw reguł kontraktu v2 (W01–W10), chronologię i uwagi z CR w czystym Pythonie.
 
 Uruchomienie (z katalogu głównego repozytorium):
     python -m unittest tests/generator/test_generator_sprzedaz.py -v
@@ -13,6 +13,11 @@ Scenariusze:
   G4  spójność finansowa, zamówień, płatności, zwrotów, RODO i chronologii SCD2 (W08, W10)
   G5  spójność źródeł S2 (CRM B2B) i S4 (trenerzy, sale, przydziały M:N) z S1
   G6  odtwarzalność (ten sam seed -> identyczne sumy SHA-256 wszystkich 12 plików)
+  G7  minimalny wariant (--edycje 300 --zapisy-min 20000) osiąga cel, a niemożliwy rzuca ValueError
+  G8  daty zwrotów <= DATA_ODNIESIENIA oraz daty płatności <= min(data_rozpoczecia, DATA_ODNIESIENIA)
+  G9  czy_ukonczono puste dla edycji niezakończonych (data_zakonczenia > DATA_ODNIESIENIA)
+  G10 POWROT-200 tylko dla powracających B2C, brak jednoosobowych B2B, brak piku na starcie historii
+  G11 3–5 ośrodków w hr_sale.csv oraz brak nazwisk członków zespołu w hr_prowadzacy.csv
 """
 from __future__ import annotations
 
@@ -43,6 +48,7 @@ from sales.kontrakt import (  # noqa: E402
     TYPY_RABATU,
 )
 from generator.generuj_sprzedaz import (  # noqa: E402
+    DATA_ODNIESIENIA,
     KOLUMNY_CRM_B2B,
     KOLUMNY_HR_PROWADZACY,
     KOLUMNY_HR_PRZYDZIALY,
@@ -53,6 +59,7 @@ from generator.generuj_sprzedaz import (  # noqa: E402
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 MIN_CAL = date(2023, 1, 1)
 MAX_CAL = date(2027, 12, 31)
+DATA_ODN_STR = DATA_ODNIESIENIA.isoformat()
 
 
 def _czytaj(sciezka: Path) -> tuple[list[str], list[dict[str, str]]]:
@@ -336,6 +343,81 @@ class TestGeneratorSprzedaz(unittest.TestCase):
             for rel in self.licznosci:
                 with self.subTest(plik=rel):
                     self.assertEqual(_sha256(self.out / rel), _sha256(out2 / rel))
+
+    def test_g7_wariant_minimalny_i_blad_pojemnosci(self):
+        with tempfile.TemporaryDirectory() as tmp_min:
+            licznosci = generuj_wszystko(Path(tmp_min), seed=42, liczba_edycji=300, zapisy_min=20000)
+            self.assertEqual(licznosci["system_zapisow/edycje.csv"], 300)
+            self.assertGreaterEqual(licznosci["system_zapisow/zapisy.csv"], 20000)
+
+        with tempfile.TemporaryDirectory() as tmp_imp:
+            with self.assertRaises(ValueError):
+                generuj_wszystko(Path(tmp_imp), seed=42, liczba_edycji=300, zapisy_min=200000)
+
+    def test_g8_daty_zwrotow_i_platnosci(self):
+        edycje = {e["kod_edycji"]: e for e in self.rows["edycje.csv"]}
+        zapisy = {z["kod_zapisu"]: z for z in self.rows["zapisy.csv"]}
+
+        for z in zapisy.values():
+            self.assertLessEqual(z["data_zapisu"], DATA_ODN_STR)
+            if z["data_platnosci"]:
+                d_start = edycje[z["kod_edycji"]]["data_rozpoczecia"]
+                self.assertGreaterEqual(z["data_platnosci"], z["data_zapisu"])
+                self.assertLessEqual(z["data_platnosci"], min(d_start, DATA_ODN_STR))
+
+        for w in self.rows["zwroty.csv"]:
+            z = zapisy[w["kod_zapisu"]]
+            self.assertLessEqual(w["data_zwrotu"], DATA_ODN_STR)
+            self.assertGreaterEqual(w["data_zwrotu"], z["data_platnosci"])
+
+    def test_g9_czy_ukonczono_tylko_po_zakonczeniu_edycji(self):
+        edycje = {e["kod_edycji"]: e for e in self.rows["edycje.csv"]}
+        ma_trwajace = False
+        for z in self.rows["zapisy.csv"]:
+            ed = edycje[z["kod_edycji"]]
+            if ed["status_edycji"] == "zrealizowana" and ed["data_zakonczenia"] > DATA_ODN_STR:
+                ma_trwajace = True
+                self.assertEqual(z["czy_ukonczono"], "")
+            elif ed["status_edycji"] in ("planowana", "odwolana") or z["status_zapisu"] == "anulowany":
+                self.assertEqual(z["czy_ukonczono"], "")
+            else:
+                self.assertIn(z["czy_ukonczono"], ("true", "false"))
+        self.assertTrue(ma_trwajace, "oczekiwano również trwających edycji na dzień odniesienia")
+
+    def test_g10_powrot200_grupy_b2b_i_brak_piku_startowego(self):
+        # POWROT-200 wyłącznie dla uczestników B2C z wcześniejszym zapisem
+        min_data_ucz: dict[str, str] = {}
+        for z in self.rows["zapisy.csv"]:
+            u, d = z["id_uczestnika_zrodlo"], z["data_zapisu"]
+            if u not in min_data_ucz or d < min_data_ucz[u]:
+                min_data_ucz[u] = d
+
+        powroty = [z for z in self.rows["zapisy.csv"] if z["kod_rabatu"] == "POWROT-200"]
+        self.assertGreater(len(powroty), 0)
+        for z in powroty:
+            self.assertGreater(z["data_zapisu"], min_data_ucz[z["id_uczestnika_zrodlo"]])
+
+        # Brak jednoosobowych zamówień B2B
+        for o in self.rows["zamowienia.csv"]:
+            if o["typ_zamowienia"] == "B2B":
+                self.assertGreaterEqual(int(o["liczba_miejsc"]), 2)
+
+        # Brak sztucznego piku na jednym dniu (np. kumulacja 2024-01-02)
+        dzienne = Counter(z["data_zapisu"] for z in self.rows["zapisy.csv"])
+        self.assertLess(max(dzienne.values()), 150)
+
+    def test_g11_osrodki_i_fikcyjni_trenerzy(self):
+        _, sal = _czytaj(self.s4 / "hr_sale.csv")
+        _, trn = _czytaj(self.s4 / "hr_prowadzacy.csv")
+
+        miasta = {s["miasto"] for s in sal}
+        self.assertTrue(3 <= len(miasta) <= 5, f"oczekiwano 3–5 ośrodków, jest {len(miasta)}: {miasta}")
+
+        nazwiska_zespolu = {"szymański", "patsora", "pocentek", "zbylut", "rojewski"}
+        for t in trn:
+            nazw = t["nazwisko"].lower()
+            for zabronione in nazwiska_zespolu:
+                self.assertNotIn(zabronione, nazw)
 
 
 if __name__ == "__main__":
