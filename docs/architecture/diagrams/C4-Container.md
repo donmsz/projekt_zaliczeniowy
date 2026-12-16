@@ -4,7 +4,7 @@
 **Sprint:** 1  
 **Epika:** Architektura rozwiązania  
 **Priorytet:** Must have  
-**Status architektury:** projekt do uzgodnienia z zespołem
+**Status architektury:** zgodna z zaakceptowanymi decyzjami ADR-001–ADR-004
 
 ## Cel i zakres
 
