@@ -2,6 +2,7 @@
 
 Reguły (wynik w meta.weryfikacja_przeplywu, wartości z trzech warstw obok siebie):
   P01  liczności encji: staging = core = mart (zapisy, zamówienia, edycje, szkolenia, klienci, uczestnicy, kursy, rabaty)
+       Dla kursów SCD2 porównywane są tylko wersje aktualne (S01-15).
   P02  sumy kwot co do grosza: brutto, rabat, netto, zwroty
   P03  przychód netto (wpłaty po zwrotach) przeliczony ze staging = suma w mart
   P04  podział zapisów B2B / B2C zachowany w każdej warstwie
@@ -59,8 +60,12 @@ def sprawdz() -> list[Regula]:
         ("kursy", "staging.sz_kursy", "core.dim_kurs", "mart.dim_kurs"),
     ]
     for nazwa, s, c, m in encje:
-        r.append(trzy(f"P01-{nazwa}", f"Liczba rekordów: {nazwa}",
-                      f"SELECT count(*) FROM {s}", f"SELECT count(*) FROM {c}", f"SELECT count(*) FROM {m}"))
+        # S01-15: kursy mają wersje historyczne; źródło opisuje stan aktualny.
+        warunek = " WHERE czy_aktualny" if nazwa == "kursy" else ""
+        opis = f"Liczba rekordów: {nazwa}" + (" (aktualne wersje)" if warunek else "")
+        r.append(trzy(f"P01-{nazwa}", opis,
+                      f"SELECT count(*) FROM {s}", f"SELECT count(*) FROM {c}{warunek}",
+                      f"SELECT count(*) FROM {m}{warunek}"))
     r.append(trzy("P01-rabaty", "Liczba rabatów (+ rekord techniczny BRAK w core i mart)",
                   "SELECT count(*) + 1 FROM staging.sz_rabaty", "SELECT count(*) FROM core.dim_rabat",
                   "SELECT count(*) FROM mart.dim_rabat"))
