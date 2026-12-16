@@ -1,0 +1,1 @@
+"""Generator danych syntetycznych EduPro Analytics (S01-07a/b/c)."""
