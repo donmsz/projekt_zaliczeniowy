@@ -1,30 +1,62 @@
 -- =====================================================================
--- EduPro Analytics | S01-09 | Zasilenie core z systemu zapisów i sprzedaży (staging.sz_* -> core)
+-- EduPro Analytics | S01-09, S01-15 | Zasilenie core z systemu zapisów i sprzedaży (staging.sz_* -> core)
 --
 -- Uruchamiane przez src/etl/sales/etl_sprzedaz.py w JEDNEJ transakcji, po pozytywnej
 -- weryfikacji importu (W01–W10). Parametr sesji edupro.id_ladowania = numer ładowania.
 --
 -- Zasady:
---   * idempotencja – każdy krok to UPSERT po kluczu biznesowym (INSERT ... ON CONFLICT DO UPDATE),
+--   * idempotencja – UPSERT po kluczu biznesowym lub wersjonowanie SCD2,
 --     więc ponowne uruchomienie na tych samych danych nie tworzy duplikatów i daje ten sam wynik;
---   * staging = pełny stan źródła: rekordy nieobecne już w staging są usuwane z core (krok 10);
+--   * staging = pełny stan źródła: rekordy nieobecne już w staging są usuwane z core lub zamykane (krok 10);
 --   * typowanie i proste czyszczenie: trim, puste -> NULL, tekst -> date / numeric / boolean
 --     (pełne reguły czyszczenia i rejestr odrzuceń – S01-13);
---   * wymiary SCD2 (kurs, klient, lokalizacja) są tu aktualizowane jak SCD1 na wersji aktualnej –
---     wersjonowanie historii dodaje S01-15;
+--   * S01-15: kurs jest wersjonowany jako SCD2; klient i lokalizacja pozostają SCD1
+--     na wersji aktualnej (poza zakresem implementacji jednego wymiaru);
 --   * RODO: z sz_uczestnicy do core trafia wyłącznie skrót SHA-256 identyfikatora źródłowego
 --     (kod_uczestnika). Imię, nazwisko, e-mail i telefon zostają w staging. Docelowy schemat
 --     pseudonimizacji (sól, wspólny ID między źródłami) – S01-26 i S01-12.
 -- =====================================================================
 
--- 1. Kursy ------------------------------------------------------------------------------------
-INSERT INTO core.dim_kurs (kod_kursu, nazwa_kursu, kategoria, poziom_trudnosci, opis, wazny_od)
-SELECT trim(kod_kursu), trim(nazwa_kursu), trim(kategoria), trim(poziom_trudnosci),
-       left(trim(opis), 500), coalesce(nullif(trim(data_modyfikacji), '')::date, date '1900-01-01')
-FROM staging.sz_kursy
-ON CONFLICT (kod_kursu) WHERE czy_aktualny DO UPDATE
-   SET nazwa_kursu = EXCLUDED.nazwa_kursu, kategoria = EXCLUDED.kategoria,
-       poziom_trudnosci = EXCLUDED.poziom_trudnosci, opis = EXCLUDED.opis;
+-- 1. Kursy – SCD2 (S01-15) ---------------------------------------------------------------------
+-- ETL wykonuje cały skrypt w jednej transakcji. Blokada serializuje zmiany wymiaru.
+LOCK TABLE core.dim_kurs IN SHARE ROW EXCLUSIVE MODE;
+
+-- Zamknij wyłącznie wersje, których monitorowane atrybuty uległy zmianie.
+-- Jeżeli data źródłowa nie pozwala ustalić kolejnej wersji, użyj czasu ładowania.
+-- Zmiany z datą wsteczną nie przebudowują już zapisanej historii.
+UPDATE core.dim_kurs d
+SET wazny_do = CASE
+        WHEN nullif(trim(s.data_modyfikacji), '')::date > d.wazny_od
+         AND nullif(trim(s.data_modyfikacji), '')::date <= CURRENT_DATE
+        THEN nullif(trim(s.data_modyfikacji), '')::date::timestamp
+        ELSE greatest(transaction_timestamp()::timestamp, d.wazny_od + interval '1 microsecond')
+    END,
+    czy_aktualny = false
+FROM staging.sz_kursy s
+WHERE d.kod_kursu = trim(s.kod_kursu) AND d.czy_aktualny
+  AND ROW(d.nazwa_kursu, d.kategoria, d.poziom_trudnosci, d.opis)
+      IS DISTINCT FROM ROW(trim(s.nazwa_kursu), trim(s.kategoria),
+                           trim(s.poziom_trudnosci), left(trim(s.opis), 500));
+
+-- Dodaj nowe kursy i kolejne wersje zmienionych lub przywróconych kursów.
+-- Początek kolejnej wersji nie może poprzedzać końca ostatniej wersji.
+INSERT INTO core.dim_kurs (kod_kursu, nazwa_kursu, kategoria, poziom_trudnosci,
+                           opis, wazny_od, wazny_do, czy_aktualny)
+SELECT trim(s.kod_kursu), trim(s.nazwa_kursu), trim(s.kategoria),
+       trim(s.poziom_trudnosci), left(trim(s.opis), 500),
+       greatest(least(coalesce(nullif(trim(s.data_modyfikacji), '')::date, date '1900-01-01'),
+                      CURRENT_DATE)::timestamp, h.koniec),
+       timestamp '9999-12-31', true
+FROM staging.sz_kursy s
+LEFT JOIN LATERAL (
+    SELECT max(d.wazny_do) AS koniec
+    FROM core.dim_kurs d
+    WHERE d.kod_kursu = trim(s.kod_kursu) AND NOT d.czy_aktualny
+) h ON true
+WHERE NOT EXISTS (
+    SELECT 1 FROM core.dim_kurs d
+    WHERE d.kod_kursu = trim(s.kod_kursu) AND d.czy_aktualny
+);
 
 -- 2. Lokalizacje (sale stacjonarne; rekord ONLINE jest w danych referencyjnych) ---------------
 INSERT INTO core.dim_lokalizacja (kod_lokalizacji, miasto, kraj)
@@ -85,6 +117,10 @@ ON CONFLICT (kod_zamowienia) DO UPDATE
        status_zamowienia = EXCLUDED.status_zamowienia;
 
 -- 8. Fakt: zapisy -----------------------------------------------------------------------------
+-- SCD2: źródło ma daty dzienne; wersja na koniec dnia zdarzenia.
+-- Jeśli brak wersji w przedziale (np. dane sprzed pierwszej znanej wersji),
+-- wybierz ostatnią znaną wersję sprzed zdarzenia, a gdy jej brak – najstarszą.
+-- Nie odtwarzamy w ten sposób nieznanej historii źródła.
 WITH zwroty AS (
     SELECT trim(kod_zapisu) AS kod_zapisu,
            sum(trim(kwota_zwrotu)::numeric)  AS kwota_zwrotu,
@@ -118,7 +154,17 @@ WITH zwroty AS (
     FROM staging.sz_zapisy z
     JOIN staging.sz_edycje se      ON trim(se.kod_edycji) = trim(z.kod_edycji)
     JOIN core.dim_edycja e         ON e.kod_edycji = trim(z.kod_edycji)
-    JOIN core.dim_kurs k           ON k.kod_kursu = trim(se.kod_kursu) AND k.czy_aktualny
+    JOIN LATERAL (
+        SELECT d.id_kursu FROM core.dim_kurs d
+        WHERE d.kod_kursu = trim(se.kod_kursu)
+        ORDER BY CASE
+            WHEN d.wazny_od <= (trim(z.data_zapisu)::date + interval '1 day' - interval '1 microsecond')
+             AND (trim(z.data_zapisu)::date + interval '1 day' - interval '1 microsecond') < d.wazny_do THEN 0
+            WHEN d.wazny_od <= (trim(z.data_zapisu)::date + interval '1 day' - interval '1 microsecond') THEN 1 ELSE 2 END,
+            CASE WHEN d.wazny_od <= (trim(z.data_zapisu)::date + interval '1 day' - interval '1 microsecond') THEN d.wazny_od END DESC,
+            d.wazny_od ASC, d.id_kursu ASC
+        LIMIT 1
+    ) k ON true
     JOIN core.dim_format f         ON f.kod_formatu = trim(se.kod_formatu)
     JOIN core.dim_lokalizacja l    ON l.kod_lokalizacji = trim(se.kod_lokalizacji) AND l.czy_aktualny
     JOIN core.dim_uczestnik u      ON u.kod_uczestnika = encode(sha256(convert_to('edupro:' || trim(z.id_uczestnika_zrodlo), 'UTF8')), 'hex')
@@ -164,7 +210,17 @@ SELECT e.id_edycji,
 FROM staging.sz_edycje se
 JOIN core.dim_edycja e      ON e.kod_edycji = trim(se.kod_edycji)
 JOIN staging.sz_kursy sk    ON trim(sk.kod_kursu) = trim(se.kod_kursu)
-JOIN core.dim_kurs k        ON k.kod_kursu = trim(se.kod_kursu) AND k.czy_aktualny
+JOIN LATERAL (
+    SELECT d.id_kursu FROM core.dim_kurs d
+    WHERE d.kod_kursu = trim(se.kod_kursu)
+    ORDER BY CASE
+        WHEN d.wazny_od <= (trim(se.data_rozpoczecia)::date + interval '1 day' - interval '1 microsecond')
+         AND (trim(se.data_rozpoczecia)::date + interval '1 day' - interval '1 microsecond') < d.wazny_do THEN 0
+        WHEN d.wazny_od <= (trim(se.data_rozpoczecia)::date + interval '1 day' - interval '1 microsecond') THEN 1 ELSE 2 END,
+        CASE WHEN d.wazny_od <= (trim(se.data_rozpoczecia)::date + interval '1 day' - interval '1 microsecond') THEN d.wazny_od END DESC,
+        d.wazny_od ASC, d.id_kursu ASC
+    LIMIT 1
+) k ON true
 JOIN core.dim_format f      ON f.kod_formatu = trim(se.kod_formatu)
 JOIN core.dim_lokalizacja l ON l.kod_lokalizacji = trim(se.kod_lokalizacji) AND l.czy_aktualny
 ON CONFLICT (id_edycji) DO UPDATE SET
@@ -177,10 +233,11 @@ ON CONFLICT (id_edycji) DO UPDATE SET
 -- w źródle (albo zmienił się zbiór danych, np. próbka -> generator). Bez tego kroku taki rekord
 -- zostawał w core na zawsze, a reguły P01–P07 kończyły się błędem przy każdym kolejnym ładowaniu.
 -- Kolejność: najpierw fakty, potem wymiary (klucze obce). Kroki 1–9 przepięły już fakty na
--- aktualne wiersze wymiarów, więc usuwane są tylko wiersze, do których nic się nie odwołuje.
+-- właściwe wiersze wymiarów; historia kursów jest zachowywana.
 -- Jeśli do usuwanego wymiaru odwołuje się fakt z innego źródła (np. LMS), transakcja zakończy się
 -- błędem klucza obcego – świadomie, zamiast cicho usuwać dane innego procesu.
--- TODO S01-15: dla wymiarów SCD2 (kurs, klient) zamiast DELETE zamykać wersję (wazny_do, czy_aktualny).
+-- S01-15: dla kursów zamiast DELETE zamykamy aktualną wersję.
+-- Klient pozostaje poza zakresem tej implementacji SCD2.
 -- Lokalizacje nie są usuwane: rekord bez zapisów niczego nie zniekształca, a ONLINE to dane referencyjne.
 
 -- Bezpiecznik: pusty plik zapisów przeszedłby weryfikację importu i wyczyściłby całe core.
@@ -215,5 +272,8 @@ DELETE FROM core.dim_rabat d
 WHERE d.kod_rabatu <> 'BRAK'
   AND NOT EXISTS (SELECT 1 FROM staging.sz_rabaty s WHERE trim(s.kod_rabatu) = d.kod_rabatu);
 
-DELETE FROM core.dim_kurs d
-WHERE NOT EXISTS (SELECT 1 FROM staging.sz_kursy s WHERE trim(s.kod_kursu) = d.kod_kursu);
+UPDATE core.dim_kurs d
+SET wazny_do = greatest(transaction_timestamp()::timestamp, d.wazny_od + interval '1 microsecond'),
+    czy_aktualny = false
+WHERE d.czy_aktualny
+  AND NOT EXISTS (SELECT 1 FROM staging.sz_kursy s WHERE trim(s.kod_kursu) = d.kod_kursu);
