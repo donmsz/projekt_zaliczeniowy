@@ -194,9 +194,12 @@ def _generuj_koszty_edycji(
             bazowa_sala = Decimal(dni_trwania) * Decimal(str(rng.randint(220, 340)))
             bazowe_mat = Decimal(liczba_ucz) * Decimal(str(rng.randint(25, 45)))
             bazowy_catering = Decimal("0.00")
-        else:  # ELEARN
-            bazowa_sala = Decimal(str(rng.randint(650, 1150))) + Decimal(liczba_ucz) * Decimal("18.00")
-            bazowe_mat = Decimal(liczba_ucz) * Decimal(str(rng.randint(15, 28)))
+        else:  # ELEARN – koszt platformy/licencji LMS, środowisk lab i wsparcia mentorskiego na uczestnika
+            bazowa_sala = (
+                Decimal(str(rng.randint(1100, 1600)))
+                + Decimal(liczba_ucz) * Decimal(str(rng.randint(165, 225)))
+            )
+            bazowe_mat = Decimal(liczba_ucz) * Decimal(str(rng.randint(90, 140)))
             bazowy_catering = Decimal("0.00")
 
         # Korekta pod status edycji
@@ -209,7 +212,7 @@ def _generuj_koszty_edycji(
             status_rozl = "odwolany"
             d_ksieg = min(d_start, DATA_ODNIESIENIA)
         elif status == "planowana":
-            # Budżet planowany (koszty jeszcze niezaksięgowane w pełni)
+            # Budżet planowany (data_ksiegowania = planowana data startu edycji)
             k_trener = _pln(bazowy_trener)
             k_sala = _pln(bazowa_sala)
             k_mat = _pln(bazowe_mat)
@@ -309,17 +312,19 @@ def _generuj_plan_sprzedazy(
     zapisy: list[dict[str, str]],
     zwroty_na_zapis: dict[str, Decimal],
 ) -> list[dict[str, str]]:
-    """Generuje plan sprzedaży na ziarnie kurs × miesiąc (Fact_Plan_Sprzedazy) dla wszystkich okresów edycji."""
-    # Okresy wynikające z dat rozpoczęcia edycji (pokrywa cały horyzont 2024-01 .. 2027-02)
+    """Generuje plan sprzedaży na ziarnie kurs × miesiąc (Fact_Plan_Sprzedazy) dla miesięcy z edycjami kursu.
+
+    Okres planu wynika z daty rozpoczęcia edycji (data_rozpoczecia). Wiersze powstają wyłącznie dla par
+    (rok_miesiac, kod_kursu), dla których zaplanowano/zrealizowano edycję z aktywnymi zapisami, dzięki czemu
+    łączny plan roczny zgadza się z wykonaniem w realistycznym przedziale (~95–105%).
+    """
     okresy: set[tuple[int, int]] = set()
     for ed in edycje:
         d = date.fromisoformat(ed["data_rozpoczecia"])
         okresy.add((d.year, d.month))
 
-    # Faktyczne wykonania na poziomie (rok, mies, kod_kursu) wg daty rozpoczęcia edycji + średnia per kurs
     wyk_zapisy: dict[tuple[int, int, str], int] = defaultdict(int)
     wyk_przychod: dict[tuple[int, int, str], Decimal] = defaultdict(lambda: Decimal("0.00"))
-    kurs_sr_zapisy: dict[str, list[int]] = defaultdict(list)
 
     for z in zapisy:
         if z["status_zapisu"] == "anulowany":
@@ -335,33 +340,27 @@ def _generuj_plan_sprzedazy(
             netto = Decimal(z["kwota_netto"])
         wyk_przychod[klucz] += netto
 
-    for (_, _, kod_k), ile in wyk_zapisy.items():
-        kurs_sr_zapisy[kod_k].append(ile)
-
     wiersze: list[dict[str, str]] = []
     nr = 0
     for rok, mies in sorted(okresy):
         rok_mies = f"{rok:04d}-{mies:02d}"
         for kurs in kursy:
-            nr += 1
             kod_k = kurs["kod_kursu"]
-            cena_kat = Decimal(kurs["cena_katalogowa"])
             klucz = (rok, mies, kod_k)
 
             faktyczne_zap = wyk_zapisy.get(klucz, 0)
             faktyczny_przych = wyk_przychod.get(klucz, Decimal("0.00"))
 
-            if faktyczne_zap > 0:
-                # Realistyczny plan z odchyleniem od -12% do +15% względem wykonania
-                wsp_zap = rng.uniform(0.88, 1.14)
-                wsp_przych = Decimal(str(round(rng.uniform(0.88, 1.15), 3)))
-                plan_zap = max(5, int(round(faktyczne_zap * wsp_zap)))
-                plan_przych = _pln(max(Decimal("5000.00"), faktyczny_przych * wsp_przych))
-            else:
-                # Miesiąc bez zaplanowanej edycji tego kursu – mały konserwatywny plan bazowy
-                sr_z = kurs_sr_zapisy.get(kod_k, [12])
-                plan_zap = max(4, int(round((sum(sr_z) / len(sr_z)) * rng.uniform(0.25, 0.45))))
-                plan_przych = _pln(Decimal(plan_zap) * cena_kat * Decimal("0.82"))
+            # Pomijamy miesiące bez zaplanowanej/aktywnej edycji tego kursu (brak sztucznego zawyżania planu)
+            if faktyczne_zap == 0:
+                continue
+
+            nr += 1
+            # Realistyczny plan z odchyleniem od -12% do +14% względem wykonania
+            wsp_zap = rng.uniform(0.88, 1.14)
+            wsp_przych = Decimal(str(round(rng.uniform(0.88, 1.14), 3)))
+            plan_zap = max(1, int(round(faktyczne_zap * wsp_zap)))
+            plan_przych = _pln(max(Decimal("1000.00"), faktyczny_przych * wsp_przych))
 
             wiersze.append({
                 "kod_planu": f"PLN-{rok:04d}{mies:02d}-{nr:04d}",
@@ -384,7 +383,6 @@ def _generuj_ankiety(
     glowny_trener_edycji: dict[str, str],
 ) -> list[dict[str, str]]:
     """Generuje ankiety ewaluacyjne (oceny 1–5 i NPS 0–10) dla zakończonych, zrealizowanych edycji."""
-    # Jakość bazowa poszczególnych trenerów (deterministyczne, delikatne zróżnicowanie pod raport jakości S01-31)
     trenerzy = sorted({t for t in glowny_trener_edycji.values() if t})
     jakosc_trenera = {t: rng.uniform(-0.25, 0.35) for t in trenerzy}
 

@@ -1,8 +1,8 @@
 """S01-07c (#99) | Testy generatora danych finansowych (S6) i ankiet ewaluacyjnych (S5).
 
-Testy NIE wymagają Dockera ani bazy PostgreSQL. Korzystają z próbek S1 z repozytorium
-(`data/sample/system_zapisow/`) uzupełnionych o syntetyczne S4 w katalogu tymczasowym,
-dzięki czemu działają niezależnie od stanu katalogu `data/generated/`.
+Testy NIE wymagają Dockera ani bazy PostgreSQL. Scenariusze F1–F6 działają na próbce S1
+z repozytorium (`data/sample/system_zapisow/`) w katalogu tymczasowym, a F7 weryfikuje
+integrację z pełnym generatorem `generuj_sprzedaz.py` (plan vs wykonanie i marża wg formatu).
 
 Uruchomienie (z katalogu głównego repozytorium):
     python -m unittest tests/generator/test_generator_finanse_ankiety.py -v
@@ -11,18 +11,21 @@ Scenariusze:
   F1  zgodność nazw plików i nagłówków S5/S6 ze specyfikacją Data Lineage
   F2  koszty bezpośrednie: 1 wiersz na każdą edycję, poprawna suma składowych i spójność ze statusem
   F3  koszty marketingu: pokrycie okresów i kategorii, kwoty > 0, daty <= DATA_ODNIESIENIA
-  F4  plan sprzedaży: pełna siatka kurs × miesiąc dla wszystkich okresów edycji, wartości > 0
+  F4  plan sprzedaży: wyłącznie miesiące z aktywnymi edycjami kursu, relacja plan/wykonanie w 85–115%
   F5  ankiety ewaluacyjne: wyłącznie zakończone zrealizowane edycje i potwierdzeni uczestnicy, skale 1–5 i NPS 0–10
   F6  odtwarzalność (ten sam seed -> identyczne sumy SHA-256) oraz obsługa braku plików S1
+  F7  pełny zbiór z `generuj_sprzedaz.py`: roczny plan vs wykonanie w 85–115% oraz wiarygodna marża wg formatu
 """
 from __future__ import annotations
 
 import csv
 import hashlib
 import shutil
+import statistics
 import sys
 import tempfile
 import unittest
+from collections import defaultdict
 from datetime import date
 from decimal import Decimal
 from pathlib import Path
@@ -96,6 +99,7 @@ class TestGeneratorFinanseAnkiety(unittest.TestCase):
         _, cls.kursy = _czytaj(cls.root / "system_zapisow" / "kursy.csv")
         _, cls.edycje = _czytaj(cls.root / "system_zapisow" / "edycje.csv")
         _, cls.zapisy = _czytaj(cls.root / "system_zapisow" / "zapisy.csv")
+        _, cls.zwroty = _czytaj(cls.root / "system_zapisow" / "zwroty.csv")
         _, cls.przydzialy = _czytaj(cls.root / "harmonogramowanie" / "hr_przydzialy.csv")
 
         cls.h_kosz, cls.kosz = _czytaj(cls.root / "finanse" / "fin_koszty_edycji.csv")
@@ -169,18 +173,38 @@ class TestGeneratorFinanseAnkiety(unittest.TestCase):
             self.assertLessEqual(m["data_ksiegowania"], DATA_ODN_STR)
 
     def test_f4_plan_sprzedazy(self):
-        okresy_ed = {e["data_rozpoczecia"][:7] for e in self.edycje}
-        kursy_id = {k["kod_kursu"] for k in self.kursy}
+        edycje_by_kod = {e["kod_edycji"]: e for e in self.edycje}
+        zwr_map: dict[str, Decimal] = defaultdict(lambda: Decimal("0.00"))
+        for w in self.zwroty:
+            zwr_map[w["kod_zapisu"]] += Decimal(w["kwota_zwrotu"])
 
-        self.assertEqual(len(self.pln), len(okresy_ed) * len(kursy_id))
-        pary = {(p["rok_miesiac"], p["kod_kursu"]) for p in self.pln}
-        self.assertEqual(len(pary), len(self.pln))
-        self.assertEqual({p["rok_miesiac"] for p in self.pln}, okresy_ed)
-        self.assertEqual({p["kod_kursu"] for p in self.pln}, kursy_id)
+        aktywne_pary: set[tuple[str, str]] = set()
+        suma_wykonania = Decimal("0.00")
+        for z in self.zapisy:
+            if z["status_zapisu"] == "anulowany":
+                continue
+            ed = edycje_by_kod[z["kod_edycji"]]
+            aktywne_pary.add((ed["data_rozpoczecia"][:7], ed["kod_kursu"]))
+            kw = (
+                Decimal(z["kwota_netto"]) - zwr_map[z["kod_zapisu"]]
+                if z["data_platnosci"]
+                else Decimal(z["kwota_netto"])
+            )
+            suma_wykonania += kw
 
+        pary_planu = {(p["rok_miesiac"], p["kod_kursu"]) for p in self.pln}
+        self.assertEqual(len(pary_planu), len(self.pln))
+        self.assertEqual(pary_planu, aktywne_pary)
+
+        suma_planu = Decimal("0.00")
         for p in self.pln:
             self.assertGreater(int(p["plan_zapisow"]), 0)
-            self.assertGreater(Decimal(p["plan_przychodu_netto"]), 0)
+            kw_p = Decimal(p["plan_przychodu_netto"])
+            self.assertGreater(kw_p, 0)
+            suma_planu += kw_p
+
+        relacja = suma_planu / suma_wykonania
+        self.assertTrue(Decimal("0.85") <= relacja <= Decimal("1.15"), f"plan/wykonanie={relacja:.3f}")
 
     def test_f5_ankiety_ewaluacyjne(self):
         self.assertGreater(len(self.ank), 0)
@@ -232,6 +256,63 @@ class TestGeneratorFinanseAnkiety(unittest.TestCase):
         with tempfile.TemporaryDirectory() as pusty:
             with self.assertRaises(FileNotFoundError):
                 generuj_finanse_i_ankiety(Path(pusty))
+
+    def test_f7_pelny_zbior_plan_i_marza(self):
+        from generator.generuj_sprzedaz import generuj_wszystko
+
+        with tempfile.TemporaryDirectory() as tmp_full:
+            kat = Path(tmp_full)
+            generuj_wszystko(kat, seed=42, liczba_edycji=480, zapisy_min=22000)
+            generuj_finanse_i_ankiety(kat, kat, seed=42)
+
+            _, edycje = _czytaj(kat / "system_zapisow" / "edycje.csv")
+            _, zapisy = _czytaj(kat / "system_zapisow" / "zapisy.csv")
+            _, zwroty = _czytaj(kat / "system_zapisow" / "zwroty.csv")
+            _, koszty = _czytaj(kat / "finanse" / "fin_koszty_edycji.csv")
+            _, plan = _czytaj(kat / "finanse" / "fin_plan_sprzedazy.csv")
+
+            ed_map = {e["kod_edycji"]: e for e in edycje}
+            zwr_map: dict[str, Decimal] = defaultdict(lambda: Decimal("0.00"))
+            for w in zwroty:
+                zwr_map[w["kod_zapisu"]] += Decimal(w["kwota_zwrotu"])
+
+            wyk_rok: dict[int, Decimal] = defaultdict(lambda: Decimal("0.00"))
+            ed_rev: dict[str, Decimal] = defaultdict(lambda: Decimal("0.00"))
+            for z in zapisy:
+                ed = ed_map[z["kod_edycji"]]
+                if z["status_zapisu"] != "anulowany":
+                    kw = (
+                        Decimal(z["kwota_netto"]) - zwr_map[z["kod_zapisu"]]
+                        if z["data_platnosci"]
+                        else Decimal(z["kwota_netto"])
+                    )
+                    wyk_rok[int(ed["data_rozpoczecia"][:4])] += kw
+                if z["data_platnosci"]:
+                    ed_rev[z["kod_edycji"]] += Decimal(z["kwota_netto"]) - zwr_map[z["kod_zapisu"]]
+
+            pln_rok: dict[int, Decimal] = defaultdict(lambda: Decimal("0.00"))
+            for p in plan:
+                pln_rok[int(p["rok"])] += Decimal(p["plan_przychodu_netto"])
+
+            # W każdym roku plan mieści się w przedziale 85–115% wykonania
+            for rok in (2024, 2025, 2026):
+                rel = pln_rok[rok] / wyk_rok[rok]
+                self.assertTrue(
+                    Decimal("0.85") <= rel <= Decimal("1.15"),
+                    f"Rok {rok}: plan/wykonanie={rel:.3f}",
+                )
+
+            # Wiarygodna mediana marży na zrealizowanych edycjach (w tym ELEARN < 88%)
+            koszt_map = {k["kod_edycji"]: Decimal(k["koszt_calkowity"]) for k in koszty}
+            marze_fmt: dict[str, list[float]] = defaultdict(list)
+            for kod, ed in ed_map.items():
+                if ed["status_edycji"] == "zrealizowana" and ed_rev[kod] > 0:
+                    m = float((ed_rev[kod] - koszt_map[kod]) / ed_rev[kod])
+                    marze_fmt[ed["kod_formatu"]].append(m)
+
+            self.assertTrue(0.30 <= statistics.median(marze_fmt["STACJ"]) <= 0.75)
+            self.assertTrue(0.65 <= statistics.median(marze_fmt["ONLINE"]) <= 0.92)
+            self.assertTrue(0.55 <= statistics.median(marze_fmt["ELEARN"]) <= 0.88)
 
 
 if __name__ == "__main__":
