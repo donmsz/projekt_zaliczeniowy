@@ -92,9 +92,9 @@ python src/etl/sales/etl_sprzedaz.py --wejscie data/sample/system_zapisow
 python src/etl/sales/etl_sprzedaz.py
 ```
 
-Proces zapisuje każdy etap w `meta.ladowanie_etap`. Gdy weryfikacja importu wykryje błąd, etap `core` jest pomijany i **hurtownia (core) pozostaje bez zmian**. Na końcu wypisuje liczności tabel core i rozbicie sprzedaży B2B/B2C na zapisy opłacone, anulowane i oczekujące na płatność.
+Proces zapisuje każdy etap w `meta.ladowanie_etap`. Gdy weryfikacja importu wykryje błąd, etap `core` jest pomijany i **hurtownia (core) pozostaje bez zmian**. Staging zawiera pełny stan źródła, dlatego rekordy, których nie ma już w plikach (np. po przejściu z próbki na dane z generatora), są usuwane z core w tej samej transakcji (krok 10 skryptu `core/10_zasil_z_systemu_zapisow.sql`). Na końcu wypisuje liczności tabel core i rozbicie sprzedaży B2B/B2C na zapisy opłacone, anulowane i oczekujące na płatność.
 
-**Ponowne uruchomienie** jest bezpieczne: staging ładuje się od nowa, a core aktualizuje się po kluczach biznesowych (`INSERT … ON CONFLICT DO UPDATE`). Na tych samych danych wynik jest identyczny (te same klucze, kwoty i statusy), a zmiana w źródle (np. anulowanie zapisu i zwrot) aktualizuje istniejący wiersz zamiast tworzyć nowy. Rekordy usunięte ze źródła nie są usuwane z core – obsługę usunięć i ładowanie przyrostowe obejmuje S01-29.
+**Ponowne uruchomienie** jest bezpieczne: staging ładuje się od nowa, a core aktualizuje się po kluczach biznesowych (`INSERT … ON CONFLICT DO UPDATE`). Na tych samych danych wynik jest identyczny (te same klucze, kwoty i statusy), a zmiana w źródle (np. anulowanie zapisu i zwrot) aktualizuje istniejący wiersz zamiast tworzyć nowy. Ładowanie przyrostowe obejmuje S01-29.
 
 Samo ładowanie do staging (bez core) – jak w S01-08: `python src/etl/sales/zaladuj_system_zapisow.py --wejscie …`.
 

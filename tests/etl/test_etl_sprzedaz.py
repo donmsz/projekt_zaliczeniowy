@@ -15,6 +15,7 @@ Scenariusze (kryteria akceptacji S01-09):
   T6  zmiana w źródle aktualizuje istniejący wiersz (bez duplikatu)
   T7  błędne dane – weryfikacja zatrzymuje proces, core bez zmian
   T8  RODO – w core nie ma kolumn z danymi osobowymi uczestników ani klientów B2C
+  T9  rekord usunięty w źródle znika z core, a po przywróceniu wraca (pełny stan źródła)
 """
 from __future__ import annotations
 
@@ -168,6 +169,29 @@ class TestEtlSprzedaz(unittest.TestCase):
                        "WHERE table_schema = 'core' AND table_name <> 'dim_prowadzacy' "
                        "AND column_name ~ '(imie|nazwisko|email|telefon|nip)'")
         self.assertEqual(kolumny, "")
+
+    def test_t9_usuniecie_w_zrodle(self):
+        """Zamówienie usunięte ze źródła znika z core; po przywróceniu wraca (bez ręcznego czyszczenia bazy)."""
+        bez_zwrotu = {z["kod_zapisu"] for z in self.zapisy} - {z["kod_zapisu"] for z in self.zwroty}
+        cel = next(o for o in self.zamowienia if o["typ_zamowienia"] == "B2C"
+                   and any(z["kod_zamowienia"] == o["kod_zamowienia"] and z["kod_zapisu"] in bez_zwrotu
+                           for z in self.zapisy))
+        with tempfile.TemporaryDirectory() as tmp:
+            kat = Path(tmp)
+            for p in PROBKA.glob("*.csv"):
+                shutil.copy(p, kat / p.name)
+            zapisy = [z for z in self.zapisy if z["kod_zamowienia"] != cel["kod_zamowienia"]]
+            zapisz(kat, "zapisy.csv", zapisy)
+            zapisz(kat, "zamowienia.csv", [o for o in self.zamowienia if o["kod_zamowienia"] != cel["kod_zamowienia"]])
+            self.assertEqual(etl(kat), 0)
+        self.assertEqual(int(wartosc("SELECT count(*) FROM core.fact_zapisy")), len(zapisy))
+        self.assertEqual(int(wartosc("SELECT count(*) FROM core.dim_zamowienie")), len(self.zamowienia) - 1)
+        self.assertEqual(wartosc(f"SELECT count(*) FROM core.dim_zamowienie WHERE kod_zamowienia = '{cel['kod_zamowienia']}'"), "0")
+        self.assertEqual(Decimal(wartosc("SELECT sum(kwota_netto) FROM core.fact_zapisy")),
+                         sum(Decimal(z["kwota_netto"]) for z in zapisy))
+        # powrót do pełnej próbki
+        self.assertEqual(etl(PROBKA), 0)
+        self.assertEqual(int(wartosc("SELECT count(*) FROM core.fact_zapisy")), len(self.zapisy))
 
 
 if __name__ == "__main__":

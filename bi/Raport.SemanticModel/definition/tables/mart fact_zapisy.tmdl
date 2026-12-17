@@ -1,0 +1,248 @@
+table 'mart fact_zapisy'
+	lineageTag: 2ce16081-491d-4942-8af5-048ecccba992
+
+	measure 'Przychód netto' =
+			
+			SUM('mart fact_zapisy'[przychod_netto])
+		lineageTag: 7641720e-f032-43fc-9955-15614edf6481
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Liczba opłaconych zapisów' =
+			
+			CALCULATE(
+			    COUNTROWS('mart fact_zapisy'),
+			    'mart fact_zapisy'[czy_oplacony] = TRUE()
+			)
+		formatString: 0
+		lineageTag: c6b506f1-bcda-41f3-97dc-c916c99eea19
+
+	measure 'Wartość rabatów' =
+			
+			CALCULATE(
+			    SUM('mart fact_zapisy'[kwota_rabatu]),
+			    'mart fact_zapisy'[czy_oplacony] = TRUE()
+			)
+		lineageTag: 7a9ed05a-f666-4fbb-ae02-485e1e9f6f7c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Wartość zwrotów' =
+			
+			SUM('mart fact_zapisy'[kwota_zwrotu])
+		lineageTag: b91fc997-1e75-40a0-9906-72eda67b52c3
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column id_zapisu
+		dataType: int64
+		formatString: 0
+		lineageTag: 5b7f95e2-7784-455d-ab99-9dd6e6e1b282
+		summarizeBy: sum
+		sourceColumn: id_zapisu
+
+		annotation SummarizationSetBy = Automatic
+
+	column kod_zapisu
+		dataType: string
+		lineageTag: 7f408001-cecf-4a9b-9be8-82ba813af67e
+		summarizeBy: none
+		sourceColumn: kod_zapisu
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_daty
+		dataType: int64
+		formatString: 0
+		lineageTag: 3289f5ec-3532-433f-bde5-27363859ebeb
+		summarizeBy: none
+		sourceColumn: id_daty
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_daty_platnosci
+		dataType: int64
+		formatString: 0
+		lineageTag: 4bca4a06-6b74-4b15-9f3b-c05edf46b6be
+		summarizeBy: sum
+		sourceColumn: id_daty_platnosci
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_edycji
+		dataType: int64
+		formatString: 0
+		lineageTag: ad7fa631-4ac6-44cc-95c3-de6b28a8a73a
+		summarizeBy: sum
+		sourceColumn: id_edycji
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_kursu
+		dataType: int64
+		formatString: 0
+		lineageTag: 91ec1697-e80a-4dcc-bab0-d2795d4804ec
+		summarizeBy: none
+		sourceColumn: id_kursu
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_formatu
+		dataType: int64
+		formatString: 0
+		lineageTag: caf6e0b5-32e2-4668-b5be-100079ac467c
+		summarizeBy: none
+		sourceColumn: id_formatu
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_lokalizacji
+		dataType: int64
+		formatString: 0
+		lineageTag: d302a476-6074-4c5c-a878-e2c98d50b8a3
+		summarizeBy: sum
+		sourceColumn: id_lokalizacji
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_klienta
+		dataType: int64
+		formatString: 0
+		lineageTag: 0be124c3-3463-48a4-9ec8-f035d3509f94
+		summarizeBy: none
+		sourceColumn: id_klienta
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_uczestnika
+		dataType: int64
+		formatString: 0
+		lineageTag: 6bfe1d6b-6a68-412c-8064-8f6d011dfd9b
+		summarizeBy: sum
+		sourceColumn: id_uczestnika
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_zamowienia
+		dataType: int64
+		formatString: 0
+		lineageTag: 3a2843e3-c4dc-4c72-856c-c905f744aa6a
+		summarizeBy: none
+		sourceColumn: id_zamowienia
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_rabatu
+		dataType: int64
+		formatString: 0
+		lineageTag: 9446584d-96a9-4930-b7ba-ffd6e402a4c5
+		summarizeBy: sum
+		sourceColumn: id_rabatu
+
+		annotation SummarizationSetBy = Automatic
+
+	column liczba_zapisow
+		dataType: int64
+		formatString: 0
+		lineageTag: 03e9cfdb-c02f-4179-9340-1eefa5390a3a
+		summarizeBy: sum
+		sourceColumn: liczba_zapisow
+
+		annotation SummarizationSetBy = Automatic
+
+	column kwota_brutto
+		dataType: double
+		lineageTag: 2b9d4020-d6f9-443f-8644-9ea508beb570
+		summarizeBy: sum
+		sourceColumn: kwota_brutto
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column kwota_rabatu
+		dataType: double
+		lineageTag: 3dcec604-a14a-4348-bc8a-0effb6102c77
+		summarizeBy: sum
+		sourceColumn: kwota_rabatu
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column kwota_netto
+		dataType: double
+		lineageTag: 808a44f0-27ed-4289-b1c2-bf24f68ffd74
+		summarizeBy: sum
+		sourceColumn: kwota_netto
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column kwota_zwrotu
+		dataType: double
+		lineageTag: 99d538e0-b2e1-4690-ab97-dfca28323e93
+		summarizeBy: sum
+		sourceColumn: kwota_zwrotu
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column przychod_netto
+		dataType: double
+		lineageTag: d359cf58-4535-4947-a10e-4f1c4c5410b2
+		summarizeBy: sum
+		sourceColumn: przychod_netto
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column czy_oplacony
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 7c8581b8-0171-47b8-8de3-a7abbe840517
+		summarizeBy: none
+		sourceColumn: czy_oplacony
+
+		annotation SummarizationSetBy = Automatic
+
+	column czy_anulowany
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 0662f176-8d6b-4820-adb5-a1441909102c
+		summarizeBy: none
+		sourceColumn: czy_anulowany
+
+		annotation SummarizationSetBy = Automatic
+
+	column czy_ukonczono
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 24863960-b9b8-48ed-94d2-8590e5df693a
+		summarizeBy: none
+		sourceColumn: czy_ukonczono
+
+		annotation SummarizationSetBy = Automatic
+
+	column status_rozliczenia
+		dataType: string
+		lineageTag: 624c25b3-05de-42c4-bf8e-0e19c8dae9ad
+		summarizeBy: none
+		sourceColumn: status_rozliczenia
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'mart fact_zapisy' = m
+		mode: import
+		source =
+				let
+				    Źródło = PostgreSQL.Database("localhost:5432", "edupro"),
+				    mart_fact_zapisy = Źródło{[Schema="mart",Item="fact_zapisy"]}[Data]
+				in
+				    mart_fact_zapisy
+
+	annotation PBI_ResultType = Table
+

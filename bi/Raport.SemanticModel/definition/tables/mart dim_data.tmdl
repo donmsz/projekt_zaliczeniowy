@@ -1,0 +1,117 @@
+table 'mart dim_data'
+	lineageTag: 3ac3d354-6f1f-4203-bb2d-263ede5f8769
+
+	column id_daty
+		dataType: int64
+		formatString: 0
+		lineageTag: 25114698-fb87-4ef3-8767-504cecfc0ccb
+		summarizeBy: none
+		sourceColumn: id_daty
+
+		annotation SummarizationSetBy = Automatic
+
+	column data
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 9c2c213e-f2b4-49b1-8b34-fbb61738a905
+		summarizeBy: none
+		sourceColumn: data
+
+		variation Variation
+			isDefault
+			relationship: 28fcfaca-5765-49e3-b583-eb7452f78e24
+			defaultHierarchy: LocalDateTable_063727c3-1a13-42f9-9244-4e8491d21237.'Hierarchia dat'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column rok
+		dataType: int64
+		formatString: 0
+		lineageTag: 37e6126f-1a68-459a-9184-669feeb52d19
+		summarizeBy: sum
+		sourceColumn: rok
+
+		annotation SummarizationSetBy = Automatic
+
+	column kwartal
+		dataType: int64
+		formatString: 0
+		lineageTag: 0b195209-8c91-45f9-8447-3cee491c5169
+		summarizeBy: sum
+		sourceColumn: kwartal
+
+		annotation SummarizationSetBy = Automatic
+
+	column rok_kwartal
+		dataType: string
+		lineageTag: 4444f329-0a85-4ae0-b045-09c530a45d1f
+		summarizeBy: none
+		sourceColumn: rok_kwartal
+
+		annotation SummarizationSetBy = Automatic
+
+	column miesiac
+		dataType: int64
+		formatString: 0
+		lineageTag: 2e68b71d-943e-4e1c-b78e-9fc48b946d4e
+		summarizeBy: sum
+		sourceColumn: miesiac
+
+		annotation SummarizationSetBy = Automatic
+
+	column nazwa_miesiaca
+		dataType: string
+		lineageTag: d14057a8-91d2-401d-a9bd-ac95c5bb17e6
+		summarizeBy: none
+		sourceColumn: nazwa_miesiaca
+
+		annotation SummarizationSetBy = Automatic
+
+	column rok_miesiac
+		dataType: string
+		lineageTag: 78126331-f582-478d-94a5-75aaf8b427db
+		summarizeBy: none
+		sourceColumn: rok_miesiac
+
+		annotation SummarizationSetBy = Automatic
+
+	column dzien
+		dataType: int64
+		formatString: 0
+		lineageTag: 06a971eb-851b-4cb8-aa11-17b68daaad1d
+		summarizeBy: sum
+		sourceColumn: dzien
+
+		annotation SummarizationSetBy = Automatic
+
+	column dzien_tygodnia
+		dataType: int64
+		formatString: 0
+		lineageTag: 988f68e7-ebf0-4963-98f0-a1c515c96a61
+		summarizeBy: sum
+		sourceColumn: dzien_tygodnia
+
+		annotation SummarizationSetBy = Automatic
+
+	column czy_weekend
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: a0f900a6-57c3-4328-9010-b7344d8c441c
+		summarizeBy: none
+		sourceColumn: czy_weekend
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'mart dim_data' = m
+		mode: import
+		source =
+				let
+				    Źródło = PostgreSQL.Database("localhost:5432", "edupro"),
+				    mart_dim_data = Źródło{[Schema="mart",Item="dim_data"]}[Data]
+				in
+				    mart_dim_data
+
+	annotation PBI_ResultType = Table
+

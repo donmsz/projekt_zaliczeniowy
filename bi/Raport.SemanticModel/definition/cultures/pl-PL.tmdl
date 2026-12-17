@@ -1,0 +1,5275 @@
+cultureInfo pl-PL
+
+	linguisticMetadata =
+			{
+			  "Version": "4.1.0",
+			  "Language": "en-US",
+			  "Entities": {
+			    "mart_dim_data": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart dim_data"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "mart dim_data": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "mart_dim_data.id_daty": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart dim_data",
+			          "ConceptualProperty": "id_daty"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "id daty": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "id_daty": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "identification daty": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "identity daty": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "identifier daty": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "credential daty": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        }
+			      ]
+			    },
+			    "mart_dim_data.data": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart dim_data",
+			          "ConceptualProperty": "data"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "data": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "date": {
+			            "State": "Generated",
+			            "Weight": 0.7
+			          }
+			        },
+			        {
+			          "information": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.736
+			          }
+			        },
+			        {
+			          "fact": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.736
+			          }
+			        },
+			        {
+			          "info": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.736
+			          }
+			        },
+			        {
+			          "statistic": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.736
+			          }
+			        },
+			        {
+			          "document": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.714
+			          }
+			        },
+			        {
+			          "figure": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.714
+			          }
+			        },
+			        {
+			          "record": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.714
+			          }
+			        },
+			        {
+			          "Okres": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ],
+			      "SemanticType": "Time"
+			    },
+			    "mart_dim_data.data.hierarchia_dat": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart dim_data",
+			          "VariationSource": "data",
+			          "VariationSet": "Variation",
+			          "Hierarchy": "Hierarchia dat"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "hierarchia dat": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "mart_dim_data.data.rok": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart dim_data",
+			          "VariationSource": "data",
+			          "VariationSet": "Variation",
+			          "Hierarchy": "Hierarchia dat",
+			          "HierarchyLevel": "Rok"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "rok": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "data rok": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "information rok": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "fact rok": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "info rok": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "statistic rok": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "document rok": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        },
+			        {
+			          "figure rok": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        },
+			        {
+			          "record rok": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        }
+			      ]
+			    },
+			    "mart_dim_data.data.kwartał": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart dim_data",
+			          "VariationSource": "data",
+			          "VariationSet": "Variation",
+			          "Hierarchy": "Hierarchia dat",
+			          "HierarchyLevel": "Kwartał"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "kwartał": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "data kwartał": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "information kwartał": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "fact kwartał": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "info kwartał": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "statistic kwartał": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "document kwartał": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        },
+			        {
+			          "figure kwartał": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        },
+			        {
+			          "record kwartał": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        }
+			      ]
+			    },
+			    "mart_dim_data.data.miesiąc": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart dim_data",
+			          "VariationSource": "data",
+			          "VariationSet": "Variation",
+			          "Hierarchy": "Hierarchia dat",
+			          "HierarchyLevel": "Miesiąc"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "miesiąc": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "data miesiąc": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "information miesiąc": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "fact miesiąc": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "info miesiąc": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "statistic miesiąc": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "document miesiąc": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        },
+			        {
+			          "figure miesiąc": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        },
+			        {
+			          "record miesiąc": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        }
+			      ]
+			    },
+			    "mart_dim_data.data.dzień": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart dim_data",
+			          "VariationSource": "data",
+			          "VariationSet": "Variation",
+			          "Hierarchy": "Hierarchia dat",
+			          "HierarchyLevel": "Dzień"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "dzień": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "data dzień": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "information dzień": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "fact dzień": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "info dzień": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "statistic dzień": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "document dzień": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        },
+			        {
+			          "figure dzień": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        },
+			        {
+			          "record dzień": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        }
+			      ]
+			    },
+			    "mart_dim_data.rok": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart dim_data",
+			          "ConceptualProperty": "rok"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "rok": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "mart_dim_data.kwartal": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart dim_data",
+			          "ConceptualProperty": "kwartal"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "kwartal": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "mart_dim_data.rok_kwartal": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart dim_data",
+			          "ConceptualProperty": "rok_kwartal"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "rok kwartal": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "rok_kwartal": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "mart_dim_data.miesiac": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart dim_data",
+			          "ConceptualProperty": "miesiac"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "miesiac": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "mart_dim_data.nazwa_miesiaca": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart dim_data",
+			          "ConceptualProperty": "nazwa_miesiaca"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "nazwa miesiaca": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "nazwa_miesiaca": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "mart_dim_data.rok_miesiac": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart dim_data",
+			          "ConceptualProperty": "rok_miesiac"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "rok miesiac": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "rok_miesiac": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "mart_dim_data.dzien": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart dim_data",
+			          "ConceptualProperty": "dzien"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "dzien": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "mart_dim_data.dzien_tygodnia": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart dim_data",
+			          "ConceptualProperty": "dzien_tygodnia"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "dzien tygodnia": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "dzien_tygodnia": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "mart_dim_data.czy_weekend": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart dim_data",
+			          "ConceptualProperty": "czy_weekend"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "czy weekend": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "czy_weekend": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "mart_dim_format": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart dim_format"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "mart dim_format": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "mart_dim_format.id_formatu": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart dim_format",
+			          "ConceptualProperty": "id_formatu"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "id formatu": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "id_formatu": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "identification formatu": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "identity formatu": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "identifier formatu": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "credential formatu": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        }
+			      ]
+			    },
+			    "mart_dim_format.kod_formatu": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart dim_format",
+			          "ConceptualProperty": "kod_formatu"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "kod formatu": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "kod_formatu": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "mart_dim_format.nazwa_formatu": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart dim_format",
+			          "ConceptualProperty": "nazwa_formatu"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "nazwa formatu": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "nazwa_formatu": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "Format szkolenia": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "mart_dim_klient": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart dim_klient"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "mart dim_klient": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "mart_dim_klient.id_klienta": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart dim_klient",
+			          "ConceptualProperty": "id_klienta"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "id klienta": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "id_klienta": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "identification klienta": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "identity klienta": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "identifier klienta": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "credential klienta": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        }
+			      ]
+			    },
+			    "mart_dim_klient.kod_klienta": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart dim_klient",
+			          "ConceptualProperty": "kod_klienta"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "kod klienta": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "kod_klienta": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "mart_dim_klient.typ_klienta": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart dim_klient",
+			          "ConceptualProperty": "typ_klienta"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "typ klienta": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "typ_klienta": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "mart_dim_klient.segment_klienta": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart dim_klient",
+			          "ConceptualProperty": "segment_klienta"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "segment klienta": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "segment_klienta": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "division klienta": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "subdivision klienta": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "section klienta": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        },
+			        {
+			          "sector klienta": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        },
+			        {
+			          "bit klienta": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        },
+			        {
+			          "fragment klienta": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        },
+			        {
+			          "part klienta": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        },
+			        {
+			          "piece klienta": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        },
+			        {
+			          "portion klienta": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        },
+			        {
+			          "slice klienta": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        }
+			      ]
+			    },
+			    "mart_dim_klient.nazwa_klienta": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart dim_klient",
+			          "ConceptualProperty": "nazwa_klienta"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "nazwa klienta": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "nazwa_klienta": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "mart_dim_klient.miasto": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart dim_klient",
+			          "ConceptualProperty": "miasto"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "miasto": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "mart_dim_klient.czy_aktualny": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart dim_klient",
+			          "ConceptualProperty": "czy_aktualny"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "czy aktualny": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "czy_aktualny": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "mart_dim_kur": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart dim_kurs"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "mart dim_kur": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "mart_dim_kur.id_kursu": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart dim_kurs",
+			          "ConceptualProperty": "id_kursu"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "id kursu": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "id_kursu": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "identification kursu": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "identity kursu": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "identifier kursu": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "credential kursu": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        }
+			      ]
+			    },
+			    "mart_dim_kur.kod_kursu": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart dim_kurs",
+			          "ConceptualProperty": "kod_kursu"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "kod kursu": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "kod_kursu": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "mart_dim_kur.nazwa_kursu": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart dim_kurs",
+			          "ConceptualProperty": "nazwa_kursu"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "nazwa kursu": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "nazwa_kursu": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "Kurs": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "mart_dim_kur.kategoria": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart dim_kurs",
+			          "ConceptualProperty": "kategoria"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "kategoria": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "mart_dim_kur.poziom_trudnosci": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart dim_kurs",
+			          "ConceptualProperty": "poziom_trudnosci"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "poziom trudnosci": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "poziom_trudnosci": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "mart_dim_kur.czy_aktualny": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart dim_kurs",
+			          "ConceptualProperty": "czy_aktualny"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "czy aktualny": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "czy_aktualny": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "mart_dim_zamowienie": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart dim_zamowienie"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "mart dim_zamowienie": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "mart_dim_zamowienie.id_zamowienia": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart dim_zamowienie",
+			          "ConceptualProperty": "id_zamowienia"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "id zamowienia": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "id_zamowienia": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "identification zamowienia": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "identity zamowienia": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "identifier zamowienia": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "credential zamowienia": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        }
+			      ]
+			    },
+			    "mart_dim_zamowienie.kod_zamowienia": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart dim_zamowienie",
+			          "ConceptualProperty": "kod_zamowienia"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "kod zamowienia": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "kod_zamowienia": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "mart_dim_zamowienie.typ_zamowienia": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart dim_zamowienie",
+			          "ConceptualProperty": "typ_zamowienia"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "typ zamowienia": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "typ_zamowienia": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "mart_dim_zamowienie.kanal_sprzedazy": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart dim_zamowienie",
+			          "ConceptualProperty": "kanal_sprzedazy"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "kanal sprzedazy": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "kanal_sprzedazy": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "mart_dim_zamowienie.liczba_miejsc": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart dim_zamowienie",
+			          "ConceptualProperty": "liczba_miejsc"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "liczba miejsc": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "liczba_miejsc": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "mart_dim_zamowienie.rodzaj_zamowienia": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart dim_zamowienie",
+			          "ConceptualProperty": "rodzaj_zamowienia"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "rodzaj zamowienia": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "rodzaj_zamowienia": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "mart_dim_zamowienie.status_zamowienia": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart dim_zamowienie",
+			          "ConceptualProperty": "status_zamowienia"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "status zamowienia": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "status_zamowienia": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "category zamowienia": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "importance zamowienia": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "prestige zamowienia": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "prominence zamowienia": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "condition zamowienia": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        },
+			        {
+			          "class zamowienia": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        },
+			        {
+			          "grade zamowienia": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        },
+			        {
+			          "level zamowienia": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        },
+			        {
+			          "position zamowienia": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        },
+			        {
+			          "rank zamowienia": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        }
+			      ]
+			    },
+			    "mart_fact_zapisy": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart fact_zapisy"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "mart fact_zapisy": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "mart_fact_zapisy.id_zapisu": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart fact_zapisy",
+			          "ConceptualProperty": "id_zapisu"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "id zapisu": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "id_zapisu": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "identification zapisu": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "identity zapisu": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "identifier zapisu": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "credential zapisu": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        }
+			      ]
+			    },
+			    "mart_fact_zapisy.kod_zapisu": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart fact_zapisy",
+			          "ConceptualProperty": "kod_zapisu"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "kod zapisu": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "kod_zapisu": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "mart_fact_zapisy.id_daty": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart fact_zapisy",
+			          "ConceptualProperty": "id_daty"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
+			      "Terms": [
+			        {
+			          "id daty": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "id_daty": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "identification daty": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "identity daty": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "identifier daty": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "credential daty": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        }
+			      ]
+			    },
+			    "mart_fact_zapisy.id_daty_platnosci": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart fact_zapisy",
+			          "ConceptualProperty": "id_daty_platnosci"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "id daty platnosci": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "id_daty_platnosci": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "identification daty platnosci": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "identity daty platnosci": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "identifier daty platnosci": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "credential daty platnosci": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        }
+			      ]
+			    },
+			    "mart_fact_zapisy.id_edycji": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart fact_zapisy",
+			          "ConceptualProperty": "id_edycji"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "id edycji": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "id_edycji": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "identification edycji": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "identity edycji": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "identifier edycji": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "credential edycji": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        }
+			      ]
+			    },
+			    "mart_fact_zapisy.id_kursu": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart fact_zapisy",
+			          "ConceptualProperty": "id_kursu"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
+			      "Terms": [
+			        {
+			          "id kursu": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "id_kursu": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "identification kursu": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "identity kursu": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "identifier kursu": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "credential kursu": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        }
+			      ]
+			    },
+			    "mart_fact_zapisy.id_formatu": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart fact_zapisy",
+			          "ConceptualProperty": "id_formatu"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
+			      "Terms": [
+			        {
+			          "id formatu": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "id_formatu": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "identification formatu": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "identity formatu": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "identifier formatu": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "credential formatu": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        }
+			      ]
+			    },
+			    "mart_fact_zapisy.id_lokalizacji": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart fact_zapisy",
+			          "ConceptualProperty": "id_lokalizacji"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "id lokalizacji": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "id_lokalizacji": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "identification lokalizacji": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "identity lokalizacji": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "identifier lokalizacji": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "credential lokalizacji": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        }
+			      ]
+			    },
+			    "mart_fact_zapisy.id_klienta": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart fact_zapisy",
+			          "ConceptualProperty": "id_klienta"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
+			      "Terms": [
+			        {
+			          "id klienta": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "id_klienta": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "identification klienta": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "identity klienta": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "identifier klienta": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "credential klienta": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        }
+			      ]
+			    },
+			    "mart_fact_zapisy.id_uczestnika": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart fact_zapisy",
+			          "ConceptualProperty": "id_uczestnika"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "id uczestnika": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "id_uczestnika": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "identification uczestnika": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "identity uczestnika": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "identifier uczestnika": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "credential uczestnika": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        }
+			      ]
+			    },
+			    "mart_fact_zapisy.id_zamowienia": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart fact_zapisy",
+			          "ConceptualProperty": "id_zamowienia"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
+			      "Terms": [
+			        {
+			          "id zamowienia": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "id_zamowienia": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "identification zamowienia": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "identity zamowienia": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "identifier zamowienia": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "credential zamowienia": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        }
+			      ]
+			    },
+			    "mart_fact_zapisy.id_rabatu": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart fact_zapisy",
+			          "ConceptualProperty": "id_rabatu"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "id rabatu": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "id_rabatu": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "identification rabatu": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "identity rabatu": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "identifier rabatu": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "credential rabatu": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        }
+			      ]
+			    },
+			    "mart_fact_zapisy.liczba_zapisow": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart fact_zapisy",
+			          "ConceptualProperty": "liczba_zapisow"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "liczba zapisow": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "liczba_zapisow": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "mart_fact_zapisy.kwota_brutto": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart fact_zapisy",
+			          "ConceptualProperty": "kwota_brutto"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "kwota brutto": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "kwota_brutto": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "mart_fact_zapisy.kwota_rabatu": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart fact_zapisy",
+			          "ConceptualProperty": "kwota_rabatu"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "kwota rabatu": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "kwota_rabatu": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "mart_fact_zapisy.kwota_netto": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart fact_zapisy",
+			          "ConceptualProperty": "kwota_netto"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "kwota netto": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "kwota_netto": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "mart_fact_zapisy.kwota_zwrotu": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart fact_zapisy",
+			          "ConceptualProperty": "kwota_zwrotu"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "kwota zwrotu": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "kwota_zwrotu": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "mart_fact_zapisy.przychod_netto": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart fact_zapisy",
+			          "ConceptualProperty": "przychod_netto"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "przychod netto": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "przychod_netto": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "mart_fact_zapisy.czy_oplacony": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart fact_zapisy",
+			          "ConceptualProperty": "czy_oplacony"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "czy oplacony": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "czy_oplacony": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "mart_fact_zapisy.czy_anulowany": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart fact_zapisy",
+			          "ConceptualProperty": "czy_anulowany"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "czy anulowany": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "czy_anulowany": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "mart_fact_zapisy.czy_ukonczono": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart fact_zapisy",
+			          "ConceptualProperty": "czy_ukonczono"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "czy ukonczono": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "czy_ukonczono": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "mart_fact_zapisy.status_rozliczenia": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart fact_zapisy",
+			          "ConceptualProperty": "status_rozliczenia"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "status rozliczenia": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "status_rozliczenia": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "category rozliczenia": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "importance rozliczenia": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "prestige rozliczenia": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "prominence rozliczenia": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "condition rozliczenia": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        },
+			        {
+			          "class rozliczenia": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        },
+			        {
+			          "grade rozliczenia": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        },
+			        {
+			          "level rozliczenia": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        },
+			        {
+			          "position rozliczenia": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        },
+			        {
+			          "rank rozliczenia": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        }
+			      ]
+			    },
+			    "mart_fact_zapisy.przychód_netto": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart fact_zapisy",
+			          "ConceptualProperty": "Przychód netto"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "przychód netto": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "mart_fact_zapisy.liczba_opłaconych_zapisów": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart fact_zapisy",
+			          "ConceptualProperty": "Liczba opłaconych zapisów"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "liczba opłaconych zapisów": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "mart_fact_zapisy.wartość_rabatów": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart fact_zapisy",
+			          "ConceptualProperty": "Wartość rabatów"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "wartość rabatów": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "mart_fact_zapisy.wartość_zwrotów": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart fact_zapisy",
+			          "ConceptualProperty": "Wartość zwrotów"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "wartość zwrotów": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    }
+			  },
+			  "Relationships": {
+			    "mart_dim_data_data_miesiąc_has_mart_dim_data_data_dzień": {
+			      "Binding": {
+			        "ConceptualEntity": "mart dim_data"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_dim_data.data.miesiąc": {
+			          "Target": {
+			            "Entity": "mart_dim_data.data.miesiąc"
+			          }
+			        },
+			        "mart_dim_data.data.dzień": {
+			          "Target": {
+			            "Entity": "mart_dim_data.data.dzień"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_dim_data.data.miesiąc"
+			            },
+			            "Object": {
+			              "Role": "mart_dim_data.data.dzień"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "miesiącs_have_dzień"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_dim_data.data.dzień"
+			            },
+			            "Object": {
+			              "Role": "mart_dim_data.data.miesiąc"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dzień_have_miesiącs"
+			        },
+			        {
+			          "Preposition": {
+			            "Subject": {
+			              "Role": "mart_dim_data.data.dzień"
+			            },
+			            "Prepositions": [
+			              {
+			                "in": {
+			                  "State": "Generated"
+			                }
+			              }
+			            ],
+			            "Object": {
+			              "Role": "mart_dim_data.data.miesiąc"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dzień_are_in_miesiącs"
+			        }
+			      ]
+			    },
+			    "mart_dim_data_data_kwartał_has_mart_dim_data_data_miesiąc": {
+			      "Binding": {
+			        "ConceptualEntity": "mart dim_data"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_dim_data.data.kwartał": {
+			          "Target": {
+			            "Entity": "mart_dim_data.data.kwartał"
+			          }
+			        },
+			        "mart_dim_data.data.miesiąc": {
+			          "Target": {
+			            "Entity": "mart_dim_data.data.miesiąc"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_dim_data.data.kwartał"
+			            },
+			            "Object": {
+			              "Role": "mart_dim_data.data.miesiąc"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "kwartał_have_miesiącs"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_dim_data.data.miesiąc"
+			            },
+			            "Object": {
+			              "Role": "mart_dim_data.data.kwartał"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "miesiącs_have_kwartał"
+			        },
+			        {
+			          "Preposition": {
+			            "Subject": {
+			              "Role": "mart_dim_data.data.miesiąc"
+			            },
+			            "Prepositions": [
+			              {
+			                "in": {
+			                  "State": "Generated"
+			                }
+			              }
+			            ],
+			            "Object": {
+			              "Role": "mart_dim_data.data.kwartał"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "miesiącs_are_in_kwartał"
+			        }
+			      ]
+			    },
+			    "mart_dim_data_data_rok_has_mart_dim_data_data_kwartał": {
+			      "Binding": {
+			        "ConceptualEntity": "mart dim_data"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_dim_data.data.rok": {
+			          "Target": {
+			            "Entity": "mart_dim_data.data.rok"
+			          }
+			        },
+			        "mart_dim_data.data.kwartał": {
+			          "Target": {
+			            "Entity": "mart_dim_data.data.kwartał"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_dim_data.data.rok"
+			            },
+			            "Object": {
+			              "Role": "mart_dim_data.data.kwartał"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "roks_have_kwartał"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_dim_data.data.kwartał"
+			            },
+			            "Object": {
+			              "Role": "mart_dim_data.data.rok"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "kwartał_have_roks"
+			        },
+			        {
+			          "Preposition": {
+			            "Subject": {
+			              "Role": "mart_dim_data.data.kwartał"
+			            },
+			            "Prepositions": [
+			              {
+			                "in": {
+			                  "State": "Generated"
+			                }
+			              }
+			            ],
+			            "Object": {
+			              "Role": "mart_dim_data.data.rok"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "kwartał_are_in_roks"
+			        }
+			      ]
+			    },
+			    "mart_dim_data_data_hierarchia_dat_has_mart_dim_data_data_dzień": {
+			      "Binding": {
+			        "ConceptualEntity": "mart dim_data"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_dim_data.data.hierarchia_dat": {
+			          "Target": {
+			            "Entity": "mart_dim_data.data.hierarchia_dat"
+			          }
+			        },
+			        "mart_dim_data.data.dzień": {
+			          "Target": {
+			            "Entity": "mart_dim_data.data.dzień"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_dim_data.data.hierarchia_dat"
+			            },
+			            "Object": {
+			              "Role": "mart_dim_data.data.dzień"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "hierarchia_dat_have_dzień"
+			        }
+			      ]
+			    },
+			    "mart_dim_data_data_hierarchia_dat_has_mart_dim_data_data_miesiąc": {
+			      "Binding": {
+			        "ConceptualEntity": "mart dim_data"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_dim_data.data.hierarchia_dat": {
+			          "Target": {
+			            "Entity": "mart_dim_data.data.hierarchia_dat"
+			          }
+			        },
+			        "mart_dim_data.data.miesiąc": {
+			          "Target": {
+			            "Entity": "mart_dim_data.data.miesiąc"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_dim_data.data.hierarchia_dat"
+			            },
+			            "Object": {
+			              "Role": "mart_dim_data.data.miesiąc"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "hierarchia_dat_have_miesiącs"
+			        }
+			      ]
+			    },
+			    "mart_dim_data_data_hierarchia_dat_has_mart_dim_data_data_kwartał": {
+			      "Binding": {
+			        "ConceptualEntity": "mart dim_data"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_dim_data.data.hierarchia_dat": {
+			          "Target": {
+			            "Entity": "mart_dim_data.data.hierarchia_dat"
+			          }
+			        },
+			        "mart_dim_data.data.kwartał": {
+			          "Target": {
+			            "Entity": "mart_dim_data.data.kwartał"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_dim_data.data.hierarchia_dat"
+			            },
+			            "Object": {
+			              "Role": "mart_dim_data.data.kwartał"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "hierarchia_dat_have_kwartał"
+			        }
+			      ]
+			    },
+			    "mart_dim_data_data_hierarchia_dat_has_mart_dim_data_data_rok": {
+			      "Binding": {
+			        "ConceptualEntity": "mart dim_data"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_dim_data.data.hierarchia_dat": {
+			          "Target": {
+			            "Entity": "mart_dim_data.data.hierarchia_dat"
+			          }
+			        },
+			        "mart_dim_data.data.rok": {
+			          "Target": {
+			            "Entity": "mart_dim_data.data.rok"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_dim_data.data.hierarchia_dat"
+			            },
+			            "Object": {
+			              "Role": "mart_dim_data.data.rok"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "hierarchia_dat_have_roks"
+			        }
+			      ]
+			    },
+			    "mart_dim_data_data_has_hierarchia_dat": {
+			      "Binding": {
+			        "ConceptualEntity": "mart dim_data"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_dim_data.data": {
+			          "Target": {
+			            "Entity": "mart_dim_data.data"
+			          }
+			        },
+			        "mart_dim_data.data.hierarchia_dat": {
+			          "Target": {
+			            "Entity": "mart_dim_data.data.hierarchia_dat"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_dim_data.data"
+			            },
+			            "Object": {
+			              "Role": "mart_dim_data.data.hierarchia_dat"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "data_have_hierarchia_dat"
+			        }
+			      ]
+			    },
+			    "mart_fact_zapisy_has_mart_dim_zamowienie": {
+			      "Binding": {
+			        "ConceptualEntity": "mart fact_zapisy"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_fact_zapisy": {
+			          "Target": {
+			            "Entity": "mart_fact_zapisy"
+			          }
+			        },
+			        "mart_dim_zamowienie": {
+			          "Target": {
+			            "Entity": "mart_dim_zamowienie"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_fact_zapisy"
+			            },
+			            "Object": {
+			              "Role": "mart_dim_zamowienie"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_fact_zapisies_have_mart_dim_zamowienies"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_dim_zamowienie"
+			            },
+			            "Object": {
+			              "Role": "mart_fact_zapisy"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_dim_zamowienies_have_mart_fact_zapisies"
+			        }
+			      ]
+			    },
+			    "mart_fact_zapisy_has_mart_dim_kur": {
+			      "Binding": {
+			        "ConceptualEntity": "mart fact_zapisy"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_fact_zapisy": {
+			          "Target": {
+			            "Entity": "mart_fact_zapisy"
+			          }
+			        },
+			        "mart_dim_kur": {
+			          "Target": {
+			            "Entity": "mart_dim_kur"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_fact_zapisy"
+			            },
+			            "Object": {
+			              "Role": "mart_dim_kur"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_fact_zapisies_have_mart_dim_kurs"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_dim_kur"
+			            },
+			            "Object": {
+			              "Role": "mart_fact_zapisy"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_dim_kurs_have_mart_fact_zapisies"
+			        }
+			      ]
+			    },
+			    "mart_fact_zapisy_has_mart_dim_klient": {
+			      "Binding": {
+			        "ConceptualEntity": "mart fact_zapisy"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_fact_zapisy": {
+			          "Target": {
+			            "Entity": "mart_fact_zapisy"
+			          }
+			        },
+			        "mart_dim_klient": {
+			          "Target": {
+			            "Entity": "mart_dim_klient"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_fact_zapisy"
+			            },
+			            "Object": {
+			              "Role": "mart_dim_klient"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_fact_zapisies_have_mart_dim_klients"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_dim_klient"
+			            },
+			            "Object": {
+			              "Role": "mart_fact_zapisy"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_dim_klients_have_mart_fact_zapisies"
+			        }
+			      ]
+			    },
+			    "mart_fact_zapisy_has_mart_dim_format": {
+			      "Binding": {
+			        "ConceptualEntity": "mart fact_zapisy"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_fact_zapisy": {
+			          "Target": {
+			            "Entity": "mart_fact_zapisy"
+			          }
+			        },
+			        "mart_dim_format": {
+			          "Target": {
+			            "Entity": "mart_dim_format"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_fact_zapisy"
+			            },
+			            "Object": {
+			              "Role": "mart_dim_format"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_fact_zapisies_have_mart_dim_formats"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_dim_format"
+			            },
+			            "Object": {
+			              "Role": "mart_fact_zapisy"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_dim_formats_have_mart_fact_zapisies"
+			        }
+			      ]
+			    },
+			    "mart_fact_zapisy_has_mart_dim_data": {
+			      "Binding": {
+			        "ConceptualEntity": "mart fact_zapisy"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_fact_zapisy": {
+			          "Target": {
+			            "Entity": "mart_fact_zapisy"
+			          }
+			        },
+			        "mart_dim_data": {
+			          "Target": {
+			            "Entity": "mart_dim_data"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_fact_zapisy"
+			            },
+			            "Object": {
+			              "Role": "mart_dim_data"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_fact_zapisies_have_mart_dim_datas"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_dim_data"
+			            },
+			            "Object": {
+			              "Role": "mart_fact_zapisy"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_dim_datas_have_mart_fact_zapisies"
+			        }
+			      ]
+			    },
+			    "mart_fact_zapisy_has_wartość_zwrotów": {
+			      "Binding": {
+			        "ConceptualEntity": "mart fact_zapisy"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_fact_zapisy": {
+			          "Target": {
+			            "Entity": "mart_fact_zapisy"
+			          }
+			        },
+			        "mart_fact_zapisy.wartość_zwrotów": {
+			          "Target": {
+			            "Entity": "mart_fact_zapisy.wartość_zwrotów"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_fact_zapisy"
+			            },
+			            "Object": {
+			              "Role": "mart_fact_zapisy.wartość_zwrotów"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_fact_zapisies_have_wartość_zwrotów"
+			        }
+			      ]
+			    },
+			    "mart_fact_zapisy_has_wartość_rabatów": {
+			      "Binding": {
+			        "ConceptualEntity": "mart fact_zapisy"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_fact_zapisy": {
+			          "Target": {
+			            "Entity": "mart_fact_zapisy"
+			          }
+			        },
+			        "mart_fact_zapisy.wartość_rabatów": {
+			          "Target": {
+			            "Entity": "mart_fact_zapisy.wartość_rabatów"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_fact_zapisy"
+			            },
+			            "Object": {
+			              "Role": "mart_fact_zapisy.wartość_rabatów"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_fact_zapisies_have_wartość_rabatów"
+			        }
+			      ]
+			    },
+			    "mart_fact_zapisy_has_liczba_opłaconych_zapisów": {
+			      "Binding": {
+			        "ConceptualEntity": "mart fact_zapisy"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_fact_zapisy": {
+			          "Target": {
+			            "Entity": "mart_fact_zapisy"
+			          }
+			        },
+			        "mart_fact_zapisy.liczba_opłaconych_zapisów": {
+			          "Target": {
+			            "Entity": "mart_fact_zapisy.liczba_opłaconych_zapisów"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_fact_zapisy"
+			            },
+			            "Object": {
+			              "Role": "mart_fact_zapisy.liczba_opłaconych_zapisów"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_fact_zapisies_have_liczba_opłaconych_zapisów"
+			        }
+			      ]
+			    },
+			    "mart_fact_zapisy_has_przychód_netto": {
+			      "Binding": {
+			        "ConceptualEntity": "mart fact_zapisy"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_fact_zapisy": {
+			          "Target": {
+			            "Entity": "mart_fact_zapisy"
+			          }
+			        },
+			        "mart_fact_zapisy.przychód_netto": {
+			          "Target": {
+			            "Entity": "mart_fact_zapisy.przychód_netto"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_fact_zapisy"
+			            },
+			            "Object": {
+			              "Role": "mart_fact_zapisy.przychód_netto"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_fact_zapisies_have_przychód_netto"
+			        }
+			      ]
+			    },
+			    "mart_fact_zapisy_has_status_rozliczenia": {
+			      "Binding": {
+			        "ConceptualEntity": "mart fact_zapisy"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_fact_zapisy": {
+			          "Target": {
+			            "Entity": "mart_fact_zapisy"
+			          }
+			        },
+			        "mart_fact_zapisy.status_rozliczenia": {
+			          "Target": {
+			            "Entity": "mart_fact_zapisy.status_rozliczenia"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_fact_zapisy"
+			            },
+			            "Object": {
+			              "Role": "mart_fact_zapisy.status_rozliczenia"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_fact_zapisies_have_status_rozliczenias"
+			        }
+			      ]
+			    },
+			    "mart_fact_zapisy_has_czy_ukonczono": {
+			      "Binding": {
+			        "ConceptualEntity": "mart fact_zapisy"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_fact_zapisy": {
+			          "Target": {
+			            "Entity": "mart_fact_zapisy"
+			          }
+			        },
+			        "mart_fact_zapisy.czy_ukonczono": {
+			          "Target": {
+			            "Entity": "mart_fact_zapisy.czy_ukonczono"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_fact_zapisy"
+			            },
+			            "Object": {
+			              "Role": "mart_fact_zapisy.czy_ukonczono"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_fact_zapisies_have_czy_ukonczonos"
+			        }
+			      ]
+			    },
+			    "mart_fact_zapisy_has_czy_anulowany": {
+			      "Binding": {
+			        "ConceptualEntity": "mart fact_zapisy"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_fact_zapisy": {
+			          "Target": {
+			            "Entity": "mart_fact_zapisy"
+			          }
+			        },
+			        "mart_fact_zapisy.czy_anulowany": {
+			          "Target": {
+			            "Entity": "mart_fact_zapisy.czy_anulowany"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_fact_zapisy"
+			            },
+			            "Object": {
+			              "Role": "mart_fact_zapisy.czy_anulowany"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_fact_zapisies_have_czy_anulowanies"
+			        }
+			      ]
+			    },
+			    "mart_fact_zapisy_has_czy_oplacony": {
+			      "Binding": {
+			        "ConceptualEntity": "mart fact_zapisy"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_fact_zapisy": {
+			          "Target": {
+			            "Entity": "mart_fact_zapisy"
+			          }
+			        },
+			        "mart_fact_zapisy.czy_oplacony": {
+			          "Target": {
+			            "Entity": "mart_fact_zapisy.czy_oplacony"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_fact_zapisy"
+			            },
+			            "Object": {
+			              "Role": "mart_fact_zapisy.czy_oplacony"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_fact_zapisies_have_czy_oplaconies"
+			        }
+			      ]
+			    },
+			    "mart_fact_zapisy_has_przychod_netto": {
+			      "Binding": {
+			        "ConceptualEntity": "mart fact_zapisy"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_fact_zapisy": {
+			          "Target": {
+			            "Entity": "mart_fact_zapisy"
+			          }
+			        },
+			        "mart_fact_zapisy.przychod_netto": {
+			          "Target": {
+			            "Entity": "mart_fact_zapisy.przychod_netto"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_fact_zapisy"
+			            },
+			            "Object": {
+			              "Role": "mart_fact_zapisy.przychod_netto"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_fact_zapisies_have_przychod_nettos"
+			        }
+			      ]
+			    },
+			    "mart_fact_zapisy_has_kwota_zwrotu": {
+			      "Binding": {
+			        "ConceptualEntity": "mart fact_zapisy"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_fact_zapisy": {
+			          "Target": {
+			            "Entity": "mart_fact_zapisy"
+			          }
+			        },
+			        "mart_fact_zapisy.kwota_zwrotu": {
+			          "Target": {
+			            "Entity": "mart_fact_zapisy.kwota_zwrotu"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_fact_zapisy"
+			            },
+			            "Object": {
+			              "Role": "mart_fact_zapisy.kwota_zwrotu"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_fact_zapisies_have_kwota_zwrotus"
+			        }
+			      ]
+			    },
+			    "mart_fact_zapisy_has_kwota_netto": {
+			      "Binding": {
+			        "ConceptualEntity": "mart fact_zapisy"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_fact_zapisy": {
+			          "Target": {
+			            "Entity": "mart_fact_zapisy"
+			          }
+			        },
+			        "mart_fact_zapisy.kwota_netto": {
+			          "Target": {
+			            "Entity": "mart_fact_zapisy.kwota_netto"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_fact_zapisy"
+			            },
+			            "Object": {
+			              "Role": "mart_fact_zapisy.kwota_netto"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_fact_zapisies_have_kwota_nettos"
+			        }
+			      ]
+			    },
+			    "mart_fact_zapisy_has_kwota_rabatu": {
+			      "Binding": {
+			        "ConceptualEntity": "mart fact_zapisy"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_fact_zapisy": {
+			          "Target": {
+			            "Entity": "mart_fact_zapisy"
+			          }
+			        },
+			        "mart_fact_zapisy.kwota_rabatu": {
+			          "Target": {
+			            "Entity": "mart_fact_zapisy.kwota_rabatu"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_fact_zapisy"
+			            },
+			            "Object": {
+			              "Role": "mart_fact_zapisy.kwota_rabatu"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_fact_zapisies_have_kwota_rabatus"
+			        }
+			      ]
+			    },
+			    "mart_fact_zapisy_has_kwota_brutto": {
+			      "Binding": {
+			        "ConceptualEntity": "mart fact_zapisy"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_fact_zapisy": {
+			          "Target": {
+			            "Entity": "mart_fact_zapisy"
+			          }
+			        },
+			        "mart_fact_zapisy.kwota_brutto": {
+			          "Target": {
+			            "Entity": "mart_fact_zapisy.kwota_brutto"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_fact_zapisy"
+			            },
+			            "Object": {
+			              "Role": "mart_fact_zapisy.kwota_brutto"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_fact_zapisies_have_kwota_bruttos"
+			        }
+			      ]
+			    },
+			    "mart_fact_zapisy_has_liczba_zapisow": {
+			      "Binding": {
+			        "ConceptualEntity": "mart fact_zapisy"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_fact_zapisy": {
+			          "Target": {
+			            "Entity": "mart_fact_zapisy"
+			          }
+			        },
+			        "mart_fact_zapisy.liczba_zapisow": {
+			          "Target": {
+			            "Entity": "mart_fact_zapisy.liczba_zapisow"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_fact_zapisy"
+			            },
+			            "Object": {
+			              "Role": "mart_fact_zapisy.liczba_zapisow"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_fact_zapisies_have_liczba_zapisows"
+			        }
+			      ]
+			    },
+			    "mart_fact_zapisy_has_id_rabatu": {
+			      "Binding": {
+			        "ConceptualEntity": "mart fact_zapisy"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_fact_zapisy": {
+			          "Target": {
+			            "Entity": "mart_fact_zapisy"
+			          }
+			        },
+			        "mart_fact_zapisy.id_rabatu": {
+			          "Target": {
+			            "Entity": "mart_fact_zapisy.id_rabatu"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_fact_zapisy"
+			            },
+			            "Object": {
+			              "Role": "mart_fact_zapisy.id_rabatu"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_fact_zapisies_have_id_rabatus"
+			        }
+			      ]
+			    },
+			    "mart_fact_zapisy_has_id_uczestnika": {
+			      "Binding": {
+			        "ConceptualEntity": "mart fact_zapisy"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_fact_zapisy": {
+			          "Target": {
+			            "Entity": "mart_fact_zapisy"
+			          }
+			        },
+			        "mart_fact_zapisy.id_uczestnika": {
+			          "Target": {
+			            "Entity": "mart_fact_zapisy.id_uczestnika"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_fact_zapisy"
+			            },
+			            "Object": {
+			              "Role": "mart_fact_zapisy.id_uczestnika"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_fact_zapisies_have_id_uczestnikas"
+			        }
+			      ]
+			    },
+			    "mart_fact_zapisy_has_id_lokalizacji": {
+			      "Binding": {
+			        "ConceptualEntity": "mart fact_zapisy"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_fact_zapisy": {
+			          "Target": {
+			            "Entity": "mart_fact_zapisy"
+			          }
+			        },
+			        "mart_fact_zapisy.id_lokalizacji": {
+			          "Target": {
+			            "Entity": "mart_fact_zapisy.id_lokalizacji"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_fact_zapisy"
+			            },
+			            "Object": {
+			              "Role": "mart_fact_zapisy.id_lokalizacji"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_fact_zapisies_have_id_lokalizacjis"
+			        }
+			      ]
+			    },
+			    "mart_fact_zapisy_has_id_edycji": {
+			      "Binding": {
+			        "ConceptualEntity": "mart fact_zapisy"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_fact_zapisy": {
+			          "Target": {
+			            "Entity": "mart_fact_zapisy"
+			          }
+			        },
+			        "mart_fact_zapisy.id_edycji": {
+			          "Target": {
+			            "Entity": "mart_fact_zapisy.id_edycji"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_fact_zapisy"
+			            },
+			            "Object": {
+			              "Role": "mart_fact_zapisy.id_edycji"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_fact_zapisies_have_id_edycjis"
+			        }
+			      ]
+			    },
+			    "mart_fact_zapisy_has_id_daty_platnosci": {
+			      "Binding": {
+			        "ConceptualEntity": "mart fact_zapisy"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_fact_zapisy": {
+			          "Target": {
+			            "Entity": "mart_fact_zapisy"
+			          }
+			        },
+			        "mart_fact_zapisy.id_daty_platnosci": {
+			          "Target": {
+			            "Entity": "mart_fact_zapisy.id_daty_platnosci"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_fact_zapisy"
+			            },
+			            "Object": {
+			              "Role": "mart_fact_zapisy.id_daty_platnosci"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_fact_zapisies_have_id_daty_platnoscis"
+			        }
+			      ]
+			    },
+			    "mart_fact_zapisy_has_kod_zapisu": {
+			      "Binding": {
+			        "ConceptualEntity": "mart fact_zapisy"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_fact_zapisy": {
+			          "Target": {
+			            "Entity": "mart_fact_zapisy"
+			          }
+			        },
+			        "mart_fact_zapisy.kod_zapisu": {
+			          "Target": {
+			            "Entity": "mart_fact_zapisy.kod_zapisu"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_fact_zapisy"
+			            },
+			            "Object": {
+			              "Role": "mart_fact_zapisy.kod_zapisu"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_fact_zapisies_have_kod_zapisus"
+			        }
+			      ]
+			    },
+			    "mart_fact_zapisy_has_id_zapisu": {
+			      "Binding": {
+			        "ConceptualEntity": "mart fact_zapisy"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_fact_zapisy": {
+			          "Target": {
+			            "Entity": "mart_fact_zapisy"
+			          }
+			        },
+			        "mart_fact_zapisy.id_zapisu": {
+			          "Target": {
+			            "Entity": "mart_fact_zapisy.id_zapisu"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_fact_zapisy"
+			            },
+			            "Object": {
+			              "Role": "mart_fact_zapisy.id_zapisu"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_fact_zapisies_have_id_zapisus"
+			        }
+			      ]
+			    },
+			    "mart_dim_zamowienie_has_status_zamowienia": {
+			      "Binding": {
+			        "ConceptualEntity": "mart dim_zamowienie"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_dim_zamowienie": {
+			          "Target": {
+			            "Entity": "mart_dim_zamowienie"
+			          }
+			        },
+			        "mart_dim_zamowienie.status_zamowienia": {
+			          "Target": {
+			            "Entity": "mart_dim_zamowienie.status_zamowienia"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_dim_zamowienie"
+			            },
+			            "Object": {
+			              "Role": "mart_dim_zamowienie.status_zamowienia"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_dim_zamowienies_have_status_zamowienias"
+			        }
+			      ]
+			    },
+			    "mart_dim_zamowienie_has_rodzaj_zamowienia": {
+			      "Binding": {
+			        "ConceptualEntity": "mart dim_zamowienie"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_dim_zamowienie": {
+			          "Target": {
+			            "Entity": "mart_dim_zamowienie"
+			          }
+			        },
+			        "mart_dim_zamowienie.rodzaj_zamowienia": {
+			          "Target": {
+			            "Entity": "mart_dim_zamowienie.rodzaj_zamowienia"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_dim_zamowienie"
+			            },
+			            "Object": {
+			              "Role": "mart_dim_zamowienie.rodzaj_zamowienia"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_dim_zamowienies_have_rodzaj_zamowienias"
+			        }
+			      ]
+			    },
+			    "mart_dim_zamowienie_has_liczba_miejsc": {
+			      "Binding": {
+			        "ConceptualEntity": "mart dim_zamowienie"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_dim_zamowienie": {
+			          "Target": {
+			            "Entity": "mart_dim_zamowienie"
+			          }
+			        },
+			        "mart_dim_zamowienie.liczba_miejsc": {
+			          "Target": {
+			            "Entity": "mart_dim_zamowienie.liczba_miejsc"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_dim_zamowienie"
+			            },
+			            "Object": {
+			              "Role": "mart_dim_zamowienie.liczba_miejsc"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_dim_zamowienies_have_liczba_miejscs"
+			        }
+			      ]
+			    },
+			    "mart_dim_zamowienie_has_kanal_sprzedazy": {
+			      "Binding": {
+			        "ConceptualEntity": "mart dim_zamowienie"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_dim_zamowienie": {
+			          "Target": {
+			            "Entity": "mart_dim_zamowienie"
+			          }
+			        },
+			        "mart_dim_zamowienie.kanal_sprzedazy": {
+			          "Target": {
+			            "Entity": "mart_dim_zamowienie.kanal_sprzedazy"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_dim_zamowienie"
+			            },
+			            "Object": {
+			              "Role": "mart_dim_zamowienie.kanal_sprzedazy"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_dim_zamowienies_have_kanal_sprzedazys"
+			        }
+			      ]
+			    },
+			    "mart_dim_zamowienie_has_typ_zamowienia": {
+			      "Binding": {
+			        "ConceptualEntity": "mart dim_zamowienie"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_dim_zamowienie": {
+			          "Target": {
+			            "Entity": "mart_dim_zamowienie"
+			          }
+			        },
+			        "mart_dim_zamowienie.typ_zamowienia": {
+			          "Target": {
+			            "Entity": "mart_dim_zamowienie.typ_zamowienia"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_dim_zamowienie"
+			            },
+			            "Object": {
+			              "Role": "mart_dim_zamowienie.typ_zamowienia"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_dim_zamowienies_have_typ_zamowienias"
+			        }
+			      ]
+			    },
+			    "mart_dim_zamowienie_has_kod_zamowienia": {
+			      "Binding": {
+			        "ConceptualEntity": "mart dim_zamowienie"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_dim_zamowienie": {
+			          "Target": {
+			            "Entity": "mart_dim_zamowienie"
+			          }
+			        },
+			        "mart_dim_zamowienie.kod_zamowienia": {
+			          "Target": {
+			            "Entity": "mart_dim_zamowienie.kod_zamowienia"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_dim_zamowienie"
+			            },
+			            "Object": {
+			              "Role": "mart_dim_zamowienie.kod_zamowienia"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_dim_zamowienies_have_kod_zamowienias"
+			        }
+			      ]
+			    },
+			    "mart_dim_zamowienie_has_id_zamowienia": {
+			      "Binding": {
+			        "ConceptualEntity": "mart dim_zamowienie"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_dim_zamowienie": {
+			          "Target": {
+			            "Entity": "mart_dim_zamowienie"
+			          }
+			        },
+			        "mart_dim_zamowienie.id_zamowienia": {
+			          "Target": {
+			            "Entity": "mart_dim_zamowienie.id_zamowienia"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_dim_zamowienie"
+			            },
+			            "Object": {
+			              "Role": "mart_dim_zamowienie.id_zamowienia"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_dim_zamowienies_have_id_zamowienias"
+			        }
+			      ]
+			    },
+			    "mart_dim_kur_has_czy_aktualny": {
+			      "Binding": {
+			        "ConceptualEntity": "mart dim_kurs"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_dim_kur": {
+			          "Target": {
+			            "Entity": "mart_dim_kur"
+			          }
+			        },
+			        "mart_dim_kur.czy_aktualny": {
+			          "Target": {
+			            "Entity": "mart_dim_kur.czy_aktualny"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_dim_kur"
+			            },
+			            "Object": {
+			              "Role": "mart_dim_kur.czy_aktualny"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_dim_kurs_have_czy_aktualnies"
+			        }
+			      ]
+			    },
+			    "mart_dim_kur_has_poziom_trudnosci": {
+			      "Binding": {
+			        "ConceptualEntity": "mart dim_kurs"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_dim_kur": {
+			          "Target": {
+			            "Entity": "mart_dim_kur"
+			          }
+			        },
+			        "mart_dim_kur.poziom_trudnosci": {
+			          "Target": {
+			            "Entity": "mart_dim_kur.poziom_trudnosci"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_dim_kur"
+			            },
+			            "Object": {
+			              "Role": "mart_dim_kur.poziom_trudnosci"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_dim_kurs_have_poziom_trudnoscis"
+			        }
+			      ]
+			    },
+			    "mart_dim_kur_has_kategoria": {
+			      "Binding": {
+			        "ConceptualEntity": "mart dim_kurs"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_dim_kur": {
+			          "Target": {
+			            "Entity": "mart_dim_kur"
+			          }
+			        },
+			        "mart_dim_kur.kategoria": {
+			          "Target": {
+			            "Entity": "mart_dim_kur.kategoria"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_dim_kur"
+			            },
+			            "Object": {
+			              "Role": "mart_dim_kur.kategoria"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_dim_kurs_have_kategorias"
+			        }
+			      ]
+			    },
+			    "mart_dim_kur_has_nazwa_kursu": {
+			      "Binding": {
+			        "ConceptualEntity": "mart dim_kurs"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_dim_kur": {
+			          "Target": {
+			            "Entity": "mart_dim_kur"
+			          }
+			        },
+			        "mart_dim_kur.nazwa_kursu": {
+			          "Target": {
+			            "Entity": "mart_dim_kur.nazwa_kursu"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_dim_kur"
+			            },
+			            "Object": {
+			              "Role": "mart_dim_kur.nazwa_kursu"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_dim_kurs_have_nazwa_kursus"
+			        }
+			      ]
+			    },
+			    "mart_dim_kur_has_kod_kursu": {
+			      "Binding": {
+			        "ConceptualEntity": "mart dim_kurs"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_dim_kur": {
+			          "Target": {
+			            "Entity": "mart_dim_kur"
+			          }
+			        },
+			        "mart_dim_kur.kod_kursu": {
+			          "Target": {
+			            "Entity": "mart_dim_kur.kod_kursu"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_dim_kur"
+			            },
+			            "Object": {
+			              "Role": "mart_dim_kur.kod_kursu"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_dim_kurs_have_kod_kursus"
+			        }
+			      ]
+			    },
+			    "mart_dim_kur_has_id_kursu": {
+			      "Binding": {
+			        "ConceptualEntity": "mart dim_kurs"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_dim_kur": {
+			          "Target": {
+			            "Entity": "mart_dim_kur"
+			          }
+			        },
+			        "mart_dim_kur.id_kursu": {
+			          "Target": {
+			            "Entity": "mart_dim_kur.id_kursu"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_dim_kur"
+			            },
+			            "Object": {
+			              "Role": "mart_dim_kur.id_kursu"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_dim_kurs_have_id_kursus"
+			        }
+			      ]
+			    },
+			    "mart_dim_klient_has_czy_aktualny": {
+			      "Binding": {
+			        "ConceptualEntity": "mart dim_klient"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_dim_klient": {
+			          "Target": {
+			            "Entity": "mart_dim_klient"
+			          }
+			        },
+			        "mart_dim_klient.czy_aktualny": {
+			          "Target": {
+			            "Entity": "mart_dim_klient.czy_aktualny"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_dim_klient"
+			            },
+			            "Object": {
+			              "Role": "mart_dim_klient.czy_aktualny"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_dim_klients_have_czy_aktualnies"
+			        }
+			      ]
+			    },
+			    "mart_dim_klient_has_miasto": {
+			      "Binding": {
+			        "ConceptualEntity": "mart dim_klient"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_dim_klient": {
+			          "Target": {
+			            "Entity": "mart_dim_klient"
+			          }
+			        },
+			        "mart_dim_klient.miasto": {
+			          "Target": {
+			            "Entity": "mart_dim_klient.miasto"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_dim_klient"
+			            },
+			            "Object": {
+			              "Role": "mart_dim_klient.miasto"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_dim_klients_have_miastos"
+			        }
+			      ]
+			    },
+			    "mart_dim_klient_has_nazwa_klienta": {
+			      "Binding": {
+			        "ConceptualEntity": "mart dim_klient"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_dim_klient": {
+			          "Target": {
+			            "Entity": "mart_dim_klient"
+			          }
+			        },
+			        "mart_dim_klient.nazwa_klienta": {
+			          "Target": {
+			            "Entity": "mart_dim_klient.nazwa_klienta"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_dim_klient"
+			            },
+			            "Object": {
+			              "Role": "mart_dim_klient.nazwa_klienta"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_dim_klients_have_nazwa_klientas"
+			        }
+			      ]
+			    },
+			    "mart_dim_klient_has_segment_klienta": {
+			      "Binding": {
+			        "ConceptualEntity": "mart dim_klient"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_dim_klient": {
+			          "Target": {
+			            "Entity": "mart_dim_klient"
+			          }
+			        },
+			        "mart_dim_klient.segment_klienta": {
+			          "Target": {
+			            "Entity": "mart_dim_klient.segment_klienta"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_dim_klient"
+			            },
+			            "Object": {
+			              "Role": "mart_dim_klient.segment_klienta"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_dim_klients_have_segment_klientas"
+			        }
+			      ]
+			    },
+			    "mart_dim_klient_has_typ_klienta": {
+			      "Binding": {
+			        "ConceptualEntity": "mart dim_klient"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_dim_klient": {
+			          "Target": {
+			            "Entity": "mart_dim_klient"
+			          }
+			        },
+			        "mart_dim_klient.typ_klienta": {
+			          "Target": {
+			            "Entity": "mart_dim_klient.typ_klienta"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_dim_klient"
+			            },
+			            "Object": {
+			              "Role": "mart_dim_klient.typ_klienta"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_dim_klients_have_typ_klientas"
+			        }
+			      ]
+			    },
+			    "mart_dim_klient_has_kod_klienta": {
+			      "Binding": {
+			        "ConceptualEntity": "mart dim_klient"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_dim_klient": {
+			          "Target": {
+			            "Entity": "mart_dim_klient"
+			          }
+			        },
+			        "mart_dim_klient.kod_klienta": {
+			          "Target": {
+			            "Entity": "mart_dim_klient.kod_klienta"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_dim_klient"
+			            },
+			            "Object": {
+			              "Role": "mart_dim_klient.kod_klienta"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_dim_klients_have_kod_klientas"
+			        }
+			      ]
+			    },
+			    "mart_dim_klient_has_id_klienta": {
+			      "Binding": {
+			        "ConceptualEntity": "mart dim_klient"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_dim_klient": {
+			          "Target": {
+			            "Entity": "mart_dim_klient"
+			          }
+			        },
+			        "mart_dim_klient.id_klienta": {
+			          "Target": {
+			            "Entity": "mart_dim_klient.id_klienta"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_dim_klient"
+			            },
+			            "Object": {
+			              "Role": "mart_dim_klient.id_klienta"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_dim_klients_have_id_klientas"
+			        }
+			      ]
+			    },
+			    "mart_dim_format_has_nazwa_formatu": {
+			      "Binding": {
+			        "ConceptualEntity": "mart dim_format"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_dim_format": {
+			          "Target": {
+			            "Entity": "mart_dim_format"
+			          }
+			        },
+			        "mart_dim_format.nazwa_formatu": {
+			          "Target": {
+			            "Entity": "mart_dim_format.nazwa_formatu"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_dim_format"
+			            },
+			            "Object": {
+			              "Role": "mart_dim_format.nazwa_formatu"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_dim_formats_have_nazwa_formatus"
+			        }
+			      ]
+			    },
+			    "mart_dim_format_has_kod_formatu": {
+			      "Binding": {
+			        "ConceptualEntity": "mart dim_format"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_dim_format": {
+			          "Target": {
+			            "Entity": "mart_dim_format"
+			          }
+			        },
+			        "mart_dim_format.kod_formatu": {
+			          "Target": {
+			            "Entity": "mart_dim_format.kod_formatu"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_dim_format"
+			            },
+			            "Object": {
+			              "Role": "mart_dim_format.kod_formatu"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_dim_formats_have_kod_formatus"
+			        }
+			      ]
+			    },
+			    "mart_dim_format_has_id_formatu": {
+			      "Binding": {
+			        "ConceptualEntity": "mart dim_format"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_dim_format": {
+			          "Target": {
+			            "Entity": "mart_dim_format"
+			          }
+			        },
+			        "mart_dim_format.id_formatu": {
+			          "Target": {
+			            "Entity": "mart_dim_format.id_formatu"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_dim_format"
+			            },
+			            "Object": {
+			              "Role": "mart_dim_format.id_formatu"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_dim_formats_have_id_formatus"
+			        }
+			      ]
+			    },
+			    "mart_dim_data_has_czy_weekend": {
+			      "Binding": {
+			        "ConceptualEntity": "mart dim_data"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_dim_data": {
+			          "Target": {
+			            "Entity": "mart_dim_data"
+			          }
+			        },
+			        "mart_dim_data.czy_weekend": {
+			          "Target": {
+			            "Entity": "mart_dim_data.czy_weekend"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_dim_data"
+			            },
+			            "Object": {
+			              "Role": "mart_dim_data.czy_weekend"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_dim_datas_have_czy_weekends"
+			        }
+			      ]
+			    },
+			    "mart_dim_data_has_dzien_tygodnia": {
+			      "Binding": {
+			        "ConceptualEntity": "mart dim_data"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_dim_data": {
+			          "Target": {
+			            "Entity": "mart_dim_data"
+			          }
+			        },
+			        "mart_dim_data.dzien_tygodnia": {
+			          "Target": {
+			            "Entity": "mart_dim_data.dzien_tygodnia"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_dim_data"
+			            },
+			            "Object": {
+			              "Role": "mart_dim_data.dzien_tygodnia"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_dim_datas_have_dzien_tygodnias"
+			        }
+			      ]
+			    },
+			    "mart_dim_data_has_dzien": {
+			      "Binding": {
+			        "ConceptualEntity": "mart dim_data"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_dim_data": {
+			          "Target": {
+			            "Entity": "mart_dim_data"
+			          }
+			        },
+			        "mart_dim_data.dzien": {
+			          "Target": {
+			            "Entity": "mart_dim_data.dzien"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_dim_data"
+			            },
+			            "Object": {
+			              "Role": "mart_dim_data.dzien"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_dim_datas_have_dziens"
+			        }
+			      ]
+			    },
+			    "mart_dim_data_has_rok_miesiac": {
+			      "Binding": {
+			        "ConceptualEntity": "mart dim_data"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_dim_data": {
+			          "Target": {
+			            "Entity": "mart_dim_data"
+			          }
+			        },
+			        "mart_dim_data.rok_miesiac": {
+			          "Target": {
+			            "Entity": "mart_dim_data.rok_miesiac"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_dim_data"
+			            },
+			            "Object": {
+			              "Role": "mart_dim_data.rok_miesiac"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_dim_datas_have_rok_miesiacs"
+			        }
+			      ]
+			    },
+			    "mart_dim_data_has_nazwa_miesiaca": {
+			      "Binding": {
+			        "ConceptualEntity": "mart dim_data"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_dim_data": {
+			          "Target": {
+			            "Entity": "mart_dim_data"
+			          }
+			        },
+			        "mart_dim_data.nazwa_miesiaca": {
+			          "Target": {
+			            "Entity": "mart_dim_data.nazwa_miesiaca"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_dim_data"
+			            },
+			            "Object": {
+			              "Role": "mart_dim_data.nazwa_miesiaca"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_dim_datas_have_nazwa_miesiacas"
+			        }
+			      ]
+			    },
+			    "mart_dim_data_has_miesiac": {
+			      "Binding": {
+			        "ConceptualEntity": "mart dim_data"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_dim_data": {
+			          "Target": {
+			            "Entity": "mart_dim_data"
+			          }
+			        },
+			        "mart_dim_data.miesiac": {
+			          "Target": {
+			            "Entity": "mart_dim_data.miesiac"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_dim_data"
+			            },
+			            "Object": {
+			              "Role": "mart_dim_data.miesiac"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_dim_datas_have_miesiacs"
+			        }
+			      ]
+			    },
+			    "mart_dim_data_has_rok_kwartal": {
+			      "Binding": {
+			        "ConceptualEntity": "mart dim_data"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_dim_data": {
+			          "Target": {
+			            "Entity": "mart_dim_data"
+			          }
+			        },
+			        "mart_dim_data.rok_kwartal": {
+			          "Target": {
+			            "Entity": "mart_dim_data.rok_kwartal"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_dim_data"
+			            },
+			            "Object": {
+			              "Role": "mart_dim_data.rok_kwartal"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_dim_datas_have_rok_kwartals"
+			        }
+			      ]
+			    },
+			    "mart_dim_data_has_kwartal": {
+			      "Binding": {
+			        "ConceptualEntity": "mart dim_data"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_dim_data": {
+			          "Target": {
+			            "Entity": "mart_dim_data"
+			          }
+			        },
+			        "mart_dim_data.kwartal": {
+			          "Target": {
+			            "Entity": "mart_dim_data.kwartal"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_dim_data"
+			            },
+			            "Object": {
+			              "Role": "mart_dim_data.kwartal"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_dim_datas_have_kwartals"
+			        }
+			      ]
+			    },
+			    "mart_dim_data_has_rok": {
+			      "Binding": {
+			        "ConceptualEntity": "mart dim_data"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_dim_data": {
+			          "Target": {
+			            "Entity": "mart_dim_data"
+			          }
+			        },
+			        "mart_dim_data.rok": {
+			          "Target": {
+			            "Entity": "mart_dim_data.rok"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_dim_data"
+			            },
+			            "Object": {
+			              "Role": "mart_dim_data.rok"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_dim_datas_have_roks"
+			        }
+			      ]
+			    },
+			    "mart_dim_data_has_data": {
+			      "Binding": {
+			        "ConceptualEntity": "mart dim_data"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_dim_data": {
+			          "Target": {
+			            "Entity": "mart_dim_data"
+			          }
+			        },
+			        "mart_dim_data.data": {
+			          "Target": {
+			            "Entity": "mart_dim_data.data"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_dim_data"
+			            },
+			            "Object": {
+			              "Role": "mart_dim_data.data"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_dim_datas_have_data"
+			        }
+			      ]
+			    },
+			    "mart_dim_data_has_id_daty": {
+			      "Binding": {
+			        "ConceptualEntity": "mart dim_data"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_dim_data": {
+			          "Target": {
+			            "Entity": "mart_dim_data"
+			          }
+			        },
+			        "mart_dim_data.id_daty": {
+			          "Target": {
+			            "Entity": "mart_dim_data.id_daty"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_dim_data"
+			            },
+			            "Object": {
+			              "Role": "mart_dim_data.id_daty"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_dim_datas_have_id_daties"
+			        }
+			      ]
+			    }
+			  },
+			  "Agents": {
+			    "Internal": {
+			      "Version": "1.1.0"
+			    }
+			  }
+			}
+		contentType: json
+
