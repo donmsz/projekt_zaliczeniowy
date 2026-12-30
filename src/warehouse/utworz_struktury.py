@@ -21,10 +21,12 @@ SKRYPTY = [
     "meta/01_dziennik_ladowan.sql",
     "meta/02_etapy_ladowania.sql",
     "staging/01_system_zapisow.sql",
+    "staging/02_finanse.sql",
     "core/01_wymiary.sql",
     "core/02_fakty.sql",
     "core/03_dane_referencyjne.sql",
     "core/04_rozszerzenie_sprzedazy.sql",
+    "core/05_rozszerzenie_finanse.sql",
     "meta/03_weryfikacja_przeplywu.sql",
     "mart/01_struktury.sql",
 ]

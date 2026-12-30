@@ -50,7 +50,7 @@ Nazwy zgodne z modelem S01-04 ([ERD.md](ERD.md)); w PostgreSQL zapisywane małym
 | Tabela `core` | Ziarno / rola | Źródła | Główne kolumny ze źródeł |
 |---|---|---|---|
 | `Fact_Zapisy` | 1 zapis uczestnika na edycję | S1, S2, S3 | kwoty brutto/rabat/netto/zwrot i status ← `sz_zapisy`; klient B2B ← `crm_klienci_b2b`; `czy_ukonczono` ← `sz_zapisy` + `lms_zdarzenia` |
-| `Fact_Szkolenia` | 1 edycja kursu | S1, S4, S6 | edycja, kurs, format ← `sz_edycje`; obecności, czas, trener ← `hr_*`; `koszt_szkolenia` ← `fin_koszty_edycji` |
+| `Fact_Szkolenia` | 1 edycja kursu | S1, S4, S6 | edycja, kurs, format ← `sz_edycje`; obecności, czas, trener ← `hr_*`; `koszt_szkolenia` i 5 kategorii kosztów ← `fin_koszty_edycji` ([kontrakt](../kontrakt-finanse.md)) |
 | `Fact_Aktywnosc_LMS` *(planowana)* | uczestnik × edycja × dzień | S3 | logowania, czas nauki, postęp, quizy ← `lms_zdarzenia` |
 | `Fact_Ankiety` *(planowana)* | 1 ankieta uczestnika | S5 | oceny, NPS ← `ank_odpowiedzi` |
 | `Fact_Plan_Sprzedazy` *(planowana)* | kurs × miesiąc | S6 | plan przychodu i liczby zapisów ← `fin_plan_sprzedazy` |

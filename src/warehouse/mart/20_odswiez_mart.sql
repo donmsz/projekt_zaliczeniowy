@@ -67,13 +67,20 @@ SELECT f.id_zapisu, f.kod_zapisu, f.id_daty, f.id_daty_platnosci, f.id_edycji, f
             ELSE 'Oczekuje na płatność' END
 FROM core.fact_zapisy f;
 
-INSERT INTO mart.fact_szkolenia
+INSERT INTO mart.fact_szkolenia (
+    id_edycji, id_daty, id_kursu, id_formatu, id_lokalizacji, id_prowadzacego, liczba_szkolen, limit_miejsc,
+    liczba_zapisow, liczba_uczestnikow, liczba_anulowanych, liczba_ukonczen, liczba_obecnych, czas_trwania_godz,
+    przychod_netto, koszt_szkolenia, czy_odwolana, czy_zrealizowana,
+    koszt_trenerow, koszt_sal, koszt_cateringu, koszt_materialow, koszt_licencji, status_kosztow)
 SELECT s.id_edycji, s.id_daty, s.id_kursu, s.id_formatu, s.id_lokalizacji, s.id_prowadzacego, s.liczba_szkolen,
        e.limit_miejsc,
        coalesce(z.liczba_zapisow, 0), coalesce(z.liczba_uczestnikow, 0), coalesce(z.liczba_anulowanych, 0),
        coalesce(z.liczba_ukonczen, 0), s.liczba_obecnych, s.czas_trwania_godz,
        coalesce(z.przychod_netto, 0), s.koszt_szkolenia,
-       e.status_edycji = 'odwolana', e.status_edycji = 'zrealizowana'
+       e.status_edycji = 'odwolana', e.status_edycji = 'zrealizowana',
+       s.koszt_trenerow, s.koszt_sal, s.koszt_cateringu, s.koszt_materialow, s.koszt_licencji,
+       CASE s.status_kosztow WHEN 'rozliczony' THEN 'Rozliczony' WHEN 'w_trakcie' THEN 'W trakcie'
+                             WHEN 'planowany' THEN 'Planowany' WHEN 'odwolany' THEN 'Odwołany' END
 FROM core.fact_szkolenia s
 JOIN core.dim_edycja e USING (id_edycji)
 LEFT JOIN (

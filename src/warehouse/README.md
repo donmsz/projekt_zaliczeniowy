@@ -11,11 +11,14 @@
 | `meta/01_dziennik_ladowan.sql` | dziennik ładowań ETL i wyniki weryfikacji importu |
 | `meta/02_etapy_ladowania.sql` | etapy każdego ładowania (staging → weryfikacja → core) – S01-09 |
 | `staging/01_system_zapisow.sql` | 8 tabel surowych źródła nr 1 (`staging.sz_*`), kontrakt v2; odtwarzane przy każdym uruchomieniu |
+| `staging/02_finanse.sql` | tabela surowa źródła S6 (`staging.fin_koszty_edycji`) – S01-11 |
 | `core/01_wymiary.sql` | 8 wymiarów z modelu S01-04 (`core.dim_*`), pola SCD2 |
 | `core/02_fakty.sql` | `core.fact_zapisy`, `core.fact_szkolenia` z kluczami obcymi i indeksami |
 | `core/03_dane_referencyjne.sql` | kalendarz 2023–2027, 3 formaty szkoleń, lokalizacja techniczna `ONLINE` |
 | `core/04_rozszerzenie_sprzedazy.sql` | `dim_zamowienie`, `dim_rabat`, nowe kolumny `fact_zapisy` i `dim_klient` – S01-09 |
+| `core/05_rozszerzenie_finanse.sql` | koszty edycji w 5 kategoriach w `fact_szkolenia` – S01-11 |
 | `core/10_zasil_z_systemu_zapisow.sql` | transformacja staging → core (UPSERT) – uruchamiana przez ETL, nie przez `utworz_struktury.py` |
+| `core/11_zasil_z_finansow.sql` | transformacja kosztów staging → core – uruchamiana przez ETL finansów – S01-11 |
 | `meta/03_weryfikacja_przeplywu.sql` | wyniki weryfikacji przepływu staging → core → mart – S01-14 |
 | `mart/01_struktury.sql` | 9 tabel wymiarów i 2 tabele faktów dla Power BI (schemat gwiazdy) – S01-14 |
 | `mart/20_odswiez_mart.sql` | pełne odświeżenie mart z core w jednej transakcji – uruchamiane przez przepływ |
@@ -33,6 +36,8 @@ Procesy (katalog `src/etl/sales/`):
 | `zaladuj_system_zapisow.py` | S01-08 – tylko pliki → staging + weryfikacja |
 | `weryfikuj_import.py` | reguły W01–W10 (wywoływane automatycznie, można też ręcznie) |
 | `kontrakt.py` | nazwy plików i kolumn (kontrakt v2) |
+| `../finance/etl_finanse.py` | **S01-11** – koszty edycji (CSV/Excel) → staging → weryfikacja K01–K13 → core → mart |
+
 Skrypty wymagają tylko **Pythona 3.11+** (biblioteka standardowa) i klienta **psql** – bez instalowania pakietów.
 
 ## Uruchomienie krok po kroku (ok. 10 minut)
@@ -70,7 +75,7 @@ psql -U postgres -f src/warehouse/00_utworz_baze.sql
 python src/warehouse/utworz_struktury.py
 ```
 
-Oczekiwany wynik: `[OK]` dla 10 skryptów oraz `core 12`, `mart 11`, `meta 7`, `staging 8` obiektów. Skrypty są idempotentne.
+Oczekiwany wynik: `[OK]` dla każdego skryptu i liczba obiektów w schematach `core`, `mart`, `meta`, `staging`. Skrypty są idempotentne.
 
 > **Masz bazę z S01-08?** Uruchom ten krok ponownie po pobraniu zmian. Tabele `staging` zostaną odtworzone w wersji 2 kontraktu, a `core` dostanie nowe tabele i kolumny (`ADD COLUMN IF NOT EXISTS`) – bez utraty danych.
 
@@ -103,6 +108,15 @@ bo wymóg dotyczy pełnego zbioru z generatora, a nie każdej paczki danych.
 
 Loader sprawdza nagłówki plików, ładuje każdy plik w osobnej transakcji (`TRUNCATE` + `\copy`), zapisuje liczby wierszy i SHA-256 plików w `meta.ladowanie_plik`, a na końcu uruchamia weryfikację. Kod wyjścia `0` = ładowanie i weryfikacja poprawne. Opcja `--raport PLIK.md` zapisuje raport weryfikacji.
 
+#### Koszty edycji (S01-11)
+
+```bash
+python src/etl/finance/etl_finanse.py --wejscie data/sample/finanse     # katalog albo plik .csv / .xlsx
+```
+
+Uruchamiać **po** załadowaniu sprzedaży, bo koszty są przypisywane do istniejących edycji. Kolejne ładowania
+sprzedaży nie kasują kosztów. Opis pliku, kategorii i reguł: [kontrakt-finanse.md](../../docs/architecture/kontrakt-finanse.md).
+
 ### 5. Kontrola wyniku
 
 ```sql
@@ -119,7 +133,7 @@ Weryfikację można też powtórzyć samodzielnie: `python src/etl/sales/weryfik
 ### 6. Testy automatyczne
 
 ```bash
-python -m unittest discover -s tests/etl -t . -v       # 15 testów: ETL sprzedaży (T1–T8) i przepływ warstw (F1–F7)
+python -m unittest discover -s tests/etl -t . -v       # ETL sprzedaży (T), przepływ warstw (F), koszty (K), SCD2
 ```
 
 Testy ładują próbkę do bazy z `.env` – nie uruchamiać na bazie z danymi, których nie chcemy nadpisać.
