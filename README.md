@@ -15,16 +15,27 @@ Projekt zaliczeniowy: rozwiązanie analityczne dla firmy szkoleniowej **EduPro**
 ## Linki
 
 - **Tablica Trello:** [https://trello.com/b/BKMZIot8/edupro-analytics](https://trello.com/b/BKMZIot8/edupro-analytics)
-- **Opublikowane raporty (Power BI):** _do uzupełnienia w Sprincie 2_
-- **Arkusz metryk SCRUM:** _do uzupełnienia (link do arkusza Burndown / Burnup / Velocity)_
+- **Raport Power BI:** jeszcze nieopublikowany; projekt w formacie tekstowym jest w katalogu [`bi/`](bi/)
+- **Metryki SCRUM (burndown, velocity):** [`docs/scrum/metrics/`](docs/scrum/metrics/README.md)
+- **Notatki ze sprintów:** [Sprint 0](docs/scrum/sprints/sprint-0.md), [Sprint 1](docs/scrum/sprints/sprint-1.md), [Sprint 2](docs/scrum/sprints/sprint-2.md)
 
-## Stos technologiczny (Sprint 1)
+## Stan projektu (30.12.2026)
+
+| Obszar | Gotowe w `main` | W trakcie lub zaplanowane |
+|---|---|---|
+| Architektura | diagramy C4, ERD, Data Lineage, 4 ADR | – |
+| Dane syntetyczne | sprzedaż, CRM, harmonogram, koszty, ankiety, plan sprzedaży, zdarzenia LMS | – |
+| ETL | sprzedaż | koszty (`S01-11`, w recenzji), LMS (`S01-10`) |
+| Hurtownia | warstwy staging, core i mart, SCD2 dla kursu | – |
+| Raporty | model Power BI z KPI przychodów i zapisów, [słownik KPI](docs/architecture/slownik-kpi.md) | prototyp raportu (`S01-18`, w recenzji), pozostałe KPI i dashboardy |
+
+## Stos technologiczny
 
 - **Integracja i generator danych:** Python 3 (skrypty ETL/ELT)
 - **Hurtownia danych:** PostgreSQL (warstwy `staging` → `core` → `mart`)
 - **Warstwa semantyczna i raportowanie:** Power BI Desktop (projekt `PBIP` / `TMDL`)
 
-Szczegółowe uzasadnienie decyzji znajduje się w `docs/architecture/adr/` (zadanie `S01-03`).
+Uzasadnienie decyzji: [rekordy ADR](docs/architecture/adr/README.md).
 
 ## Struktura repozytorium
 
@@ -34,8 +45,9 @@ Szczegółowe uzasadnienie decyzji znajduje się w `docs/architecture/adr/` (zad
       architecture/    opis warstw hurtowni, kontrakt danych źródłowych, słownik danych i KPI
         adr/           rekordy decyzji architektonicznych (min. 4 ADR)
         diagrams/      diagramy C4 (Context, Container), ERD, Data Lineage
-      scrum/           Team Agreement, DoR/DoD, konfiguracja Trello, metryki
-        sprints/       notatki z Planning, Daily, Review, Retro (folder na sprint)
+      scrum/           Team Agreement, DoR/DoD, konfiguracja Trello
+        metrics/       burndown i velocity: dane CSV, skrypt i wykresy
+        sprints/       notatki ze sprintów (plik na sprint)
       tests/           raporty weryfikacji importu i przepływu, testy jakości, uzgodnienie ze źródłem, test użyteczności
     data/
       raw/             dane źródłowe (pliki wygenerowane lokalnie, wyłączone z Git)
@@ -47,6 +59,7 @@ Szczegółowe uzasadnienie decyzji znajduje się w `docs/architecture/adr/` (zad
       warehouse/       DDL i transformacje: staging → core → mart (+ meta: dziennik ładowań)
     tests/
       etl/             testy automatyczne procesów ETL i przepływu przez warstwy
+      generator/       testy generatora danych (bez bazy danych)
       data_quality/    reguły i testy jakości danych (min. 10)
     bi/                model i raporty Power BI w formacie tekstowym (PBIP/TMDL)
 
