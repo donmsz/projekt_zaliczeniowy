@@ -4,7 +4,7 @@
 
 ## Planning
 
-- **Spotkanie:** Discord, cały zespół (5 osób). Zadania podzielono według ról. Data: Do uzupełnienia.
+- **Spotkanie:** 07.12.2026, Discord, cały zespół (5 osób). Zadania podzielono według ról.
 - **Cel (karta #100):** Wygenerować pełny zbiór danych syntetycznych (min. 24 mies., ≥ 300 edycji, ≥ 20 000 zapisów, ≥ 500 000 zdarzeń LMS, koszty, ankiety, plan sprzedaży), zasilić warstwy `staging → core → mart` wraz z SCD2 i tabelą pomostową oraz uruchomić pierwszy prototyp raportu w Power BI (PBIP).
 - **Zaplanowano:** 37 SP, w tym 16 SP ze Sprintu 1.
 
