@@ -12,6 +12,7 @@ Scenariusze (kryteria akceptacji S01-25):
   U4  brakujący i nadmiarowy zapis są wskazane z kodem
   U5  błędy, które znoszą się w sumie ogólnej, są wykrywane w podziale na miesiące
   U6  granica tolerancji: dokładnie 0,1% przechodzi, więcej już nie; źródło równe 0
+  U8  zapis powtórzony w mart jest liczony tyle razy, ile widzi go raport, i zgłaszany
   U7  raport Markdown dokumentuje wynik; brak plików źródłowych = kod 2
 """
 from __future__ import annotations
@@ -101,6 +102,20 @@ class TestUzgodnienie(unittest.TestCase):
         self.assertEqual(wynik("1000.00", "1001.01"), "BLAD")
         self.assertEqual(wynik("0", "0.01"), "BLAD")
         self.assertTrue(all(p.wynik != "OK" for p in uzg.porownaj({"Z1": uzg.Zapis(Decimal(1), True, "2026-01", "K")}, {})))
+
+    def test_u8_powtorzone_zapisy(self):
+        kolumny = psql("SELECT string_agg(column_name, ', ' ORDER BY ordinal_position) FROM information_schema.columns "
+                       "WHERE table_schema = 'mart' AND table_name = 'fact_zapisy' AND column_name <> 'id_zapisu'")
+        kopia = (f"INSERT INTO mart.fact_zapisy (id_zapisu, {kolumny}) "
+                 f"SELECT id_zapisu + 1000000, {kolumny} FROM mart.fact_zapisy")
+        jeden = wartosc("SELECT min(kod_zapisu) FROM mart.fact_zapisy WHERE przychod_netto > 0")
+        psql(f"{kopia} WHERE kod_zapisu = '{jeden}'")
+        self.assertIn(f"{jeden} #2: powtórzony w hurtowni", uzgodnij()[1])
+        uruchom_przeplyw.odswiez_mart()
+        psql(kopia)
+        self.assertEqual(uzgodnij()[0], 1)
+        self.assertEqual(psql("SELECT miara, hurtownia FROM meta.v_ostatnie_uzgodnienie WHERE zakres = 'ogolem' ORDER BY 1"),
+                         "liczba_oplaconych|2366.00\nliczba_zapisow|2394.00\nprzychod_netto|3543640.16")
 
     def test_u7_raport_i_brak_plikow(self):
         with tempfile.TemporaryDirectory() as tmp:

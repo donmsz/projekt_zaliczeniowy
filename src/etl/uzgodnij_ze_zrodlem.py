@@ -36,6 +36,7 @@ TOLERANCJA = Decimal("0.1")   # procent (NFR-02)
 MIARY = {"przychod_netto": "Przychód netto [zł]", "liczba_zapisow": "Liczba zapisów",
          "liczba_oplaconych": "Liczba opłaconych zapisów"}
 ZAKRESY = {"ogolem": "Ogółem", "miesiac": "Według miesiąca zapisu", "kurs": "Według kursu"}
+POWTORZONY = " #"         # drugi wiersz tego samego zapisu w hurtowni: „ZAP-000001 #2”
 LIMIT_LISTY = 50              # tyle rozbieżnych zapisów wypisuje raport; komplet jest w meta
 
 
@@ -84,7 +85,12 @@ def czytaj_hurtownie() -> dict[str, Zapis]:
     wiersze = psql("SELECT f.kod_zapisu, f.przychod_netto, f.czy_oplacony, coalesce(d.rok_miesiac, 'brak'), "
                    "coalesce(k.kod_kursu, 'brak') FROM mart.fact_zapisy f "
                    "LEFT JOIN mart.dim_data d USING (id_daty) LEFT JOIN mart.dim_kurs k USING (id_kursu)")
-    return {kod: Zapis(Decimal(p), o == "t", m, k) for kod, p, o, m, k in (w.split("|") for w in wiersze.splitlines())}
+    wynik: dict[str, Zapis] = {}
+    ile: dict[str, int] = defaultdict(int)
+    for kod, p, o, m, k in (w.split("|") for w in wiersze.splitlines()):
+        ile[kod] += 1   # powtórzony wiersz zostaje w sumach (raport też go liczy) i na liście rozbieżności
+        wynik[kod if ile[kod] == 1 else f"{kod}{POWTORZONY}{ile[kod]}"] = Zapis(Decimal(p), o == "t", m, k)
+    return wynik
 
 
 def agreguj(zapisy: dict[str, Zapis]) -> dict[tuple[str, str, str], Decimal]:
@@ -126,6 +132,8 @@ def opis_rozbieznosci(kod: str, zrodlo: dict[str, Zapis], hurtownia: dict[str, Z
     s, h = zrodlo.get(kod), hurtownia.get(kod)
     if h is None:
         return "brak w hurtowni"
+    if s is None and POWTORZONY in kod:
+        return "powtórzony w hurtowni"
     if s is None:
         return "nadmiarowy w hurtowni (brak w źródle)"
     nazwy = {"przychod": "przychód", "oplacony": "opłacony", "miesiac": "miesiąc", "kurs": "kurs"}
