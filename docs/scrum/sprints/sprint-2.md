@@ -1,9 +1,10 @@
 # Sprint 2 – hurtownia i podstawowe KPI (07.12–20.12.2026)
 
-> Notatka spisana 30.12.2026 na podstawie Trello i GitHuba. Pola „Do uzupełnienia” wymagają wpisu osób, które były na spotkaniach.
+> Notatka spisana 30.12.2026 na podstawie Trello, GitHuba i relacji Scrum Mastera. Review i retrospektywa jeszcze się nie odbyły.
 
 ## Planning
 
+- **Spotkanie:** Discord, cały zespół (5 osób). Zadania podzielono według ról. Data: Do uzupełnienia.
 - **Cel (karta #100):** Wygenerować pełny zbiór danych syntetycznych (min. 24 mies., ≥ 300 edycji, ≥ 20 000 zapisów, ≥ 500 000 zdarzeń LMS, koszty, ankiety, plan sprzedaży), zasilić warstwy `staging → core → mart` wraz z SCD2 i tabelą pomostową oraz uruchomić pierwszy prototyp raportu w Power BI (PBIP).
 - **Zaplanowano:** 37 SP, w tym 16 SP ze Sprintu 1.
 
@@ -23,10 +24,10 @@
 
 - W terminie **26 z 37 SP (70%)**, o 5 SP więcej niż w Sprincie 1.
 - Poza terminem: S01-07b, S01-07c i S01-18, razem 11 SP.
-- **Powody widoczne w danych:**
+- **Powody:** zespół umówił się na przerwę świąteczną, dlatego recenzje dokończono 30.12. Szczegóły:
   - S01-07b: PR #18 powstał 17.12, recenzja i scalenie 30.12.
   - S01-07c: uwagi z recenzji 16.12, poprawki 17.12, ponowna recenzja 30.12.
-  - S01-18: PR #14 scalono do gałęzi `feat/36-kpi-sprzedazy` zamiast do `main`.
+  - S01-18: PR #14 scalono do gałęzi `feat/36-kpi-sprzedazy` zamiast do `main`. Wyszło to 30.12 przy sprawdzaniu gałęzi, raport przenosi PR #20.
 - Minimum z harmonogramu na koniec Sprintu 2 obejmuje też załadowanie wszystkich źródeł oraz miary fill rate i completion rate. Karty S01-10, S01-11 i S01-17 nie były w planie tego sprintu.
 
 ![Burndown – Sprint 2](../metrics/burndown-sprint-2.svg)
@@ -42,12 +43,11 @@ Na spotkaniach omawialiśmy, co zrobiliśmy, co robimy i co jest do zrobienia (i
 
 ## Daily, Review, Refinement
 
-- **Daily:** Do uzupełnienia (log z kanału `#daily`).
-- **Review – data, uwagi PO i wpływ na backlog:** Do uzupełnienia.
-- **Refinement:** Do uzupełnienia. Ślad na Trello: 09.12 przeniesienie S01-10–S01-13, S01-17 i S01-26 do Ready.
+- **Daily:** asynchronicznie na Messengerze i Discordzie, co kilka dni. Log wiadomości nie jest dołączony.
+- **Review:** jeszcze się nie odbyło. Zespół umówił się na termin po Nowym Roku, data nie jest ustalona. Prowadzący dostał dostęp do Trello i GitHuba.
+- **Refinement:** ślad na Trello: 09.12 przeniesienie S01-10–S01-13, S01-17 i S01-26 do Ready.
 
-## Retrospektywa (Start / Stop / Continue)
+## Retrospektywa
 
-- **Sprawdzenie akcji ze Sprintu 1:** Do uzupełnienia.
-- **Uwagi zespołu:** Do uzupełnienia.
-- **Akcja na Sprint 3:** Do uzupełnienia. Propozycja Scrum Mastera: recenzja PR-a w ciągu 2 dni, a przed scaleniem sprawdzenie, czy gałęzią docelową jest `main`.
+- **Sprawdzenie, czy dokończono zadania ze Sprintu 1:** z 16 przeniesionych SP w terminie ukończono 8 (S01-05, S01-07a), a pozostałe 8 (S01-07b, S01-07c) 30.12.
+- **Uwagi zespołu i akcja na Sprint 3:** retrospektywa jeszcze się nie odbyła, będzie po Nowym Roku.

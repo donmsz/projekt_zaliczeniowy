@@ -50,4 +50,4 @@ Na spotkaniach omawialiśmy, co zrobiliśmy, co robimy i co jest do zrobienia (i
   - Podział kart > 8 SP: wykonany 24.11, dzień po starcie sprintu, a nie przed nim.
 - **Dobrze:** każdy radzi sobie ze swoimi zadaniami i oddaje je na czas.
 - **Źle:** część prac nie została skończona w sprincie.
-- **Akcja na Sprint 2:** Do uzupełnienia (na Trello nie ma zapisanej akcji).
+- **Akcja na Sprint 2:** nie ustalono osobnej akcji. Zespół postanowił dokończyć przeniesione zadania w kolejnym sprincie.
