@@ -93,6 +93,12 @@ Skrypt `src/etl/weryfikuj_przeplyw.py` porównuje te same wielkości w trzech wa
 
 Wynik dla próbki: [docs/tests/S01-14-weryfikacja-przeplywu.md](../tests/S01-14-weryfikacja-przeplywu.md). Testy automatyczne: `tests/etl/test_przeplyw_warstw.py`.
 
+### Uzgodnienie z systemem źródłowym (S01-25)
+
+P01–P09 porównują warstwy hurtowni między sobą. `src/etl/uzgodnij_ze_zrodlem.py` porównuje `mart` z plikami źródłowymi
+z pominięciem staging: przychód netto i liczba zapisów mogą się różnić najwyżej o 0,1% (NFR-02).
+Wyniki: `meta.uzgodnienie_zrodla` i [raport](../tests/S01-25-uzgodnienie-ze-zrodlem.md).
+
 ## 5. Zasady dla kolejnych zadań
 
 - Nowe źródło (CRM, LMS, finanse) = nowe tabele `staging.<prefiks>_*`, osobny skrypt `core/1x_zasil_z_<zrodla>.sql` i rozszerzenie `mart/20_odswiez_mart.sql`. Kolejność warstw się nie zmienia.

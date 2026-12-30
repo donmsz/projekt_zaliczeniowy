@@ -17,6 +17,7 @@
 | `core/04_rozszerzenie_sprzedazy.sql` | `dim_zamowienie`, `dim_rabat`, nowe kolumny `fact_zapisy` i `dim_klient` – S01-09 |
 | `core/10_zasil_z_systemu_zapisow.sql` | transformacja staging → core (UPSERT) – uruchamiana przez ETL, nie przez `utworz_struktury.py` |
 | `meta/03_weryfikacja_przeplywu.sql` | wyniki weryfikacji przepływu staging → core → mart – S01-14 |
+| `meta/04_uzgodnienie_zrodla.sql` | wyniki uzgodnienia z systemem źródłowym – S01-25 |
 | `mart/01_struktury.sql` | 9 tabel wymiarów i 2 tabele faktów dla Power BI (schemat gwiazdy) – S01-14 |
 | `mart/20_odswiez_mart.sql` | pełne odświeżenie mart z core w jednej transakcji – uruchamiane przez przepływ |
 | `utworz_struktury.py` | tworzy struktury wszystkich warstw w odpowiedniej kolejności |
@@ -115,6 +116,18 @@ SELECT * FROM meta.weryfikacja_importu
 ```
 
 Weryfikację można też powtórzyć samodzielnie: `python src/etl/sales/weryfikuj_import.py`.
+
+#### Uzgodnienie z systemem źródłowym (S01-25)
+
+```bash
+python src/etl/uzgodnij_ze_zrodlem.py --wejscie data/sample/system_zapisow --raport uzgodnienie.md
+```
+
+Porównuje przychód netto i liczbę zapisów policzone wprost z plików CSV z tabelą `mart.fact_zapisy`: ogółem,
+według miesiąca i kursu. Różnica powyżej 0,1% kończy się kodem `1`; każdy rozbieżny zapis jest wymieniony z kodem.
+Należy podać ten sam katalog, z którego załadowano hurtownię. Historia wyników: `meta.uzgodnienie_zrodla`,
+ostatni wynik: `SELECT * FROM meta.v_ostatnie_uzgodnienie`. Wynik dla pełnego zbioru:
+[S01-25-uzgodnienie-ze-zrodlem.md](../../docs/tests/S01-25-uzgodnienie-ze-zrodlem.md).
 
 ### 6. Testy automatyczne
 
