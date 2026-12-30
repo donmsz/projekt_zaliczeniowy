@@ -36,7 +36,8 @@ import uruchom_przeplyw  # noqa: E402
 
 SPRZEDAZ = REPO / "data" / "sample" / "system_zapisow"
 PROBKA = REPO / "data" / "sample" / "finanse" / "fin_koszty_edycji.csv"
-EXCEL = REPO / "tests" / "etl" / "dane" / "fin_koszty_edycji.xlsx"
+# teksty wpisane w komórkach (inlineStr) oraz we wspólnej tabeli (sharedStrings) – tak zapisuje Microsoft Excel
+EXCELE = [REPO / "tests" / "etl" / "dane" / n for n in ("fin_koszty_edycji.xlsx", "fin_koszty_edycji_excel.xlsx")]
 KOSZTY_MART = ("SELECT e.kod_edycji, s.koszt_trenerow, s.koszt_sal, s.koszt_cateringu, s.koszt_materialow, "
                "s.koszt_licencji, s.koszt_szkolenia, s.status_kosztow "
                "FROM mart.fact_szkolenia s JOIN mart.dim_edycja e USING (id_edycji) ORDER BY 1")
@@ -77,10 +78,12 @@ class TestEtlFinanse(unittest.TestCase):
 
     def test_k2_excel(self):
         z_csv = psql(KOSZTY_MART)
-        self.assertEqual(etl_finanse.czytaj_plik(EXCEL)[0][5], self.wiersze[0]["data_ksiegowania"])
-        psql("UPDATE core.fact_szkolenia SET koszt_szkolenia = 0")
-        self.assertEqual(etl(EXCEL), 0)
-        self.assertEqual(psql(KOSZTY_MART), z_csv)
+        for plik in EXCELE:
+            with self.subTest(plik=plik.name):
+                self.assertEqual(etl_finanse.czytaj_plik(plik)[0][5], self.wiersze[0]["data_ksiegowania"])
+                psql("UPDATE core.fact_szkolenia SET koszt_szkolenia = 0")
+                self.assertEqual(etl(plik), 0)
+                self.assertEqual(psql(KOSZTY_MART), z_csv)
 
     def test_k3_kategorie(self):
         sumy = [Decimal(x) for x in psql(
@@ -106,8 +109,10 @@ class TestEtlFinanse(unittest.TestCase):
             ("K05-koszt_trenerow", 0, {"koszt_trenerow": "NaN"}),
             ("K05-koszt_trenerow", 0, {"koszt_trenerow": "10.005"}),
             ("K06-suma", 0, {"koszt_calkowity": "1.00"}),
+            ("K06-suma", 0, {"koszt_calkowity": "999999.00"}),
             ("K07-edycja", 0, {"kod_edycji": "ED-NIEISTNIEJE"}),
             ("K08-kurs-format", 0, {"kod_kursu": "KRS-INNY"}),
+            ("K08-kurs-format", zdalna, {"kod_formatu": "ELEARN" if self.wiersze[zdalna]["kod_formatu"] == "ONLINE" else "ONLINE"}),
             ("K09-data", 0, {"data_ksiegowania": "2025-02-30"}),
             ("K09-data", 0, {"data_ksiegowania": "1999-01-01"}),
             ("K10-status", 0, {"status_rozliczenia": "zaplacony"}),
@@ -119,9 +124,12 @@ class TestEtlFinanse(unittest.TestCase):
                 wiersze = [dict(w) for w in self.wiersze]
                 wiersze[nr].update(zmiana)
                 self.assertEqual(self.zaladuj_zmienione(wiersze), 1)
-                bledy = psql("SELECT kod_reguly FROM meta.weryfikacja_importu WHERE wynik = 'BLAD' AND id_ladowania = "
+                bledy = psql("SELECT kod_reguly, otrzymano FROM meta.weryfikacja_importu WHERE wynik = 'BLAD' AND id_ladowania = "
                              "(SELECT max(id_ladowania) FROM meta.ladowanie)").splitlines()
-                self.assertIn(regula, bledy)
+                otrzymano = dict(b.split("|", 1) for b in bledy)
+                self.assertIn(regula, otrzymano)
+                kod = wiersze[nr]["kod_kosztu_edycji" if regula == "K03-klucz" else "kod_edycji"]
+                self.assertIn(kod, otrzymano[regula])             # komunikat wskazuje błędny wiersz
         self.assertEqual(self.zaladuj_zmienione([]), 1)      # sam nagłówek
         self.assertEqual(psql(KOSZTY_MART), przed)
         cicho(uruchom_przeplyw.odswiez_mart)                 # core także bez zmian
