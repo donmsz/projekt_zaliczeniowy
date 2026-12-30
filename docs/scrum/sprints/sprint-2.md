@@ -31,6 +31,15 @@
 
 ![Burndown – Sprint 2](../metrics/burndown-sprint-2.svg)
 
+## Stan prac tydzień po tygodniu
+
+Na spotkaniach omawialiśmy, co zrobiliśmy, co robimy i co jest do zrobienia (informacja od Scrum Mastera). Nie zachował się zapis rozmów, dlatego poniższy stan **odtworzono 30.12.2026 z historii Trello i GitHuba**. Daty to końce tygodni, a nie daty spotkań.
+
+| Stan na | Zrobione w tym tygodniu | W toku | Do zrobienia |
+|---|---|---|---|
+| 13.12 | S01-03 ADR (Yurii), S01-05 (Filip), S01-09 i S01-14 (Michał) | S01-15 SCD2 (Filip) | S01-07a/c (Yurii), S01-07b (Jan), S01-16 i S01-18 (Kamil) |
+| 20.12 | S01-07a (Yurii), S01-15 (Filip), S01-16 (Kamil) | w Code Review: S01-07b (Jan), S01-07c (Yurii); S01-18 (Kamil) jeszcze nie w `main` | z kolumny Ready: S01-10, S01-11, S01-12, S01-13, S01-17, S01-26 |
+
 ## Daily, Review, Refinement
 
 - **Daily:** Do uzupełnienia (log z kanału `#daily`).

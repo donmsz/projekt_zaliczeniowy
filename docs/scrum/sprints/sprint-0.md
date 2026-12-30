@@ -27,6 +27,14 @@
 - Product Backlog z priorytetami MoSCoW; wycena w SP wpisana na karty 16.11 i skorygowana 21.11.
 - Dokumenty trafiły do `main` 1–2 dni po końcu sprintu.
 
+## Stan prac tydzień po tygodniu
+
+Na spotkaniach omawialiśmy, co zrobiliśmy, co robimy i co jest do zrobienia (informacja od Scrum Mastera). Nie zachował się zapis rozmów, dlatego poniższy stan **odtworzono 30.12.2026 z historii Trello i GitHuba**. Daty to końce tygodni, a nie daty spotkań.
+
+| Stan na | Zrobione w tym tygodniu | W toku | Do zrobienia |
+|---|---|---|---|
+| 22.11 | priorytety MoSCoW i wycena SP na kartach | mapa interesariuszy (Yurii, PR #1 otwarty 21.11) | dokumenty Sprintu 0 w repozytorium, start zadań S01-01–S01-08 |
+
 ## Daily, Review, Refinement
 
 - **Daily:** Do uzupełnienia (log z kanału `#daily` na Discordzie).

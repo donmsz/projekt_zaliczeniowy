@@ -27,6 +27,15 @@
 
 ![Burndown – Sprint 1](../metrics/burndown-sprint-1.svg)
 
+## Stan prac tydzień po tygodniu
+
+Na spotkaniach omawialiśmy, co zrobiliśmy, co robimy i co jest do zrobienia (informacja od Scrum Mastera). Nie zachował się zapis rozmów, dlatego poniższy stan **odtworzono 30.12.2026 z historii Trello i GitHuba**. Daty to końce tygodni, a nie daty spotkań.
+
+| Stan na | Zrobione w tym tygodniu | W toku | Do zrobienia |
+|---|---|---|---|
+| 29.11 | S01-01 i S01-02 diagramy C4 (Kamil), podział S01-07 na trzy karty | w Code Review: S01-03 ADR (Yurii), S01-04 model wymiarowy (Filip) | S01-05 (Filip), S01-06 i S01-08 (Michał), S01-07a/c (Yurii), S01-07b (Jan) |
+| 06.12 | S01-04 (Filip), S01-06 i S01-08 (Michał) | S01-03 w Code Review (Yurii), S01-05 (Filip) | S01-07a/c (Yurii), S01-07b (Jan) |
+
 ## Daily, Review, Refinement
 
 - **Daily:** Do uzupełnienia (log z kanału `#daily`).
