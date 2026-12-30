@@ -1,0 +1,44 @@
+# Sprint 2 – hurtownia i podstawowe KPI (07.12–20.12.2026)
+
+> Notatka spisana 30.12.2026 na podstawie Trello i GitHuba. Pola „Do uzupełnienia” wymagają wpisu osób, które były na spotkaniach.
+
+## Planning
+
+- **Cel (karta #100):** Wygenerować pełny zbiór danych syntetycznych (min. 24 mies., ≥ 300 edycji, ≥ 20 000 zapisów, ≥ 500 000 zdarzeń LMS, koszty, ankiety, plan sprzedaży), zasilić warstwy `staging → core → mart` wraz z SCD2 i tabelą pomostową oraz uruchomić pierwszy prototyp raportu w Power BI (PBIP).
+- **Zaplanowano:** 37 SP, w tym 16 SP ze Sprintu 1.
+
+| Zadanie | SP | Ukończone | PR |
+|---|---:|---|---|
+| S01-05 Projekt SCD2 i tabeli pomostowej | 3 | 13.12 | #10 |
+| S01-09 ETL danych sprzedażowych | 5 | 13.12 | #8 |
+| S01-14 Warstwy staging, core, mart | 5 | 13.12 | #9 |
+| S01-07a Generator: sprzedaż | 5 | 16.12 | #12 |
+| S01-16 KPI przychodów i liczby zapisów | 3 | 17.12 | #13 |
+| S01-15 Mechanizm SCD2 | 5 | 17.12 | #17 |
+| S01-07b Generator: zdarzenia LMS | 5 | 30.12, po terminie | #18 |
+| S01-07c Generator: koszty, ankiety, plan | 3 | 30.12, po terminie | #16 |
+| S01-18 Prototyp raportu Power BI | 3 | czeka na scalenie do `main` | #14, #20 |
+
+## Wynik
+
+- W terminie **26 z 37 SP (70%)**, o 5 SP więcej niż w Sprincie 1.
+- Poza terminem: S01-07b, S01-07c i S01-18, razem 11 SP.
+- **Powody widoczne w danych:**
+  - S01-07b: PR #18 powstał 17.12, recenzja i scalenie 30.12.
+  - S01-07c: uwagi z recenzji 16.12, poprawki 17.12, ponowna recenzja 30.12.
+  - S01-18: PR #14 scalono do gałęzi `feat/36-kpi-sprzedazy` zamiast do `main`.
+- Minimum z harmonogramu na koniec Sprintu 2 obejmuje też załadowanie wszystkich źródeł oraz miary fill rate i completion rate. Karty S01-10, S01-11 i S01-17 nie były w planie tego sprintu.
+
+![Burndown – Sprint 2](../metrics/burndown-sprint-2.svg)
+
+## Daily, Review, Refinement
+
+- **Daily:** Do uzupełnienia (log z kanału `#daily`).
+- **Review – data, uwagi PO i wpływ na backlog:** Do uzupełnienia.
+- **Refinement:** Do uzupełnienia. Ślad na Trello: 09.12 przeniesienie S01-10–S01-13, S01-17 i S01-26 do Ready.
+
+## Retrospektywa (Start / Stop / Continue)
+
+- **Sprawdzenie akcji ze Sprintu 1:** Do uzupełnienia.
+- **Uwagi zespołu:** Do uzupełnienia.
+- **Akcja na Sprint 3:** Do uzupełnienia. Propozycja Scrum Mastera: recenzja PR-a w ciągu 2 dni, a przed scaleniem sprawdzenie, czy gałęzią docelową jest `main`.

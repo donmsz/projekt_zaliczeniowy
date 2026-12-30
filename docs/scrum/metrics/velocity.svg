@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 380" role="img" aria-label="Velocity" font-family="system-ui, -apple-system, Segoe UI, sans-serif">
+<rect width="760" height="380" fill="#ffffff"/>
+<text x="56.0" y="30.0" fill="#191919" font-size="17" font-weight="600" text-anchor="start">Velocity</text>
+<line x1="56" x2="732" y1="332.0" y2="332.0" stroke="#c2c2c2"/>
+<text x="46.0" y="336.0" fill="#666666" font-size="13" font-weight="400" text-anchor="end">0</text>
+<line x1="56" x2="732" y1="282.4" y2="282.4" stroke="#e7e7e7"/>
+<text x="46.0" y="286.4" fill="#666666" font-size="13" font-weight="400" text-anchor="end">10</text>
+<line x1="56" x2="732" y1="232.8" y2="232.8" stroke="#e7e7e7"/>
+<text x="46.0" y="236.8" fill="#666666" font-size="13" font-weight="400" text-anchor="end">20</text>
+<line x1="56" x2="732" y1="183.2" y2="183.2" stroke="#e7e7e7"/>
+<text x="46.0" y="187.2" fill="#666666" font-size="13" font-weight="400" text-anchor="end">30</text>
+<line x1="56" x2="732" y1="133.6" y2="133.6" stroke="#e7e7e7"/>
+<text x="46.0" y="137.6" fill="#666666" font-size="13" font-weight="400" text-anchor="end">40</text>
+<line x1="56" x2="732" y1="84.0" y2="84.0" stroke="#e7e7e7"/>
+<text x="46.0" y="88.0" fill="#666666" font-size="13" font-weight="400" text-anchor="end">50</text>
+<path d="M200.0,332.0 V127.7 q0,-4 4,-4 h16 q4,0 4,4 V332.0 Z" fill="#257de0"/>
+<text x="212.0" y="116.7" fill="#191919" font-size="14" font-weight="600" text-anchor="middle">42</text>
+<path d="M226.0,332.0 V231.8 q0,-4 4,-4 h16 q4,0 4,4 V332.0 Z" fill="#f47230"/>
+<text x="238.0" y="220.8" fill="#191919" font-size="14" font-weight="600" text-anchor="middle">21</text>
+<text x="225.0" y="352.0" fill="#666666" font-size="13" font-weight="400" text-anchor="middle">Sprint 1</text>
+<path d="M538.0,332.0 V152.5 q0,-4 4,-4 h16 q4,0 4,4 V332.0 Z" fill="#257de0"/>
+<text x="550.0" y="141.5" fill="#191919" font-size="14" font-weight="600" text-anchor="middle">37</text>
+<path d="M564.0,332.0 V207.0 q0,-4 4,-4 h16 q4,0 4,4 V332.0 Z" fill="#f47230"/>
+<text x="576.0" y="196.0" fill="#191919" font-size="14" font-weight="600" text-anchor="middle">26</text>
+<text x="563.0" y="352.0" fill="#666666" font-size="13" font-weight="400" text-anchor="middle">Sprint 2</text>
+<text x="56.0" y="50.0" fill="#666666" font-size="13" font-weight="400" text-anchor="start">Story points zaplanowane i ukończone w terminie sprintu</text>
+<rect x="56" y="62" width="12" height="12" rx="2" fill="#257de0"/>
+<text x="74.0" y="72.0" fill="#666666" font-size="13" font-weight="400" text-anchor="start">zaplanowane</text>
+<rect x="181" y="62" width="12" height="12" rx="2" fill="#f47230"/>
+<text x="199.0" y="72.0" fill="#666666" font-size="13" font-weight="400" text-anchor="start">ukończone</text>
+</svg>

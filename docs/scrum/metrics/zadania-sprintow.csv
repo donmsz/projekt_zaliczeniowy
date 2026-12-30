@@ -1,0 +1,20 @@
+sprint,karta,zadanie,sp,ukonczono,pr
+1,21,S01-01 Diagram C4 Context,2,2026-11-26,
+1,22,S01-02 Diagram C4 Container,3,2026-11-26,
+1,23,S01-03 Dokumenty ADR,5,2026-12-08,5
+1,24,S01-04 Model wymiarowy hurtowni,8,2026-12-01,4
+1,25,S01-05 SCD2 i tabela pomostowa (projekt),3,2026-12-13,10
+1,26,S01-06 Diagram Data Lineage,3,2026-12-04,7
+1,28,S01-08 Konfiguracja hurtowni,5,2026-12-04,6
+1,97,S01-07a Generator: sprzedaż,5,2026-12-16,12
+1,98,S01-07b Generator: zdarzenia LMS,5,2026-12-30,18
+1,99,"S01-07c Generator: koszty, ankiety, plan",3,2026-12-30,16
+2,25,S01-05 SCD2 i tabela pomostowa (projekt),3,2026-12-13,10
+2,29,S01-09 ETL danych sprzedażowych,5,2026-12-13,8
+2,34,"S01-14 Warstwy staging, core, mart",5,2026-12-13,9
+2,35,S01-15 Mechanizm SCD2,5,2026-12-17,17
+2,36,S01-16 KPI przychodów i zapisów,3,2026-12-17,13
+2,38,S01-18 Prototyp raportu Power BI,3,,20
+2,97,S01-07a Generator: sprzedaż,5,2026-12-16,12
+2,98,S01-07b Generator: zdarzenia LMS,5,2026-12-30,18
+2,99,"S01-07c Generator: koszty, ankiety, plan",3,2026-12-30,16
