@@ -1,0 +1,75 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "bacc417bc6ed9cd671a1",
+  "position": {
+    "x": 0,
+    "y": 354.44444444444446,
+    "z": 7000,
+    "height": 440,
+    "width": 442.22222222222223,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "mart dim_format"
+                    }
+                  },
+                  "Property": "nazwa_formatu"
+                }
+              },
+              "queryRef": "mart dim_format.nazwa_formatu",
+              "nativeQueryRef": "nazwa_formatu",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "mart fact_zapisy"
+                    }
+                  },
+                  "Property": "Przychód netto"
+                }
+              },
+              "queryRef": "mart fact_zapisy.Przychód netto",
+              "nativeQueryRef": "Przychód netto"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "mart fact_zapisy"
+                  }
+                },
+                "Property": "Przychód netto"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

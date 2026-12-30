@@ -1,0 +1,94 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "e6ef4635d95923ef1e64",
+  "position": {
+    "x": 442.22222222222223,
+    "y": 354.44444444444446,
+    "z": 8000,
+    "height": 440,
+    "width": 652.22222222222217,
+    "tabOrder": 8000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "mart dim_kurs"
+                    }
+                  },
+                  "Property": "nazwa_kursu"
+                }
+              },
+              "queryRef": "mart dim_kurs.nazwa_kursu",
+              "nativeQueryRef": "nazwa_kursu"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "mart fact_zapisy"
+                    }
+                  },
+                  "Property": "Przychód netto"
+                }
+              },
+              "queryRef": "mart fact_zapisy.Przychód netto",
+              "nativeQueryRef": "Przychód netto"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "mart fact_zapisy"
+                    }
+                  },
+                  "Property": "Liczba opłaconych zapisów"
+                }
+              },
+              "queryRef": "mart fact_zapisy.Liczba opłaconych zapisów",
+              "nativeQueryRef": "Liczba opłaconych zapisów"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "mart fact_zapisy"
+                    }
+                  },
+                  "Property": "Wartość rabatów"
+                }
+              },
+              "queryRef": "mart fact_zapisy.Wartość rabatów",
+              "nativeQueryRef": "Wartość rabatów"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "mart fact_zapisy"
+                    }
+                  },
+                  "Property": "Wartość zwrotów"
+                }
+              },
+              "queryRef": "mart fact_zapisy.Wartość zwrotów",
+              "nativeQueryRef": "Wartość zwrotów"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

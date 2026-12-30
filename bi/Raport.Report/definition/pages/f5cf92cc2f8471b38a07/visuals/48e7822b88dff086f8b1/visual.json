@@ -1,0 +1,60 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "48e7822b88dff086f8b1",
+  "position": {
+    "x": 0,
+    "y": 188.88888888888889,
+    "z": 4000,
+    "height": 165.55555555555554,
+    "width": 280,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "slicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "mart dim_format"
+                    }
+                  },
+                  "Property": "nazwa_formatu"
+                }
+              },
+              "queryRef": "mart dim_format.nazwa_formatu",
+              "nativeQueryRef": "Format szkolenia",
+              "active": true,
+              "displayName": "Format szkolenia"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "data": [
+        {
+          "properties": {
+            "mode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Basic'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {}
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
