@@ -10,6 +10,8 @@ Reguły (wynik w meta.weryfikacja_importu); błąd zatrzymuje proces, core i mar
   K09  data księgowania: poprawna i w zakresie kalendarza core.dim_data
   K10  status rozliczenia ze słownika
   K11  catering tylko na szkoleniach stacjonarnych
+  K13  żadna edycja nie traci kosztów, które już ma w hurtowni (chroni przed uciętym plikiem);
+       świadome usunięcie wymaga opcji --pozwol-usunac, wtedy reguła jest informacyjna
   K12  INFORMACYJNE (nie blokują): edycje bez kosztów, kwota rozpoznana w każdej z 5 kategorii
 """
 from __future__ import annotations
@@ -34,7 +36,7 @@ def _kwota(kol: str) -> str:
     return f"CASE WHEN {KWOTA.format(k=kol)} THEN trim({kol})::numeric END"
 
 
-def sprawdz(wierszy_w_pliku: int) -> list[Regula]:
+def sprawdz(wierszy_w_pliku: int, pozwol_usunac: bool = False) -> list[Regula]:
     t = TABELA
     w_bazie = int(wartosc(f"SELECT count(*) FROM {t}"))
     r: list[Regula] = [("K01-wiersze", f"Liczba wierszy pliku = {t} (> 0)", str(wierszy_w_pliku), str(w_bazie),
@@ -69,6 +71,12 @@ def sprawdz(wierszy_w_pliku: int) -> list[Regula]:
                          f"AND trim(status_rozliczenia) NOT IN ({slownik})"))
     r.append(regula_zero("K11-catering", "Catering na szkoleniu zdalnym",
                          f"SELECT count(*) FROM {t} WHERE trim(kod_formatu) <> 'STACJ' AND {_kwota('koszt_cateringu')} > 0"))
+
+    k13 = regula_zero("K13-utrata", "Edycje, które straciłyby koszty (brak ich w pliku)",
+                      "SELECT count(*) FROM core.fact_szkolenia s JOIN core.dim_edycja e USING (id_edycji) "
+                      "WHERE s._id_ladowania_kosztow IS NOT NULL AND NOT EXISTS "
+                      f"(SELECT 1 FROM {t} f WHERE trim(f.kod_edycji) = e.kod_edycji)")
+    r.append((*k13[:4], None) if pozwol_usunac and not k13[4] else k13)
 
     bez = wartosc("SELECT count(*) FROM core.dim_edycja e WHERE NOT EXISTS "
                   f"(SELECT 1 FROM {t} f WHERE trim(f.kod_edycji) = e.kod_edycji)")

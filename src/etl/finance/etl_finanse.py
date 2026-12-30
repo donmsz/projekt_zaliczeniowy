@@ -5,7 +5,7 @@ Użycie (z katalogu głównego repozytorium, PO załadowaniu sprzedaży – kosz
     python src/etl/finance/etl_finanse.py --wejscie koszty/fin_koszty_edycji.xlsx
     python src/etl/finance/etl_finanse.py                    # dane z generatora (data/generated/finanse)
 
-Etapy (meta.ladowanie_etap): staging -> weryfikacja_importu (K01–K12) -> core -> mart.
+Etapy (meta.ladowanie_etap): staging -> weryfikacja_importu (K01–K13) -> core -> mart.
 Błąd weryfikacji zatrzymuje proces: core i mart pozostają bez zmian. Ponowne uruchomienie daje ten sam wynik.
 Kod wyjścia: 0 = sukces, 1 = błąd ładowania lub weryfikacji, 2 = plik niezgodny z kontraktem.
 """
@@ -95,7 +95,7 @@ def podsumowanie() -> str:
     return "\n".join(linie)
 
 
-def uruchom(wejscie: Path, raport: Path | None = None) -> int:
+def uruchom(wejscie: Path, raport: Path | None = None, pozwol_usunac: bool = False) -> int:
     try:
         plik = znajdz_plik(wejscie)
         dane = czytaj_plik(plik)
@@ -120,7 +120,7 @@ def uruchom(wejscie: Path, raport: Path | None = None) -> int:
 
         biezacy = "weryfikacja_importu"
         etap(id_l, biezacy, "w_toku")
-        reguly = weryfikuj_koszty.sprawdz(len(dane))
+        reguly = weryfikuj_koszty.sprawdz(len(dane), pozwol_usunac)
         zapisz_reguly(id_l, reguly)
         weryfikuj_koszty.wypisz(reguly)
         if raport:
@@ -152,6 +152,9 @@ def uruchom(wejscie: Path, raport: Path | None = None) -> int:
         print(f"[BŁĄD] {biezacy}: {e}", file=sys.stderr)
         return 1
     zamknij_ladowanie(id_l, True, "koszty: staging → core → mart OK")
+    bez = int(wartosc("SELECT count(*) FROM mart.fact_szkolenia WHERE czy_zrealizowana AND koszt_szkolenia IS NULL"))
+    if bez:   # przy pierwszym ładowaniu K13 nie ma z czym porównać pliku
+        print(f"\n[UWAGA] Zrealizowane edycje bez kosztów: {bez}. Sprawdź, czy plik jest kompletny.")
     print("\nKoszty w mart (wszystkie edycje, także planowane i odwołane):\n" + podsumowanie())
     print(f"\nŁadowanie #{id_l} zakończone: sukces")
     return 0
@@ -162,8 +165,10 @@ def main() -> int:
     p.add_argument("--wejscie", type=Path, default=DOMYSLNE_WEJSCIE,
                    help=f"katalog albo plik .csv/.xlsx (domyślnie {DOMYSLNE_WEJSCIE.relative_to(REPO_ROOT)})")
     p.add_argument("--raport", type=Path, help="opcjonalnie: raport weryfikacji (Markdown)")
+    p.add_argument("--pozwol-usunac", action="store_true",
+                   help="zgoda na usunięcie kosztów edycji, których nie ma w pliku (reguła K13)")
     a = p.parse_args()
-    return uruchom(a.wejscie.resolve(), a.raport)
+    return uruchom(a.wejscie.resolve(), a.raport, a.pozwol_usunac)
 
 
 if __name__ == "__main__":

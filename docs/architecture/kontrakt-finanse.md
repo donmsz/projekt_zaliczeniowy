@@ -36,8 +36,11 @@ szkolenie stacjonarne płaci za salę, zdalne za licencję platformy.
 
 ## Weryfikacja
 
-Reguły K01–K12 opisuje [`weryfikuj_koszty.py`](../../src/etl/finance/weryfikuj_koszty.py), wyniki trafiają do
+Reguły K01–K13 opisuje [`weryfikuj_koszty.py`](../../src/etl/finance/weryfikuj_koszty.py), wyniki trafiają do
 `meta.weryfikacja_importu`. Jeden błąd zatrzymuje całą paczkę: `core` i `mart` pozostają bez zmian.
+Plik, w którym brakuje edycji mających już koszty (np. ucięty), jest odrzucany (K13). Gdy usunięcie jest zamierzone,
+służy do tego opcja `--pozwol-usunac`. Przy pierwszym ładowaniu nie ma z czym porównać, dlatego proces wypisuje
+ostrzeżenie, jeżeli zrealizowane edycje nie mają kosztów.
 Wynik dla próbki: [S01-11-weryfikacja-kosztow.md](../tests/S01-11-weryfikacja-kosztow.md).
 
 ## Marża (dla S01-19)

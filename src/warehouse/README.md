@@ -36,7 +36,7 @@ Procesy (katalog `src/etl/sales/`):
 | `zaladuj_system_zapisow.py` | S01-08 – tylko pliki → staging + weryfikacja |
 | `weryfikuj_import.py` | reguły W01–W10 (wywoływane automatycznie, można też ręcznie) |
 | `kontrakt.py` | nazwy plików i kolumn (kontrakt v2) |
-| `../finance/etl_finanse.py` | **S01-11** – koszty edycji (CSV/Excel) → staging → weryfikacja K01–K12 → core → mart |
+| `../finance/etl_finanse.py` | **S01-11** – koszty edycji (CSV/Excel) → staging → weryfikacja K01–K13 → core → mart |
 
 Skrypty wymagają tylko **Pythona 3.11+** (biblioteka standardowa) i klienta **psql** – bez instalowania pakietów.
 

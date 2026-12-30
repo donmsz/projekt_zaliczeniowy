@@ -12,7 +12,7 @@ Scenariusze (kryteria akceptacji S01-11):
   K4  koszty są przypisane do właściwych edycji
   K5  każda niepoprawna wartość jest wykrywana właściwą regułą, a core i mart zostają bez zmian
   K6  dane wystarczają do wyliczenia marży; koszty przetrwają ponowne ładowanie sprzedaży
-  K7  edycja usunięta z pliku traci koszty (pełny stan źródła)
+  K7  plik, w którym brakuje edycji z kosztami (np. ucięty), jest odrzucany; za jawną zgodą koszty są usuwane
   K8  brak pliku, zły nagłówek i uszkodzony Excel kończą się kodem 2 bez rejestracji ładowania
 """
 from __future__ import annotations
@@ -47,8 +47,8 @@ def cicho(funkcja, *args):
         return funkcja(*args)
 
 
-def etl(sciezka: Path = PROBKA) -> int:
-    return cicho(etl_finanse.uruchom, sciezka)
+def etl(sciezka: Path = PROBKA, *args) -> int:
+    return cicho(etl_finanse.uruchom, sciezka, *args)
 
 
 class TestEtlFinanse(unittest.TestCase):
@@ -61,14 +61,14 @@ class TestEtlFinanse(unittest.TestCase):
     def setUp(self):
         self.assertEqual(etl(), 0)
 
-    def zaladuj_zmienione(self, wiersze: list[dict]) -> int:
+    def zaladuj_zmienione(self, wiersze: list[dict], *args) -> int:
         with tempfile.TemporaryDirectory() as tmp:
             plik = Path(tmp) / "fin_koszty_edycji.csv"
             with plik.open("w", encoding="utf-8", newline="") as f:
                 w = csv.DictWriter(f, fieldnames=KOLUMNY)
                 w.writeheader()
                 w.writerows(wiersze)
-            return etl(plik)
+            return etl(plik, *args)
 
     def test_k1_csv(self):
         self.assertEqual(int(wartosc("SELECT count(koszt_szkolenia) FROM mart.fact_szkolenia")), len(self.wiersze))
@@ -138,7 +138,14 @@ class TestEtlFinanse(unittest.TestCase):
                                  "WHERE (e.status_edycji = 'Planowana') <> (s.status_kosztow = 'Planowany')"), "0")
 
     def test_k7_usuniecie_w_zrodle(self):
-        self.assertEqual(self.zaladuj_zmienione(self.wiersze[1:]), 0)
+        przed = psql(KOSZTY_MART)
+        for wiersze in (self.wiersze[:2], self.wiersze[1:]):          # ucięty plik i jeden brakujący wiersz
+            self.assertEqual(self.zaladuj_zmienione(wiersze), 1)
+            self.assertEqual(wartosc("SELECT wynik FROM meta.weryfikacja_importu WHERE kod_reguly = 'K13-utrata' "
+                                     "AND id_ladowania = (SELECT max(id_ladowania) FROM meta.ladowanie)"), "BLAD")
+        cicho(uruchom_przeplyw.odswiez_mart)
+        self.assertEqual(psql(KOSZTY_MART), przed)
+        self.assertEqual(self.zaladuj_zmienione(self.wiersze[1:], None, True), 0)
         self.assertEqual(psql(KOSZTY_MART.replace("ORDER BY", "WHERE s.koszt_szkolenia IS NULL ORDER BY")),
                          self.wiersze[0]["kod_edycji"] + "|" * (len(SKLADNIKI) + 3))
 

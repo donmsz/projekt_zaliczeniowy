@@ -1,7 +1,7 @@
 -- =====================================================================
 -- EduPro Analytics | S01-11 | Staging: źródło S6 – dane finansowe (koszty edycji)
 -- Prefiks fin_ = "finanse". Kopia 1:1 pliku fin_koszty_edycji.csv / .xlsx, kolumny tekstowe
--- (błędne wartości wychwytuje weryfikacja K01–K12). Tabela jest odtwarzana jak sz_*.
+-- (błędne wartości wychwytuje weryfikacja K01–K13). Tabela jest odtwarzana jak sz_*.
 -- Kontrakt: docs/architecture/kontrakt-finanse.md
 -- =====================================================================
 

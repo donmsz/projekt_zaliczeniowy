@@ -1,8 +1,8 @@
 -- =====================================================================
 -- EduPro Analytics | S01-11 | Transformacja staging -> core: koszty edycji (źródło S6)
--- Uruchamiane przez src/etl/finance/etl_finanse.py w JEDNEJ transakcji, po weryfikacji K01–K12.
+-- Uruchamiane przez src/etl/finance/etl_finanse.py w JEDNEJ transakcji, po weryfikacji K01–K13.
 -- Plik zawiera pełny stan kosztów: edycja nieobecna w pliku traci koszty (NULL), więc
--- ponowne uruchomienie daje ten sam wynik, a usunięcie w źródle jest widoczne w hurtowni.
+-- ponowne uruchomienie daje ten sam wynik. Usunięcie kosztów dopuszcza dopiero zgoda (reguła K13).
 -- =====================================================================
 
 -- Bezpiecznik: pusty plik nie może wyczyścić kosztów w core.
