@@ -142,6 +142,15 @@ CREATE TABLE IF NOT EXISTS mart.fact_szkolenia (
     czy_zrealizowana      boolean        NOT NULL
 );
 
+-- S01-11: koszty edycji w podziale na kategorie (NULL = brak danych finansowych)
+ALTER TABLE mart.fact_szkolenia
+    ADD COLUMN IF NOT EXISTS koszt_trenerow    numeric(12,2),
+    ADD COLUMN IF NOT EXISTS koszt_sal         numeric(12,2),
+    ADD COLUMN IF NOT EXISTS koszt_cateringu   numeric(12,2),
+    ADD COLUMN IF NOT EXISTS koszt_materialow  numeric(12,2),
+    ADD COLUMN IF NOT EXISTS koszt_licencji    numeric(12,2),
+    ADD COLUMN IF NOT EXISTS status_kosztow    varchar(20);   -- Rozliczony / W trakcie / Planowany / Odwołany
+
 CREATE INDEX IF NOT EXISTS ix_mart_fact_zapisy_data   ON mart.fact_zapisy (id_daty);
 CREATE INDEX IF NOT EXISTS ix_mart_fact_zapisy_edycja ON mart.fact_zapisy (id_edycji);
 

@@ -43,6 +43,7 @@ flowchart LR
 | Uczestnik | `sz_uczestnicy` (dane osobowe) | `dim_uczestnik` (pseudonim) | `dim_uczestnik` (pseudonim) |
 | Rabat | `sz_rabaty` | `dim_rabat` (+ `BRAK`) | `dim_rabat` |
 | Zamówienie | `sz_zamowienia` | `dim_zamowienie` | `dim_zamowienie` (+ `rodzaj_zamowienia`: jednoosobowe/grupowe) |
+| Koszty edycji | `fin_koszty_edycji` | `fact_szkolenia.koszt_*` (5 kategorii) | jak core (+ `status_kosztow` po polsku) |
 | Zapis | `sz_zapisy` | `fact_zapisy` | `fact_zapisy` (+ `przychod_netto`, `status_rozliczenia`) |
 | Zwrot | `sz_zwroty` | suma w `fact_zapisy.kwota_zwrotu` | jak core |
 
@@ -51,7 +52,7 @@ flowchart LR
 | Tabela | Ziarno | Najważniejsze miary | Dla KPI |
 |---|---|---|---|
 | `mart.fact_zapisy` | 1 zapis uczestnika na edycję | `liczba_zapisow`, `kwota_brutto`, `kwota_rabatu`, `kwota_netto`, `kwota_zwrotu`, `przychod_netto`; flagi `czy_oplacony`, `czy_anulowany`, `czy_ukonczono` | przychód, liczba opłaconych zapisów, rabaty, zwroty (S01-16), ukończenia (S01-17) |
-| `mart.fact_szkolenia` | 1 edycja kursu | `limit_miejsc`, `liczba_zapisow`, `liczba_uczestnikow`, `liczba_anulowanych`, `liczba_ukonczen`, `przychod_netto`, `koszt_szkolenia`; flagi `czy_odwolana`, `czy_zrealizowana` | fill rate, completion rate (S01-17), marża (S01-19), odwołane edycje (S01-20) |
+| `mart.fact_szkolenia` | 1 edycja kursu | `limit_miejsc`, `liczba_zapisow`, `liczba_uczestnikow`, `liczba_anulowanych`, `liczba_ukonczen`, `przychod_netto`, `koszt_szkolenia` i jego 5 kategorii; flagi `czy_odwolana`, `czy_zrealizowana` | fill rate, completion rate (S01-17), marża (S01-19), odwołane edycje (S01-20) |
 
 `przychod_netto` = `kwota_netto − kwota_zwrotu`, gdy wpłata wpłynęła; 0, gdy zapis nie został opłacony. To definicja robocza, którą S01-16 potwierdza w słowniku KPI.
 
