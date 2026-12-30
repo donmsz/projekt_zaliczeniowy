@@ -123,12 +123,21 @@ Testy ładują małą próbkę i **nadpisują dane**, dlatego uruchamiamy je na 
     docker compose exec db createdb -U edupro edupro_test
 
     # Linux / macOS
-    export PGDATABASE=edupro_test
+    export EDUPRO_PSQL="docker compose exec -T db psql -U edupro -d edupro_test"
+    # Windows PowerShell
+    $env:EDUPRO_PSQL = "docker compose exec -T db psql -U edupro -d edupro_test"
+
+`EDUPRO_PSQL` ma pierwszeństwo przed `PGDATABASE` i przed wpisem w `.env`, dlatego ustawiamy właśnie tę zmienną.
+**Przed testami sprawdź, z jaką bazą łączą się skrypty.** Wynik musi brzmieć `edupro_test`:
+
+    python -c "import sys; sys.path.insert(0, 'src/etl'); from common.psql import wartosc; print(wartosc('SELECT current_database()'))"
+
+Dopiero wtedy:
+
     python src/warehouse/utworz_struktury.py
     python -m unittest discover -s tests/etl -t .
-    unset PGDATABASE
 
-W PowerShellu zamiast `export` i `unset`: `$env:PGDATABASE = "edupro_test"` oraz `Remove-Item Env:PGDATABASE`.
+Na koniec wróć do głównej bazy: `unset EDUPRO_PSQL` (PowerShell: `Remove-Item Env:EDUPRO_PSQL`) albo zamknij terminal.
 
 ### 8. Raport Power BI
 
@@ -149,6 +158,7 @@ W PowerShellu zamiast `export` i `unset`: `$env:PGDATABASE = "edupro_test"` oraz
 | `Cannot connect to the Docker daemon` | uruchom Docker Desktop i poczekaj na jego start |
 | `password authentication failed` | hasło zmieniono po pierwszym starcie bazy – przywróć poprzednie albo zacznij od nowa (niżej) |
 | `Nie można rozpocząć ładowania: brak pliku` | najpierw krok 4 |
+| koszty: `K13-utrata` niespełniona | w pliku brakuje edycji, które mają już koszty – plik jest niepełny; zamierzone usunięcie: `--pozwol-usunac` |
 | koszty: `K07-edycja` niespełniona | koszty i sprzedaż pochodzą z różnych zbiorów – powtórz kroki 4 i 5 |
 
 Zatrzymanie bazy: `docker compose down`. Start od nowa: `docker compose down -v` – **usuwa wszystkie dane z bazy**,

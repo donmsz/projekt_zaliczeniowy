@@ -17,6 +17,12 @@
 
 Komplet testów (32 ETL i 18 generatora) wykonano na tym samym kodzie, na osobnych bazach: wszystkie przeszły.
 
+## Poprawka po kontroli
+
+Kontrola wykazała, że krok 7 mógł nadpisać główną bazę, gdy `EDUPRO_PSQL` był ustawiony w `.env`. Instrukcję poprawiono
+i krok 7 powtórzono z takim właśnie `.env` (testy: `test_uzgodnienie`): skrypty połączyły się z `edupro_test`,
+a w bazie `edupro` nie przybyło żadne ładowanie.
+
 ## Czego próba nie objęła
 
 - **Instalacja narzędzi i pobieranie obrazu** – Docker, Python i obraz `postgres:16` były już na komputerze.
