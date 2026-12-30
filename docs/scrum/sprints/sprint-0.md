@@ -1,10 +1,11 @@
 # Sprint 0 – organizacja i analiza wymagań (09.11–22.11.2026)
 
-> Notatka spisana 30.12.2026 na podstawie Trello i GitHuba. Pola „Do uzupełnienia” wymagają wpisu osób, które były na spotkaniach.
+> Notatka spisana 30.12.2026 na podstawie Trello, GitHuba i relacji Scrum Mastera.
 
 ## Planning
 
-- **Cel:** Do uzupełnienia (na Trello nie ma karty celu Sprintu 0). Harmonogram projektu sugeruje „Organizacja i analiza wymagań”.
+- **Spotkanie:** 09.11.2026, Discord, cały zespół (5 osób).
+- **Cel:** założyć repozytorium, tablicę Trello i serwer Discord oraz ustalić podział na sprinty, role w projekcie, DoR i DoD.
 - **Deklarowana prędkość:** brak, zadania Sprintu 0 nie były wyceniane.
 
 ## Zadania
@@ -37,11 +38,11 @@ Na spotkaniach omawialiśmy, co zrobiliśmy, co robimy i co jest do zrobienia (i
 
 ## Daily, Review, Refinement
 
-- **Daily:** Do uzupełnienia (log z kanału `#daily` na Discordzie).
-- **Review – data, uwagi PO i wpływ na backlog:** Do uzupełnienia.
-- **Refinement:** ślad na Trello to wycena 16.11 i korekta 21.11 (m.in. kilka kart z 8 na 5 SP). Uczestnicy: Do uzupełnienia.
+- **Daily:** asynchronicznie na komunikatorze, co kilka dni. Log wiadomości nie jest dołączony.
+- **Review:** pokaz dla prowadzącego się nie odbył, więc nie ma uwag PO.
+- **Refinement:** wycena zadań w planning pokerze, zaakceptowana przez cały zespół. Na Trello punkty wpisano 16.11 i skorygowano 21.11 (m.in. kilka kart z 8 na 5 SP).
 
-## Retrospektywa (Start / Stop / Continue)
+## Retrospektywa
 
-- **Uwagi zespołu:** Do uzupełnienia.
-- **Akcja na Sprint 1 (z karty #20):** każda zmiana w repozytorium przechodzi przez Pull Request z Code Review min. 1 osoby, a karty > 8 SP dzielimy przed rozpoczęciem sprintu.
+- **Zmiana ustalona przez zespół:** każdy PR musi zaakceptować ktoś inny niż autor.
+- **Akcja na Sprint 1 (zapis z karty #20):** każda zmiana w repozytorium przechodzi przez Pull Request z Code Review min. 1 osoby, a karty > 8 SP dzielimy przed rozpoczęciem sprintu.
