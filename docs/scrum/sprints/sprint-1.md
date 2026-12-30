@@ -1,9 +1,10 @@
 # Sprint 1 – architektura i pierwsze dane (23.11–06.12.2026)
 
-> Notatka spisana 30.12.2026 na podstawie Trello i GitHuba. Pola „Do uzupełnienia” wymagają wpisu osób, które były na spotkaniach.
+> Notatka spisana 30.12.2026 na podstawie Trello, GitHuba i relacji Scrum Mastera.
 
 ## Planning
 
+- **Spotkanie:** 23.11.2026, cały zespół (5 osób). Zadania podzielono według ról w projekcie.
 - **Cel (karta #96):** Zaprojektować i zatwierdzić architekturę rozwiązania EduPro Analytics (C4, 4 dokumenty ADR, model wymiarowy ERD z SCD2 i tabelą pomostową, Data Lineage) oraz uruchomić bazę PostgreSQL zasilaną pierwszym pakietem danych syntetycznych.
 - **Zaplanowano:** 42 SP.
 
@@ -23,7 +24,7 @@
 - W terminie **21 z 42 SP (50%)**. Karta celu podaje 26, bo wlicza ADR ukończone 08.12 ([wyjaśnienie](../metrics/README.md)).
 - Przeniesiono do Sprintu 2: S01-05 i S01-07a/b/c, razem 16 SP.
 - **Odchylenie widoczne w danych:** pracę nad S01-05 zaczęto 01.12, a karty generatora nie wyszły w tym sprincie ze Sprint Backlogu.
-- **Powód przeniesienia:** Do uzupełnienia.
+- **Powód przeniesienia:** zespół nie zdążył wykonać tych zadań w sprincie.
 
 ![Burndown – Sprint 1](../metrics/burndown-sprint-1.svg)
 
@@ -38,14 +39,15 @@ Na spotkaniach omawialiśmy, co zrobiliśmy, co robimy i co jest do zrobienia (i
 
 ## Daily, Review, Refinement
 
-- **Daily:** Do uzupełnienia (log z kanału `#daily`).
-- **Review – data, uwagi PO i wpływ na backlog:** Do uzupełnienia.
-- **Refinement:** Do uzupełnienia. Ślad na Trello: 24.11 podział S01-07 (13 SP) na trzy karty.
+- **Daily:** asynchronicznie na komunikatorze, co kilka dni. Log wiadomości nie jest dołączony.
+- **Review:** pokaz dla prowadzącego się nie odbył, więc nie ma uwag PO. Zespół podsumował sprint we własnym gronie i rozmawiał o projekcie.
+- **Refinement:** podział S01-07 (13 SP) na trzy karty, ustalony wspólnie na spotkaniu. Na Trello wpisany 24.11.
 
-## Retrospektywa (Start / Stop / Continue)
+## Retrospektywa
 
 - **Sprawdzenie akcji ze Sprintu 0:**
   - PR z Code Review: PR-y #4–#7 mają akceptację innej osoby. PR-y #2 i #3 z 24.11 scaliła inna osoba niż autor, ale bez formalnej recenzji na GitHubie.
   - Podział kart > 8 SP: wykonany 24.11, dzień po starcie sprintu, a nie przed nim.
-- **Uwagi zespołu:** Do uzupełnienia.
-- **Akcja na Sprint 2:** Do uzupełnienia. Propozycja Scrum Mastera: zadania, od których zależą inne (np. generator danych), zaczynamy w pierwszych dniach sprintu.
+- **Dobrze:** każdy radzi sobie ze swoimi zadaniami i oddaje je na czas.
+- **Źle:** część prac nie została skończona w sprincie.
+- **Akcja na Sprint 2:** Do uzupełnienia (na Trello nie ma zapisanej akcji).
